@@ -14,6 +14,7 @@ import {
   MapPin,
   GraduationCap,
   Wrench,
+  Gauge,
 } from 'lucide-react';
 import { portalPath } from '../portal/portalRoute';
 import { SiteLink } from '../site/SiteLink';
@@ -107,11 +108,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             lines and the name slides underneath it. */}
         <div className="relative flex shrink-0 items-center gap-2 sm:gap-3" ref={menuRef}>
           <nav className="hidden lg:flex items-center gap-1 text-sm font-semibold text-slate-300">
-            <SiteLink to="home" className={linkClass('home')}>
-              Home
-            </SiteLink>
+            {/* No separate Home link: the logo is the home link, and the room
+                goes to Performance without squeezing the business name. */}
             <SiteLink to="services" className={linkClass('services')}>
               Services
+            </SiteLink>
+            <SiteLink to="performance" className={linkClass('performance')}>
+              Performance
             </SiteLink>
             <SiteLink to="about" className={linkClass('about')}>
               About
@@ -167,6 +170,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <MenuSection label="Main">
                   <SiteLink to="services" onNavigate={close} className={itemClass}>
                     <Wrench className="w-4 h-4 text-orange-400" /> Services
+                  </SiteLink>
+                  <SiteLink to="performance" onNavigate={close} className={itemClass}>
+                    <Gauge className="w-4 h-4 text-orange-400" /> Performance tuning
                   </SiteLink>
                   <SiteLink to="about" onNavigate={close} className={itemClass}>
                     About
@@ -254,9 +260,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </SiteLink>
                     <SiteLink to="coverage" onNavigate={close} className={itemClass}>
                       <MapPin className="w-4 h-4 text-orange-400" /> Service area
-                    </SiteLink>
-                    <SiteLink to="performance" onNavigate={close} className={itemClass}>
-                      Performance builds
                     </SiteLink>
                     <SiteLink to="learn" onNavigate={close} className={`${itemClass} text-amber-300`}>
                       <GraduationCap className="w-4 h-4 text-amber-400" /> Want to Learn

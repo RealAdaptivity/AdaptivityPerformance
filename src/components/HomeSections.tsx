@@ -152,7 +152,44 @@ export const ServicesGrid: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
         </SiteLink>
       </li>
     </ul>
+
+    <PerformanceStrip onBook={onBook} />
   </section>
+);
+
+/** Tuning and performance installs are bookable like any other service, but a
+ *  homepage that only shows repairs reads as repairs-only. The button books the
+ *  catalog's own tune service, looked up by id so a rename there carries here. */
+const TUNE_SERVICE_TITLE = BOOKABLE_SERVICE_CATALOG.find((s) => s.id === 'performance_tune')?.title;
+
+const PerformanceStrip: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
+  <div className="mt-4 flex flex-col gap-5 rounded-2xl border border-white/[0.09] bg-[#12141c] p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex items-start gap-4">
+      <span className="text-brand shrink-0"><Gauge className="w-7 h-7" aria-hidden="true" /></span>
+      <div>
+        <h3 className="text-lg font-bold text-white">Mobile performance tuning &amp; installs</h3>
+        <p className="mt-1 text-[13px] leading-relaxed text-slate-400">
+          ECU tunes and calibration, cold air intakes, exhaust, lift and leveling kits, and other
+          bolt-on upgrades — tuned and installed in your driveway, priced before we start.
+        </p>
+      </div>
+    </div>
+    <div className="flex flex-col gap-3 sm:flex-row sm:shrink-0">
+      <SiteLink
+        to="performance"
+        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/[0.16] px-5 text-sm font-bold text-slate-200 hover:border-brand/50 hover:text-white"
+      >
+        See performance work
+      </SiteLink>
+      <button
+        type="button"
+        onClick={() => onBook(TUNE_SERVICE_TITLE ? { services: [TUNE_SERVICE_TITLE] } : {}, 'home_performance')}
+        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-5 text-sm font-bold text-[#0b0c10] hover:brightness-110"
+      >
+        Book a tune or install <ArrowRight className="w-4 h-4" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
 );
 
 export const HowItWorks: React.FC = () => (
@@ -319,7 +356,7 @@ export const MoreLinks: React.FC = () => (
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
           <li><SiteLink to="membership" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">VIP membership</SiteLink></li>
           <li><SiteLink to="partners" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">Partner shops</SiteLink></li>
-          <li><SiteLink to="performance" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">Performance builds</SiteLink></li>
+          <li><SiteLink to="performance" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">Performance tuning</SiteLink></li>
           <li><SiteLink to="join" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">Join as a tech</SiteLink></li>
           <li><SiteLink to="learn" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">Want to learn</SiteLink></li>
           <li><SiteLink to="faq" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">FAQ</SiteLink></li>

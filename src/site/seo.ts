@@ -164,8 +164,8 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
     path: '/diagnostics',
   },
   performance: {
-    title: 'Performance Upgrades | Adaptivity Performance Justin TX',
-    description: 'Exhaust, tuning and bolt-on performance upgrades, installed at your place by our mobile techs.',
+    title: 'Mobile Performance Tuning & Installs | Adaptivity Performance Justin TX',
+    description: 'Mobile ECU tuning, cold air intakes, exhaust, lift kits and bolt-on performance upgrades, tuned and installed at your place by our mobile techs in Justin, Northlake and DFW.',
     path: '/performance',
   },
   wantToTeach: {
@@ -330,12 +330,12 @@ export const SITE_FAQS = [
     a: 'Yes, for non-high-voltage systems. We service EV and hybrid vehicles for standard maintenance: 12V battery service, tire rotations, brake service including regenerative braking systems, cabin air filters, wiper blades, and software diagnostic reads. We do not perform high-voltage battery pack replacement, inverter repair, or high-voltage wiring work — those require manufacturer-certified EV facilities.',
   },
   {
-    q: 'Do you do truck lifts, leveling kits, and performance upgrades?',
-    a: 'Yes, at your place. We install leveling kits, bolt-on suspension lifts, coilover upgrades, custom exhaust systems, cold air intakes, programmer tunes, upgraded brake packages, and other bolt-on performance modifications on site. Every lift needs a wheel alignment afterward, and we plan that with you before the install. We service trucks, SUVs, and off-road vehicles.',
+    q: 'Do you do mobile performance tuning and installs?',
+    a: 'Yes, at your place. We do ECU tuning and calibration, including speedometer recalibration after bigger tires, and we install leveling kits, bolt-on suspension lifts, coilover upgrades, custom exhaust systems, cold air intakes, programmer tunes, upgraded brake packages, and other bolt-on performance modifications on site. Every lift needs a wheel alignment afterward, and we plan that with you before the install. We service trucks, SUVs, and off-road vehicles.',
   },
   {
     q: 'What services do you provide on-site?',
-    a: 'Our fully-equipped mobile service vans handle on-site diagnostics, brake pads & rotors, battery replacements, starter/alternator replacements, fluid flushes, oil services, and multi-point inspections directly in your driveway or workplace parking lot.',
+    a: 'Our fully-equipped mobile service vans handle on-site diagnostics, brake pads & rotors, battery replacements, starter/alternator replacements, fluid flushes, oil services, and multi-point inspections directly in your driveway or workplace parking lot. We also do mobile performance tuning and install performance parts: intakes, exhaust, lift and leveling kits, and other bolt-ons.',
   },
 ];
 
