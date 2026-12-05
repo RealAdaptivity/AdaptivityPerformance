@@ -190,7 +190,7 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
   },
   refunds: {
     title: 'Refund & Cancellation Policy | Adaptivity Performance',
-    description: 'Clear refund terms for the $100 diagnostic, 12-month warranties, and customer cancellations.',
+    description: 'Clear refund terms for the $120 diagnostic, 12-month warranties, and customer cancellations.',
     path: '/refund-policy',
   },
 };
@@ -243,7 +243,7 @@ export const SITE_FAQS = [
   },
   {
     q: 'Do you charge a diagnostic fee?',
-    a: 'Yes. A $100 diagnostic fee applies to all vehicle inspections and check engine light scans. It pays for the technician\'s time, testing and equipment, and it is separate from the repair: it is not credited toward the repair, whether or not you go ahead with the work.',
+    a: 'Yes. A $120 diagnostic fee applies to all vehicle inspections and check engine light scans. It pays for the technician\'s time, testing and equipment, and it is separate from the repair: it is not credited toward the repair, whether or not you go ahead with the work.',
   },
   {
     q: 'Do you offer financing or payment plans?',
@@ -255,11 +255,11 @@ export const SITE_FAQS = [
   },
   {
     q: 'Do I need to pay anything to book an appointment?',
-    a: 'No. Booking takes no card and charges nothing. You pay your technician in person when the work is done, by card, tap or chip on their reader. The $100 diagnostic is paid at the visit and is separate from any repair you approve.',
+    a: 'No. Booking takes no card and charges nothing. You pay your technician in person when the work is done, by card, tap or chip on their reader. The $120 diagnostic is paid at the visit and is separate from any repair you approve.',
   },
   {
     q: 'What happens if I need to cancel or reschedule my appointment?',
-    a: 'Nothing is charged when you book, so canceling or rescheduling more than 2 hours before your appointment window costs nothing. Cancellations within 2 hours of the appointment are billed the $100 diagnostic as a late cancellation fee, and so are no-shows without notice.',
+    a: 'Nothing is charged when you book, so canceling or rescheduling more than 2 hours before your appointment window costs nothing. Cancellations within 2 hours of the appointment are billed the $120 diagnostic as a late cancellation fee, and so are no-shows without notice.',
   },
 
   // SERVICES
@@ -389,7 +389,7 @@ export async function shareAdaptivity(opts?: { title?: string; text?: string; ur
   const title = opts?.title || 'Adaptivity Performance';
   const text =
     opts?.text ||
-    `Mobile mechanic for Justin, Northlake & ${LOCAL_HUB.radiusMiles} miles around — book a $100 diagnostic visit. ${SITE_PHONE_DISPLAY}`;
+    `Mobile mechanic for Justin, Northlake & ${LOCAL_HUB.radiusMiles} miles around — book a $120 diagnostic visit. ${SITE_PHONE_DISPLAY}`;
   const url = opts?.url || SITE_ORIGIN;
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {

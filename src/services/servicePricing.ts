@@ -16,7 +16,7 @@ export type HoldQuote = {
 };
 
 /**
- * All bookings quote a $100 diagnostic, collected in person.
+ * All bookings quote a $120 diagnostic, collected in person.
  * The assigned tech sets labor + parts on site and charges through Adaptivity (70/30).
  */
 export function computeServiceQuote(selectedIdsOrTitles: string[]): HoldQuote {

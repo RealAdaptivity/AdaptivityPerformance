@@ -55,7 +55,7 @@ async function renderFlyer({ w, h, outPng, outJpg, densityLabel }) {
   <rect x="${pad}" y="${Math.round(h * 0.42)}" width="${w - pad * 2}" height="${Math.round(h * 0.11)}" rx="${Math.round(24 * s)}" fill="${ORANGE}"/>
   <text x="${w / 2}" y="${Math.round(h * 0.47)}" text-anchor="middle" fill="#0b0c10"
     font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="${Math.round(44 * s)}" font-weight="900">
-    BOOK A $100 DIAGNOSTIC HOLD
+    BOOK A $120 DIAGNOSTIC HOLD
   </text>
   <text x="${w / 2}" y="${Math.round(h * 0.505)}" text-anchor="middle" fill="#1c1917"
     font-family="Arial, Helvetica, sans-serif" font-size="${Math.round(28 * s)}" font-weight="700">

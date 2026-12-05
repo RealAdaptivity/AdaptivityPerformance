@@ -1,6 +1,6 @@
 /** Server-side service pricing (keep in sync with src/services/servicePricing.ts). Auto-synced. */
 
-export const DIAGNOSTIC_FEE_DOLLARS = 100;
+export const DIAGNOSTIC_FEE_DOLLARS = 120;
 
 /** Flat travel fee on a mobile visit. Paid in person; none on a shop drop-off. */
 export const TRAVEL_FEE_DOLLARS = 20;
@@ -21,210 +21,210 @@ const SERVICE_CATALOG: CatalogService[] = [
   {
     "id": "diagnostic",
     "title": "Mobile Diagnostic Visit",
-    "price": 100,
+    "price": 120,
     "kind": "diagnostic",
     "directBook": false
   },
   {
     "id": "oil_change",
     "title": "Full Synthetic Mobile Oil Change",
-    "price": 100,
+    "price": 120,
     "kind": "oil_change",
     "directBook": false
   },
   {
     "id": "brakes",
     "title": "Brake Service (Pads / Rotors)",
-    "price": 100,
+    "price": 120,
     "kind": "brakes",
     "directBook": false
   },
   {
     "id": "transmission_oil",
     "title": "Transmission Fluid Service",
-    "price": 100,
+    "price": 120,
     "kind": "transmission_oil",
     "directBook": false
   },
   {
     "id": "differential",
     "title": "Differential Fluid Service",
-    "price": 100,
+    "price": 120,
     "kind": "differential",
     "directBook": false
   },
   {
     "id": "battery",
     "title": "Battery / Charging System",
-    "price": 100,
+    "price": 120,
     "kind": "battery",
     "directBook": false
   },
   {
     "id": "ac_service",
     "title": "A/C & Climate Service",
-    "price": 100,
+    "price": 120,
     "kind": "ac_service",
     "directBook": false
   },
   {
     "id": "suspension",
     "title": "Suspension & Ride Control",
-    "price": 100,
+    "price": 120,
     "kind": "suspension",
     "directBook": false
   },
   {
     "id": "exhaust_repair",
     "title": "Exhaust Repair",
-    "price": 100,
+    "price": 120,
     "kind": "exhaust_repair",
     "directBook": false
   },
   {
     "id": "cooling_system",
     "title": "Cooling System / Overheating",
-    "price": 100,
+    "price": 120,
     "kind": "cooling_system",
     "directBook": false
   },
   {
     "id": "belts_hoses",
     "title": "Belts & Hoses",
-    "price": 100,
+    "price": 120,
     "kind": "belts_hoses",
     "directBook": false
   },
   {
     "id": "ignition",
     "title": "Ignition / Spark Plugs",
-    "price": 100,
+    "price": 120,
     "kind": "ignition",
     "directBook": false
   },
   {
     "id": "fuel_system",
     "title": "Fuel System Service",
-    "price": 100,
+    "price": 120,
     "kind": "fuel_system",
     "directBook": false
   },
   {
     "id": "tires",
     "title": "Tires — Mount / Balance / Flat",
-    "price": 100,
+    "price": 120,
     "kind": "tires",
     "directBook": false
   },
   {
     "id": "wheel_service",
     "title": "Wheels & Alignment Concern",
-    "price": 100,
+    "price": 120,
     "kind": "wheel_service",
     "directBook": false
   },
   {
     "id": "auto_glass",
     "title": "Auto Glass / Windshield",
-    "price": 100,
+    "price": 120,
     "kind": "auto_glass",
     "directBook": false
   },
   {
     "id": "car_audio",
     "title": "Car Audio Install / Upgrade",
-    "price": 100,
+    "price": 120,
     "kind": "car_audio",
     "directBook": false
   },
   {
     "id": "window_tint",
     "title": "Window Tint",
-    "price": 100,
+    "price": 120,
     "kind": "window_tint",
     "directBook": false
   },
   {
     "id": "vehicle_wrap",
     "title": "Vehicle Wrap",
-    "price": 100,
+    "price": 120,
     "kind": "vehicle_wrap",
     "directBook": false
   },
   {
     "id": "ppf",
     "title": "Paint Protection Film (PPF)",
-    "price": 100,
+    "price": 120,
     "kind": "ppf",
     "directBook": false
   },
   {
     "id": "body_work",
     "title": "Body Work / Dent Repair",
-    "price": 100,
+    "price": 120,
     "kind": "body_work",
     "directBook": false
   },
   {
     "id": "interior_lighting",
     "title": "Interior Lighting Upgrade",
-    "price": 100,
+    "price": 120,
     "kind": "interior_lighting",
     "directBook": false
   },
   {
     "id": "interior_color",
     "title": "Interior Color Change",
-    "price": 100,
+    "price": 120,
     "kind": "interior_color",
     "directBook": false
   },
   {
     "id": "accessories",
     "title": "Accessories & Custom Install",
-    "price": 100,
+    "price": 120,
     "kind": "accessories",
     "directBook": false
   },
   {
     "id": "mobile_detailing",
     "title": "Mobile Detailing",
-    "price": 100,
+    "price": 120,
     "kind": "mobile_detailing",
     "directBook": false
   },
   {
     "id": "ceramic_coating",
     "title": "Ceramic Coating",
-    "price": 100,
+    "price": 120,
     "kind": "ceramic_coating",
     "directBook": false
   },
   {
     "id": "paint_correction",
     "title": "Paint Correction",
-    "price": 100,
+    "price": 120,
     "kind": "paint_correction",
     "directBook": false
   },
   {
     "id": "headlight_restore",
     "title": "Headlight Restoration",
-    "price": 100,
+    "price": 120,
     "kind": "headlight_restore",
     "directBook": false
   },
   {
     "id": "performance_tune",
     "title": "Performance Tune / Calibration",
-    "price": 100,
+    "price": 120,
     "kind": "performance_tune",
     "directBook": false
   },
   {
     "id": "intake_exhaust_upgrade",
     "title": "Intake / Exhaust Upgrade",
-    "price": 100,
+    "price": 120,
     "kind": "intake_exhaust_upgrade",
     "directBook": false
   }

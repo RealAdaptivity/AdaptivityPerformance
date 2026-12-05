@@ -91,7 +91,7 @@ export const CustomerBookTab: React.FC<Props> = ({
         const next = prev.filter((x) => x !== id);
         return next.length ? next : ['diagnostic'];
       }
-      // Mixing diagnostic with direct-book: keep selection; the quote becomes the diagnostic ($100)
+      // Mixing diagnostic with direct-book: keep selection; the quote becomes the diagnostic ($120)
       return [...prev, id];
     });
   };
@@ -174,7 +174,7 @@ export const CustomerBookTab: React.FC<Props> = ({
       <div className="rounded-xl border border-orange-500/30 bg-orange-500/5 px-3 py-2.5 space-y-2">
         <p className="text-[11px] text-orange-200/95 leading-relaxed">
           <strong>How quoting works:</strong> most visits start with a{' '}
-          <strong>$100 diagnostic, paid in person</strong>. Your tech inspects on site, agrees labor + parts pricing
+          <strong>$120 diagnostic, paid in person</strong>. Your tech inspects on site, agrees labor + parts pricing
           with you, then takes payment in person when the work is done.
         </p>
         <p className="text-[11px] text-slate-400 leading-relaxed">{CUSTOMER_TECH_LIABILITY_NOTICE}</p>
@@ -242,7 +242,7 @@ export const CustomerBookTab: React.FC<Props> = ({
                   {s.description}
                 </span>
               </span>
-              <span className="text-xs font-bold text-amber-400/90 shrink-0">$100 on site</span>
+              <span className="text-xs font-bold text-amber-400/90 shrink-0">$120 on site</span>
             </label>
           ))}
         </div>
