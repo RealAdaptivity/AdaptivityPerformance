@@ -7,7 +7,6 @@ import {
   Truck,
   UserPlus,
   Building2,
-  LogIn,
   Menu,
   X,
   MapPin,
@@ -15,7 +14,6 @@ import {
   Wrench,
   Gauge,
 } from 'lucide-react';
-import { portalPath } from '../portal/portalRoute';
 import { SiteLink } from '../site/SiteLink';
 import { navigateSite, useSitePage } from '../site/siteRoute';
 import { BUSINESS_HOURS, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
@@ -221,9 +219,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </MenuSection>
 
                 <MenuSection label="Account">
-                  <a href={portalPath()} onClick={close} className={`${itemClass} text-orange-300 font-semibold`}>
-                    <LogIn className="w-4 h-4" /> Client / Tech Login
-                  </a>
                   <a href={SITE_PHONE_TEL} onClick={close} className={itemClass}>
                     <Phone className="w-4 h-4 text-orange-400" /> {SITE_PHONE_DISPLAY}
                   </a>

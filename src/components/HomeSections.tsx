@@ -213,8 +213,8 @@ export const HowItWorks: React.FC = () => (
           <span className="font-heading text-[13px] font-bold tracking-[0.1em] text-slate-400">STEP 02</span>
           <h3 className="mt-3 text-xl font-bold text-white">A certified tech comes out</h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-400">
-            We text you a booking reference straight away, and you can follow the job from your
-            customer portal.
+            We text you a booking reference straight away, and a certified tech comes to the
+            address you gave us.
           </p>
         </li>
         <li className="border-t-[3px] border-white/[0.16] pt-5">

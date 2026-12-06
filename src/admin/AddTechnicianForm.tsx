@@ -8,10 +8,9 @@ import {
 import { onboardTechnician } from '../services/techApplications';
 
 /**
- * Add a technician without them applying on the website first. They get the
- * same password-setup email an approved applicant gets; signing in with it
- * makes them a tech, and the portal then asks them to sign the contractor
- * agreement and the insurance disclosure before they can be dispatched.
+ * Add a technician without them applying on the website first. It sets them
+ * up exactly as approving an application does. Technicians do not sign in, so
+ * no email goes to them.
  */
 export const AddTechnicianForm: React.FC<{ onAdded?: () => void }> = ({ onAdded }) => {
   const [open, setOpen] = useState(false);
@@ -104,9 +103,8 @@ export const AddTechnicianForm: React.FC<{ onAdded?: () => void }> = ({ onAdded 
         <div>
           <h3 className="text-sm font-bold text-white">Add a technician</h3>
           <p className="mt-1 text-xs leading-relaxed text-slate-400">
-            They’ll get an email to set a password, then sign in at the tech portal. Before their
-            first job the portal has them sign the contractor agreement and the vehicle insurance
-            disclosure.
+            Sets them up for dispatch. No email is sent — technicians don’t sign in. Go over the
+            contractor agreement and vehicle insurance disclosure with them before their first job.
           </p>
         </div>
         <button
@@ -137,7 +135,7 @@ export const AddTechnicianForm: React.FC<{ onAdded?: () => void }> = ({ onAdded 
           {errors.fullName && <p id="tech-name-err" className="mt-1.5 text-[11px] text-amber-300">{errors.fullName}</p>}
         </div>
         <div>
-          <label htmlFor="tech-email" className={label}>Email (their login)</label>
+          <label htmlFor="tech-email" className={label}>Email</label>
           <input
             id="tech-email"
             type="email"
