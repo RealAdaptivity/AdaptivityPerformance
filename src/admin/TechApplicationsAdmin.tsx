@@ -38,7 +38,7 @@ export const TechApplicationsAdmin: React.FC = () => {
     setMessage(null);
     try {
       const result = await approveTechApplication(id, { markToolsVerified, sendInvite: true });
-      setMessage(result.nextStep || 'Technician approved — password setup email sent.');
+      setMessage(result.nextStep || 'Technician approved and set up.');
       await load();
     } catch (e: unknown) {
       setMessage(e instanceof Error ? e.message : 'Approve failed');
@@ -52,10 +52,10 @@ export const TechApplicationsAdmin: React.FC = () => {
     setMessage(null);
     try {
       const invite = await inviteApprovedTech(id);
-      setMessage(invite.message || `Password setup emailed to ${invite.email}.`);
+      setMessage(invite.message || `${invite.email} is set up as a technician.`);
       await load();
     } catch (e: unknown) {
-      setMessage(e instanceof Error ? e.message : 'Could not resend invite');
+      setMessage(e instanceof Error ? e.message : 'Could not finish setup');
     } finally {
       setBusyId(null);
     }
@@ -101,8 +101,8 @@ export const TechApplicationsAdmin: React.FC = () => {
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-slate-400">
-          Approve sends a <strong className="text-slate-300">password setup email</strong> (invite or
-          reset). Techs set a password, then sign in on the Technician tab — no self-serve signup.
+          Approve sets the applicant up as a technician for dispatch. No email is sent — technicians
+          don&rsquo;t sign in.
         </p>
         <div className="flex rounded-lg border border-white/10 p-0.5 bg-[#0b0c10] text-[11px] font-bold">
           <button
@@ -241,7 +241,7 @@ export const TechApplicationsAdmin: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-orange-500/40 text-orange-300 text-xs font-bold hover:bg-orange-500/10 disabled:opacity-50"
                 >
                   <Mail className="w-3 h-3" />
-                  Resend password setup email
+                  Finish setup
                 </button>
               </div>
             )}
