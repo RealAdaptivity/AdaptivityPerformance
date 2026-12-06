@@ -291,7 +291,7 @@ export const SITE_FAQS = [
   // BOOKING PROCESS
   {
     q: 'How do I book an appointment?',
-    a: `Booking is 100% online — click Book Service on our website, enter your vehicle details and service address, and choose an appointment window. No card is needed and nothing is charged online; you pay in person when the job is done. For same-day emergency dispatch, call or text us directly at ${SITE_PHONE_DISPLAY}.`,
+    a: `Call us at ${SITE_PHONE_DISPLAY}. We book every visit by phone: tell us the vehicle, the service address and what it is doing, and we set an appointment window with you. No card is needed and nothing is charged when you book; you pay in person when the job is done. You can also text us a photo of the problem at the same number.`,
   },
   {
     q: 'How long does a typical mobile repair take?',

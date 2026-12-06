@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Calendar,
   CheckCircle2,
   Clock,
   MapPin,
@@ -21,7 +20,7 @@ import {
   type LocalCity,
   type LocalService,
 } from '../site/localSeo';
-import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
+import { SITE_PHONE_DISPLAY } from '../site/seo';
 import { CONVERSION_EVENTS, trackEvent } from '../site/analytics';
 import { LocalLink } from '../site/LocalLink';
 
@@ -99,23 +98,9 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
               onClick={() => book()}
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition-colors"
             >
-              <Calendar className="w-4 h-4" />
-              Book {service.shortName.toLowerCase()} in {city.city}
-            </button>
-            <a
-              href={SITE_PHONE_TEL}
-              onClick={() =>
-                trackEvent(CONVERSION_EVENTS.callClicked, {
-                  source: 'service_city',
-                  service: service.slug,
-                  city: city.slug,
-                })
-              }
-              className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl border border-white/15 text-sm font-bold text-slate-200 hover:border-white/30 transition-colors"
-            >
               <Phone className="w-4 h-4" />
-              {SITE_PHONE_DISPLAY}
-            </a>
+              Call {SITE_PHONE_DISPLAY} to book
+            </button>
           </div>
           <p className="text-xs text-slate-500">{travelLabel(city)}</p>
         </header>
@@ -141,7 +126,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
         {/* Symptoms */}
         <div className="space-y-4">
           <h2 className="font-heading text-xl font-bold text-white">
-            Book this if you&rsquo;re seeing any of these
+            Call us if you&rsquo;re seeing any of these
           </h2>
           <ul className="grid sm:grid-cols-2 gap-2.5">
             {service.symptoms.map((symptom) => (
@@ -204,7 +189,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
             Ready for {service.shortName.toLowerCase()} in {city.city}?
           </h2>
           <p className="text-sm text-slate-300 max-w-lg mx-auto">
-            Book the $120 diagnostic visit and we&rsquo;ll be in your driveway in about {city.driveMinutes} minutes
+            Call to book the $120 diagnostic visit and we&rsquo;ll be in your driveway in about {city.driveMinutes} minutes
             of drive time. The diagnostic comes straight off the repair.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -213,19 +198,9 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
               onClick={() => book('service_city_footer')}
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition-colors"
             >
-              <Calendar className="w-4 h-4" />
-              Book now
-            </button>
-            <a
-              href={SITE_PHONE_TEL}
-              onClick={() =>
-                trackEvent(CONVERSION_EVENTS.callClicked, { source: 'service_city_footer' })
-              }
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-white/15 text-sm font-bold text-slate-200 hover:border-white/30 transition-colors"
-            >
               <Phone className="w-4 h-4" />
-              Call {SITE_PHONE_DISPLAY}
-            </a>
+              Call {SITE_PHONE_DISPLAY} to book
+            </button>
           </div>
         </div>
 

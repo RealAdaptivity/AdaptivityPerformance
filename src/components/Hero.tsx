@@ -6,7 +6,6 @@ import { lookupServiceZip } from '../services/serviceArea';
 import { DIAGNOSTIC_FEE_DOLLARS, TRAVEL_FEE_DOLLARS } from '../services/serviceCatalog';
 import {
   checkHeroCoverage,
-  heroPrefill,
   type BookingPrefill,
   type HeroCoverage,
 } from '../site/homeContent';
@@ -16,9 +15,10 @@ interface HeroProps {
 }
 
 /**
- * The top of the homepage. The right half is the first step of booking rather
- * than a button that leads to it: the one thing this page is for is getting a
- * driver from "my truck is making a noise" to a booked visit.
+ * The top of the homepage. The right half checks the visitor's ZIP and then
+ * puts the phone number in front of them: visits are booked by phone, and the
+ * one thing this page is for is getting a driver from "my truck is making a
+ * noise" to that call.
  *
  * There is deliberately no photo here any more. The old hero's background image
  * was the page's LCP element; the headline is now, and it paints without waiting
@@ -26,8 +26,6 @@ interface HeroProps {
  */
 export const Hero: React.FC<HeroProps> = ({ onBook }) => {
   const [zip, setZip] = useState('');
-  const [vehicle, setVehicle] = useState('');
-  const [issue, setIssue] = useState('');
   /* null until they press the button; changing the ZIP clears it, so an answer
      on screen always belongs to the ZIP in the box. */
   const [result, setResult] = useState<HeroCoverage | null>(null);
@@ -38,7 +36,7 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (result?.kind === 'covered') {
-      onBook(heroPrefill({ zip: result.zip, vehicle, issue }), 'home_hero');
+      onBook({ zipCode: result.zip }, 'home_hero');
       return;
     }
     setResult(checkHeroCoverage(zip, (z) => lookupServiceZip(z)));
@@ -77,9 +75,11 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
               className="rounded-[22px] border border-white/[0.11] bg-[#12141c] p-5 sm:p-7"
             >
               <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-white">
-                Check your address, get a time
+                Check your ZIP, then call to book
               </h2>
-              <p className="mt-1.5 text-sm text-slate-400">Takes about a minute. No account needed.</p>
+              <p className="mt-1.5 text-sm text-slate-400">
+                We book every visit by phone, so you talk to a person from the start.
+              </p>
 
               <div className="mt-5 space-y-4">
                 <div>
@@ -109,36 +109,6 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
                       {zipError}
                     </p>
                   )}
-                </div>
-
-                <div>
-                  <label htmlFor="hero-vehicle" className="block text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400 mb-2">
-                    Year, make &amp; model
-                  </label>
-                  <input
-                    id="hero-vehicle"
-                    type="text"
-                    autoComplete="off"
-                    placeholder="2018 Ram 1500 Big Horn"
-                    value={vehicle}
-                    onChange={(e) => setVehicle(e.target.value)}
-                    className="w-full min-h-[52px] rounded-xl bg-[#0b0c10] px-4 text-base font-medium text-white placeholder:text-slate-500 border border-white/[0.14] focus:outline-none focus:ring-2 focus:ring-brand/60"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="hero-issue" className="block text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400 mb-2">
-                    What’s it doing?
-                  </label>
-                  <input
-                    id="hero-issue"
-                    type="text"
-                    autoComplete="off"
-                    placeholder="Grinding when I brake"
-                    value={issue}
-                    onChange={(e) => setIssue(e.target.value)}
-                    className="w-full min-h-[52px] rounded-xl bg-[#0b0c10] px-4 text-base font-medium text-white placeholder:text-slate-500 border border-white/[0.14] focus:outline-none focus:ring-2 focus:ring-brand/60"
-                  />
                 </div>
               </div>
 
@@ -178,8 +148,15 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
                 type="submit"
                 className="mt-5 w-full min-h-[56px] rounded-2xl bg-brand text-[#0b0c10] text-base font-extrabold inline-flex items-center justify-center gap-2 hover:brightness-110 active:brightness-95 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#12141c]"
               >
-                {result?.kind === 'covered' ? 'Pick a time' : 'See if we cover you'}
-                <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                {result?.kind === 'covered' ? (
+                  <>
+                    <Phone className="w-5 h-5" aria-hidden="true" /> Call {SITE_PHONE_DISPLAY} to book
+                  </>
+                ) : (
+                  <>
+                    See if we cover you <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                  </>
+                )}
               </button>
 
               <p className="mt-4 text-center text-[13px] leading-relaxed text-slate-400">
