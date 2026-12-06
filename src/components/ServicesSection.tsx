@@ -61,7 +61,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenBooking,
             onClick={onOpenBooking}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-sm shadow-lg shadow-orange-500/20"
           >
-            Schedule Mobile Service
+            Call to Book
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

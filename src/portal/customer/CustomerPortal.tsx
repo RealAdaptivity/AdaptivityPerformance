@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { PortalLayout } from '../PortalLayout';
 import type { PortalProfile } from '../portalAuth';
 import { CustomerGarageTab } from './CustomerGarageTab';
-import { CustomerBookTab } from './CustomerBookTab';
+import { CustomerCallToBook } from './CustomerCallToBook';
 import { CustomerTrackTab } from './CustomerTrackTab';
 import { CustomerHistoryTab, type RebookPrefill } from './CustomerHistoryTab';
 import { CustomerSettingsTab } from './CustomerSettingsTab';
@@ -29,6 +29,9 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
   onSwitchAdminView,
 }) => {
   const [tab, setTab] = useState('garage');
+  /* Visits are booked by phone, so every "book" button in the portal leads to
+     the Book tab, which shows the number. The vehicle or past job it came from
+     is passed along so the tab can say which one to mention on the call. */
   const [bookVehicleId, setBookVehicleId] = useState<string | undefined>();
   const [bookPrefill, setBookPrefill] = useState<RebookPrefill | undefined>();
 
@@ -60,11 +63,10 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({
         <CustomerGarageTab customerId={profile.id} onBookVehicle={(id) => goBook(id)} />
       )}
       {tab === 'book' && (
-        <CustomerBookTab
-          profile={profile}
-          preselectedVehicleId={bookVehicleId}
+        <CustomerCallToBook
+          customerId={profile.id}
+          vehicleId={bookVehicleId}
           prefill={bookPrefill}
-          onGoTrack={() => setTab('track')}
         />
       )}
       {tab === 'track' && <CustomerTrackTab />}

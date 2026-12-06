@@ -23,7 +23,7 @@ export const AD_LANDINGS: AdLanding[] = [
     slug: 'same-day',
     headline: 'Mobile mechanic today, at your driveway',
     subhead: `We dispatch from Justin and stay inside ${LOCAL_HUB.radiusMiles} miles, so a same-day slot is a real promise and not a callback tomorrow.`,
-    offer: '$100 on-site diagnostic — any repair priced before we start',
+    offer: '$120 on-site diagnostic — any repair priced before we start',
     bullets: [
       'Same-day and next-day slots most weekdays',
       'We come to your house or your workplace parking lot',
@@ -46,14 +46,14 @@ export const AD_LANDINGS: AdLanding[] = [
       '12-month / 12,000-mile warranty on parts and labor',
     ],
     proof: ['Measured, not guessed', 'One visit', 'Warrantied'],
-    ctaLabel: 'Book my brake job',
+    ctaLabel: 'Call to book your brake job',
   },
   {
     slug: 'check-engine',
     headline: 'Check engine light, actually diagnosed',
     subhead:
       'Not a free parts-store code read. We pull live data and run the manufacturer test procedure for the stored code, so you replace the part that failed instead of guessing.',
-    offer: '$100 diagnostic — applied in full to the repair',
+    offer: '$120 diagnostic — applied in full to the repair',
     bullets: [
       'Full OBD-II scan with freeze-frame and live sensor data',
       'Manufacturer test procedure for your specific code',
@@ -68,7 +68,7 @@ export const AD_LANDINGS: AdLanding[] = [
     headline: 'A mobile mechanic who comes to you in Dallas',
     subhead:
       'We run out of a shop in Justin and dispatch across the metroplex. Brakes, diagnostics, batteries, starters and A/C done in your driveway or your office parking lot — no tow, no drop-off, no waiting room.',
-    offer: '$100 on-site diagnostic — any repair priced before we start',
+    offer: '$120 on-site diagnostic — any repair priced before we start',
     bullets: [
       'We come to your home or your workplace anywhere in Dallas',
       'Labor and parts priced on site, before anything comes apart',
@@ -76,14 +76,14 @@ export const AD_LANDINGS: AdLanding[] = [
       '12-month / 12,000-mile warranty on parts and labor',
     ],
     proof: ['ASE-level techs', 'Fully equipped vans', 'Priced before we start'],
-    ctaLabel: 'Book a Dallas visit',
+    ctaLabel: 'Call to book a Dallas visit',
   },
   {
     slug: 'fort-worth',
     headline: 'A mobile mechanic who comes to you in Fort Worth',
     subhead:
       'We are already in north Fort Worth most days — Alliance, Presidio, Park Glen, Heritage — and we cover downtown, the Cultural District and the near west side from our base in Justin.',
-    offer: '$100 on-site diagnostic — any repair priced before we start',
+    offer: '$120 on-site diagnostic — any repair priced before we start',
     bullets: [
       'Driveway and workplace visits across Fort Worth',
       'Same-day and next-day slots most weekdays',
@@ -91,7 +91,7 @@ export const AD_LANDINGS: AdLanding[] = [
       '12-month / 12,000-mile warranty on parts and labor',
     ],
     proof: ['Already north of the loop daily', 'No tow, no drop-off', 'Warrantied'],
-    ctaLabel: 'Book a Fort Worth visit',
+    ctaLabel: 'Call to book a Fort Worth visit',
   },
   {
     slug: 'pre-purchase-inspection',
@@ -106,7 +106,7 @@ export const AD_LANDINGS: AdLanding[] = [
       'Photo report within the hour, ready to negotiate with',
     ],
     proof: ['Report in an hour', 'Private party or dealer', 'Flat price'],
-    ctaLabel: 'Book an inspection',
+    ctaLabel: 'Call to book an inspection',
   },
 ];
 
