@@ -68,17 +68,17 @@ export const RefundPolicyPage: React.FC = () => {
           </div>
         </div>
 
-        {/* SECTION 1: The $120 diagnostic, paid in person */}
+        {/* SECTION 1: The $150 diagnostic, paid in person */}
         <section className="bg-[#0e1017] p-6 sm:p-8 rounded-3xl border border-white/10 space-y-6">
           <div className="flex items-center space-x-3 text-orange-400 border-b border-white/10 pb-4">
             <CreditCard className="w-6 h-6 text-orange-500" />
             <h2 className="font-heading text-xl font-extrabold text-white">
-              1. The $120.00 Diagnostic Visit
+              1. The $150.00 Diagnostic Visit
             </h2>
           </div>
 
           <p className="text-xs text-slate-300 leading-relaxed">
-            Booking a mobile repair or on-site diagnosis costs nothing and takes no card. The <strong>$120.00</strong> diagnostic
+            Booking a mobile repair or on-site diagnosis costs nothing and takes no card. The <strong>$150.00</strong> diagnostic
             is paid to your technician in person at the visit. It covers the diagnosis and is <em>not</em> applied toward any repair you approve.
           </p>
 

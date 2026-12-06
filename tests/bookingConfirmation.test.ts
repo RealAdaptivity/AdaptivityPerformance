@@ -29,7 +29,7 @@ test('diagnostic confirmation states the fee and that nothing is charged online'
   const sms = buildBookingConfirmationSms({
     referenceCode: 'AP-6Z2XDPTF',
     services: ['Mobile Diagnostic Visit'],
-    quotedDollars: 120,
+    quotedDollars: 150,
     quoteMode: 'diagnostic',
     vehicleDescription: '2015 Honda Civic',
     preferredDate: '2026-10-02',
@@ -40,7 +40,7 @@ test('diagnostic confirmation states the fee and that nothing is charged online'
   assert.match(sms, /AP-6Z2XDPTF/);
   assert.match(sms, /2015 Honda Civic/);
   assert.match(sms, /Fri Oct 2, 8am-12pm/);
-  assert.match(sms, /\$120 diagnostic/);
+  assert.match(sms, /\$150 diagnostic/);
   assert.match(sms, /nothing is charged online/);
   assert.match(sms, /adaptivityperformance\.com/);
 });
@@ -65,7 +65,7 @@ test('missing schedule and vehicle degrade to a still-sensible message', () => {
   const sms = buildBookingConfirmationSms({
     referenceCode: 'AP-NOVEHICLE',
     services: [],
-    quotedDollars: 120,
+    quotedDollars: 150,
     quoteMode: 'diagnostic',
     vehicleDescription: null,
     preferredDate: null,
@@ -84,7 +84,7 @@ test('falls back to the service name when no vehicle was given', () => {
   const sms = buildBookingConfirmationSms({
     referenceCode: 'AP-SERVICE1',
     services: ['Alternator replacement'],
-    quotedDollars: 120,
+    quotedDollars: 150,
     quoteMode: 'diagnostic',
     vehicleDescription: '   ',
     preferredDate: null,
@@ -100,7 +100,7 @@ test('message stays within two SMS segments', () => {
   const sms = buildBookingConfirmationSms({
     referenceCode: 'AP-6Z2XDPTF',
     services: ['Mobile Diagnostic Visit'],
-    quotedDollars: 120,
+    quotedDollars: 150,
     quoteMode: 'diagnostic',
     vehicleDescription: '2015 Honda Civic EX-L Sedan',
     preferredDate: '2026-10-02',
@@ -118,7 +118,7 @@ test('trailing slash on the site URL is not doubled', () => {
   const sms = buildBookingConfirmationSms({
     referenceCode: 'AP-SLASH001',
     services: ['Mobile Diagnostic Visit'],
-    quotedDollars: 120,
+    quotedDollars: 150,
     quoteMode: 'diagnostic',
     preferredDate: null,
     preferredTimeWindow: null,
@@ -132,10 +132,10 @@ test('a mobile visit names the travel fee next to the diagnostic; a drop-off doe
   const base = {
     referenceCode: 'AP-6Z2XDPTF',
     services: ['Mobile Diagnostic Visit'],
-    quotedDollars: 120,
+    quotedDollars: 150,
     quoteMode: 'diagnostic' as const,
   };
-  assert.match(buildBookingConfirmationSms({ ...base, travelDollars: 20 }), /\$120 diagnostic \+ \$20 travel;/);
+  assert.match(buildBookingConfirmationSms({ ...base, travelDollars: 20 }), /\$150 diagnostic \+ \$20 travel;/);
   assert.doesNotMatch(buildBookingConfirmationSms({ ...base, travelDollars: 0 }), /travel/);
   assert.doesNotMatch(buildBookingConfirmationSms(base), /travel/);
 });
@@ -143,7 +143,7 @@ test('a mobile visit names the travel fee next to the diagnostic; a drop-off doe
 const emailBase = {
   referenceCode: 'AP-6Z2XDPTF',
   services: ['Mobile Diagnostic Visit', 'Battery / Charging System'],
-  quotedDollars: 120,
+  quotedDollars: 150,
   quoteMode: 'diagnostic' as const,
   travelDollars: 20,
   vehicleDescription: '2015 Ford Explorer',
@@ -163,7 +163,7 @@ test('the confirmation email states the booking, the cost and that nothing is ch
     assert.match(body, /2015 Ford Explorer/);
     assert.match(body, /Mobile Diagnostic Visit, Battery \/ Charging System/);
     assert.match(body, /Fri Oct 2, Morning \(8–11am\)/, 'the day the customer picked, not the day before');
-    assert.match(body, /\$120 diagnostic \+ \$20 travel/);
+    assert.match(body, /\$150 diagnostic \+ \$20 travel/);
     assert.match(body, /Nothing is charged online/);
     assert.match(body, /\(940\) 304-0620/);
   }
