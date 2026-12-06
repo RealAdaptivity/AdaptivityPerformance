@@ -281,7 +281,7 @@ export const GrowthAdmin: React.FC = () => {
             <div className="space-y-1">
               <p className="text-sm font-bold text-white">Weekly GBP ideas</p>
               <p className="text-xs text-slate-400">
-                Photo + city keyword ({CITY_KEYWORDS}). Tip: “What a $120 diagnostic covers.”
+                Photo + city keyword ({CITY_KEYWORDS}). Tip: “What a $150 diagnostic covers.”
               </p>
             </div>
           </div>

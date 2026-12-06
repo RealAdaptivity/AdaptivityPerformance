@@ -104,19 +104,19 @@ export type SeoMeta = {
 
 export const PAGE_SEO: Record<string, SeoMeta> = {
   home: {
-    title: 'Mobile Mechanic Justin TX | Driveway Auto Repair — Adaptivity Performance',
+    title: 'Mobile Performance Tuning & Auto Repair | Justin TX — Adaptivity Performance',
     description:
-      `Mobile mechanic serving Justin, TX and every driveway within ${LOCAL_HUB.radiusMiles} miles — Northlake, Argyle, Roanoke, Denton, Keller, Haslet and north Fort Worth. On-site brakes, diagnostics, starters, batteries and oil changes. Call ${SITE_PHONE_DISPLAY}.`,
+      `Mobile performance tuning and auto repair serving Justin, TX and every driveway within ${LOCAL_HUB.radiusMiles} miles — Northlake, Argyle, Roanoke, Denton, Keller, Haslet and north Fort Worth. ECU tuning and performance installs, plus brakes, diagnostics, starters, batteries and oil changes. Call ${SITE_PHONE_DISPLAY}.`,
     path: '/',
   },
   about: {
-    title: 'About Us | Mobile Auto Repair in Justin, TX — Adaptivity Performance',
+    title: 'About Us | Mobile Performance Tuning & Auto Repair in Justin, TX — Adaptivity Performance',
     description:
       `Adaptivity Performance is a mobile-only auto repair company in Justin, TX. ASE-certified technicians come to you anywhere within ${LOCAL_HUB.radiusMiles} miles, with the price agreed before any work and a 12-month / 12,000-mile warranty.`,
     path: '/about',
   },
   services: {
-    title: 'Mobile Auto Repair Services | Justin, TX — Adaptivity Performance',
+    title: 'Mobile Tuning & Auto Repair Services | Justin, TX — Adaptivity Performance',
     description:
       'Brake replacement, check engine diagnostics, battery and starter swaps, A/C repair, pre-purchase inspections and full synthetic oil changes — done in your driveway.',
     path: '/services',
@@ -190,7 +190,7 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
   },
   refunds: {
     title: 'Refund & Cancellation Policy | Adaptivity Performance',
-    description: 'Clear refund terms for the $120 diagnostic, 12-month warranties, and customer cancellations.',
+    description: 'Clear refund terms for the $150 diagnostic, 12-month warranties, and customer cancellations.',
     path: '/refund-policy',
   },
 };
@@ -243,7 +243,7 @@ export const SITE_FAQS = [
   },
   {
     q: 'Do you charge a diagnostic fee?',
-    a: 'Yes. A $120 diagnostic fee applies to all vehicle inspections and check engine light scans. It pays for the technician\'s time, testing and equipment, and it is separate from the repair: it is not credited toward the repair, whether or not you go ahead with the work.',
+    a: 'Yes. A $150 diagnostic fee applies to all vehicle inspections and check engine light scans. It pays for the technician\'s time, testing and equipment, and it is separate from the repair: it is not credited toward the repair, whether or not you go ahead with the work.',
   },
   {
     q: 'Do you offer financing or payment plans?',
@@ -255,11 +255,11 @@ export const SITE_FAQS = [
   },
   {
     q: 'Do I need to pay anything to book an appointment?',
-    a: 'No. Booking takes no card and charges nothing. You pay your technician in person when the work is done, by card, tap or chip on their reader. The $120 diagnostic is paid at the visit and is separate from any repair you approve.',
+    a: 'No. Booking takes no card and charges nothing. You pay your technician in person when the work is done, by card, tap or chip on their reader. The $150 diagnostic is paid at the visit and is separate from any repair you approve.',
   },
   {
     q: 'What happens if I need to cancel or reschedule my appointment?',
-    a: 'Nothing is charged when you book, so canceling or rescheduling more than 2 hours before your appointment window costs nothing. Cancellations within 2 hours of the appointment are billed the $120 diagnostic as a late cancellation fee, and so are no-shows without notice.',
+    a: 'Nothing is charged when you book, so canceling or rescheduling more than 2 hours before your appointment window costs nothing. Cancellations within 2 hours of the appointment are billed the $150 diagnostic as a late cancellation fee, and so are no-shows without notice.',
   },
 
   // SERVICES
@@ -389,7 +389,7 @@ export async function shareAdaptivity(opts?: { title?: string; text?: string; ur
   const title = opts?.title || 'Adaptivity Performance';
   const text =
     opts?.text ||
-    `Mobile mechanic for Justin, Northlake & ${LOCAL_HUB.radiusMiles} miles around — book a $120 diagnostic visit. ${SITE_PHONE_DISPLAY}`;
+    `Mobile mechanic for Justin, Northlake & ${LOCAL_HUB.radiusMiles} miles around — book a $150 diagnostic visit. ${SITE_PHONE_DISPLAY}`;
   const url = opts?.url || SITE_ORIGIN;
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {

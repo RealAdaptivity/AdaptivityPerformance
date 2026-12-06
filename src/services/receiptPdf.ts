@@ -346,7 +346,7 @@ ${INVOICE_STYLES}
             <img class="logo" src="${escapeHtml(opts.logoUrl)}" alt=""/>
             <div>
               <h1 class="brand-name">Adaptivity Performance</h1>
-              <p class="brand-tag">Mobile auto repair · Justin, TX</p>
+              <p class="brand-tag">Mobile performance tuning &amp; auto repair · Justin, TX</p>
             </div>
           </div>
           <p class="biz">${escapeHtml(BUSINESS.legalName)}<br/>${escapeHtml(BUSINESS.address)}<br/>${escapeHtml(SITE_PHONE_DISPLAY)} · ${escapeHtml(BUSINESS.email)}</p>

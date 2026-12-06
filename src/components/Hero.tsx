@@ -55,7 +55,7 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_442px] lg:gap-x-14 lg:gap-y-8">
           <div className="lg:col-start-1 lg:row-start-1 self-end">
             <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-brand border border-brand/40 bg-brand/[0.08] rounded-full px-3.5 py-1.5">
-              Mobile auto repair · {LOCAL_HUB.city}, {LOCAL_HUB.state}
+              Mobile performance tuning &amp; auto repair
             </span>
             <h1 className="mt-5 sm:mt-6 font-heading font-bold text-white text-[40px] leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[66px]">
               We bring the shop

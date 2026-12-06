@@ -16,7 +16,7 @@ const svg = Buffer.from(`<svg width="${W}" height="${H}" xmlns="http://www.w3.or
 
   <text x="${L}" y="${SAFE + 28}" fill="#f97316" font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="17" font-weight="900" letter-spacing="1.8">WHAT WE OFFER</text>
 
-  <text x="${L}" y="${SAFE + 68}" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="800">$120 diagnostic hold</text>
+  <text x="${L}" y="${SAFE + 68}" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="800">$150 diagnostic hold</text>
   <text x="${L}" y="${SAFE + 92}" fill="#94a3b8" font-family="Arial, Helvetica, sans-serif" font-size="12.5">On-site labor + parts - you approve before charge</text>
 
   <text x="${L}" y="${SAFE + 132}" fill="#f97316" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800">MECHANICAL</text>

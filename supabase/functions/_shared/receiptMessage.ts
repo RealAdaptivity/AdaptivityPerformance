@@ -254,7 +254,7 @@ export function buildReceiptEmailHtml(r: ReceiptInput): string {
 <table role="presentation" style="width:100%;border-collapse:collapse"><tr>
 <td style="vertical-align:middle"><img src="${esc(site)}/logo-128.png" width="44" height="44" alt="" style="display:block;border-radius:10px"></td>
 <td style="vertical-align:middle;padding-left:12px"><div style="font-size:17px;font-weight:700">Adaptivity Performance</div>
-<div style="font-size:12px;color:#71717a">Mobile auto repair · Justin, TX</div></td>
+<div style="font-size:12px;color:#71717a">Mobile performance tuning &amp; auto repair · Justin, TX</div></td>
 <td style="vertical-align:middle;text-align:right">${refunded > 0 && refunded >= r.totalCents ? '<span style="display:inline-block;background:#fef3c7;color:#92400e;font-weight:700;font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px">REFUNDED</span>' : '<span style="display:inline-block;background:#dcfce7;color:#166534;font-weight:700;font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px">PAID</span>'}</td>
 </tr></table>
 <div style="font-size:13px;color:#52525b;margin-top:16px">Invoice ${esc(r.referenceCode)} · Paid ${esc(receiptDate(r.paidAt))}</div>

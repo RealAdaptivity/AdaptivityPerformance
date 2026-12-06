@@ -45,7 +45,7 @@ const svg = Buffer.from(`<svg width="${w}" height="${h}" xmlns="http://www.w3.or
   <rect x="${pad}" y="700" width="${w - pad * 2}" height="175" rx="22" fill="#f97316"/>
   <text x="${w / 2}" y="775" text-anchor="middle" fill="#0b0c10"
     font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="38" font-weight="900">
-    BOOK A $120 DIAGNOSTIC HOLD
+    BOOK A $150 DIAGNOSTIC HOLD
   </text>
   <text x="${w / 2}" y="830" text-anchor="middle" fill="#1c1917"
     font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">

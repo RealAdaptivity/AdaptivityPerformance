@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking, onOpenTracker }) 
           </div>
 
           <p className="text-slate-400 leading-relaxed">
-            Mobile auto repair from Justin, TX. ASE-certified technicians come to your driveway or workplace anywhere within {LOCAL_HUB.radiusMiles} miles — a $120 diagnostic, a price you approve before any work, and a 12-month / 12,000-mile warranty.
+            Mobile performance tuning and auto repair from Justin, TX. ASE-certified technicians come to your driveway or workplace anywhere within {LOCAL_HUB.radiusMiles} miles — a $150 diagnostic, a price you approve before any work, and a 12-month / 12,000-mile warranty.
           </p>
 
           <div className="flex items-center space-x-3 text-white font-semibold pt-1">
