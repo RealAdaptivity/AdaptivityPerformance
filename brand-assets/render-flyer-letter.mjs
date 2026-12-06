@@ -45,7 +45,7 @@ const svg = Buffer.from(`<svg width="${w}" height="${h}" xmlns="http://www.w3.or
   <rect x="${pad}" y="700" width="${w - pad * 2}" height="175" rx="22" fill="#f97316"/>
   <text x="${w / 2}" y="775" text-anchor="middle" fill="#0b0c10"
     font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="38" font-weight="900">
-    BOOK A $150 DIAGNOSTIC HOLD
+    CALL TO BOOK · DIAGNOSTICS $150
   </text>
   <text x="${w / 2}" y="830" text-anchor="middle" fill="#1c1917"
     font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">
@@ -117,7 +117,7 @@ const svg = Buffer.from(`<svg width="${w}" height="${h}" xmlns="http://www.w3.or
     · We book customers to your location
   </text>
   <text x="${pad + (w - pad * 2 - 30) / 2 + 70}" y="1805" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif" font-size="18">
-    · Holds, tracking &amp; payouts on our platform
+    · Scheduling, tracking &amp; payouts on our platform
   </text>
   <text x="${pad + (w - pad * 2 - 30) / 2 + 70}" y="1845" fill="#cbd5e1" font-family="Arial, Helvetica, sans-serif" font-size="18">
     · Keep your brand · Grow volume

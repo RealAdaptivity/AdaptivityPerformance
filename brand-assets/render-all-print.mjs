@@ -92,7 +92,8 @@ console.log('card ok');
 async function renderFlyer({ w, h, outPng, outJpg, label }) {
   const pad = Math.round(w * 0.07);
   const s = w / 2550;
-  const logoSize = Math.round(w * 0.2);
+  // On the half page w * 0.2 is taller than the gap above the name, so cap it by height.
+  const logoSize = Math.round(Math.min(w * 0.2, h * 0.17));
   const logo = await sharp('brand-assets/logo-mark-on-transparent.png')
     .resize(logoSize, logoSize, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .png()
@@ -119,7 +120,7 @@ async function renderFlyer({ w, h, outPng, outJpg, label }) {
   <rect x="${pad}" y="${Math.round(h * 0.42)}" width="${w - pad * 2}" height="${Math.round(h * 0.11)}" rx="${Math.round(24 * s)}" fill="#f97316"/>
   <text x="${w / 2}" y="${Math.round(h * 0.47)}" text-anchor="middle" fill="#0b0c10"
     font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="${Math.round(44 * s)}" font-weight="900">
-    BOOK A $150 DIAGNOSTIC HOLD
+    CALL TO BOOK · DIAGNOSTICS $150
   </text>
   <text x="${w / 2}" y="${Math.round(h * 0.505)}" text-anchor="middle" fill="#1c1917"
     font-family="Arial, Helvetica, sans-serif" font-size="${Math.round(28 * s)}" font-weight="700">

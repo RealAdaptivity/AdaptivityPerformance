@@ -8,7 +8,8 @@ async function renderFlyer({ w, h, outPng, outJpg, densityLabel }) {
   const s = w / 2550;
 
   // Logo mark scaled into the flyer (no rounded box — same black field as the page)
-  const logoScale = (w * 0.2) / 128;
+  // On the half page w * 0.2 is taller than the gap above the name, so cap it by height.
+  const logoScale = Math.min(w * 0.2, h * 0.17) / 128;
   const logoX = w / 2 - 64 * logoScale;
   const logoY = h * 0.04;
 
@@ -55,7 +56,7 @@ async function renderFlyer({ w, h, outPng, outJpg, densityLabel }) {
   <rect x="${pad}" y="${Math.round(h * 0.42)}" width="${w - pad * 2}" height="${Math.round(h * 0.11)}" rx="${Math.round(24 * s)}" fill="${ORANGE}"/>
   <text x="${w / 2}" y="${Math.round(h * 0.47)}" text-anchor="middle" fill="#0b0c10"
     font-family="Arial Black, Arial, Helvetica, sans-serif" font-size="${Math.round(44 * s)}" font-weight="900">
-    BOOK A $150 DIAGNOSTIC HOLD
+    CALL TO BOOK · DIAGNOSTICS $150
   </text>
   <text x="${w / 2}" y="${Math.round(h * 0.505)}" text-anchor="middle" fill="#1c1917"
     font-family="Arial, Helvetica, sans-serif" font-size="${Math.round(28 * s)}" font-weight="700">
