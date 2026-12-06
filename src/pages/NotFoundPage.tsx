@@ -5,7 +5,7 @@ import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
 
 export const NotFoundPage: React.FC = () => {
   return (
-    <div className="min-h-screen bg-[#08090d] flex items-center justify-center px-4 py-20">
+    <div className="min-h-screen bg-white flex items-center justify-center px-4 py-20">
       <div className="max-w-xl w-full text-center space-y-8">
 
         {/* Animated wrench icon */}
@@ -22,10 +22,10 @@ export const NotFoundPage: React.FC = () => {
           <div className="text-8xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-400 font-heading">
             404
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white font-heading">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-heading">
             Page Not Found
           </h1>
-          <p className="text-slate-400 text-sm leading-relaxed max-w-sm mx-auto">
+          <p className="text-slate-600 text-sm leading-relaxed max-w-sm mx-auto">
             Looks like this page drove off the lot. Let's get you back on the road — our mobile mechanics are standing by around Justin.
           </p>
         </div>
@@ -43,15 +43,15 @@ export const NotFoundPage: React.FC = () => {
           <a
             id="not-found-call-btn"
             href={SITE_PHONE_TEL}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-sm rounded-xl transition-all"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 bg-slate-900/[0.03] hover:bg-slate-900/5 border border-slate-200 text-slate-900 font-bold text-sm rounded-xl transition-all"
           >
-            <Phone className="w-4 h-4 text-orange-400" />
+            <Phone className="w-4 h-4 text-orange-600" />
             Call Us: {SITE_PHONE_DISPLAY}
           </a>
         </div>
 
         {/* Quick links */}
-        <div className="pt-4 border-t border-white/10 space-y-3">
+        <div className="pt-4 border-t border-slate-200 space-y-3">
           <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">Quick Links</p>
           <div className="flex flex-wrap justify-center gap-2 text-xs">
             {([
@@ -65,7 +65,7 @@ export const NotFoundPage: React.FC = () => {
               <button
                 key={page}
                 onClick={() => navigateSite(page)}
-                className="px-3 py-1.5 bg-white/5 hover:bg-orange-500/10 border border-white/10 hover:border-orange-500/30 text-slate-300 hover:text-orange-400 rounded-lg transition-all"
+                className="px-3 py-1.5 bg-slate-900/[0.03] hover:bg-orange-500/10 border border-slate-200 hover:border-orange-500/30 text-slate-700 hover:text-orange-600 rounded-lg transition-all"
               >
                 {label}
               </button>
@@ -75,7 +75,7 @@ export const NotFoundPage: React.FC = () => {
 
         {/* Location badge */}
         <div className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-          <MapPin className="w-3.5 h-3.5 text-orange-400" />
+          <MapPin className="w-3.5 h-3.5 text-orange-600" />
           Mobile Mechanic Serving Justin, Northlake, Argyle & 20 Miles Around
         </div>
 

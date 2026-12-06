@@ -38,19 +38,19 @@ const PERFORMANCE_SERVICES = [
 
 export const PerformanceSection: React.FC<PerformanceSectionProps> = ({ onOpenBooking }) => {
   return (
-    <section id="performance" className="py-20 bg-[#0b0c10] relative">
+    <section id="performance" className="py-20 bg-white relative">
       <div className="container mx-auto px-4 relative z-10">
 
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-          <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20">
+          <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20">
             <Flame className="w-3.5 h-3.5" />
             <span>Mobile Performance Tuning &amp; Installs</span>
           </div>
-          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white">
+          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">
             Performance Tuning <span className="text-orange-500">&amp; Installs</span>
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base">
+          <p className="text-slate-600 text-sm sm:text-base">
             ECU tunes, cold air intakes, exhaust, lift and leveling kits, and towing upgrades: our technicians tune and install them in your driveway, price the job before they start, and back the labor with our warranty.
           </p>
         </div>
@@ -60,29 +60,29 @@ export const PerformanceSection: React.FC<PerformanceSectionProps> = ({ onOpenBo
           {PERFORMANCE_SERVICES.map((item, index) => (
             <div
               key={index}
-              className="bg-gradient-to-b from-[#12141c] to-[#0d0e14] p-6 rounded-2xl border border-white/10 hover:border-orange-500/40 transition-all group shadow-xl space-y-4"
+              className="bg-gradient-to-b from-slate-50 to-slate-100 p-6 rounded-2xl border border-slate-200 hover:border-orange-500/40 transition-all group shadow-xl space-y-4"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-orange-500/10 text-orange-400 border border-orange-500/20">
+                <span className="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded bg-orange-500/10 text-orange-600 border border-orange-500/20">
                   {item.tag}
                 </span>
-                <span className="font-extrabold text-sm text-amber-400 font-heading">
+                <span className="font-extrabold text-sm text-amber-700 font-heading">
                   {item.highlightPrice}
                 </span>
               </div>
 
-              <h3 className="font-heading text-xl font-bold text-white group-hover:text-orange-400 transition-colors">
+              <h3 className="font-heading text-xl font-bold text-slate-900 group-hover:text-orange-600 transition-colors">
                 {item.title}
               </h3>
 
-              <p className="text-xs text-slate-400 leading-relaxed">
+              <p className="text-xs text-slate-600 leading-relaxed">
                 {item.description}
               </p>
 
-              <div className="space-y-2 pt-2 border-t border-white/5">
+              <div className="space-y-2 pt-2 border-t border-slate-200">
                 {item.specs.map((spec, sIdx) => (
-                  <div key={sIdx} className="flex items-center space-x-2 text-xs text-slate-300">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-orange-400 flex-shrink-0" />
+                  <div key={sIdx} className="flex items-center space-x-2 text-xs text-slate-700">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-orange-600 flex-shrink-0" />
                     <span>{spec}</span>
                   </div>
                 ))}
@@ -90,7 +90,7 @@ export const PerformanceSection: React.FC<PerformanceSectionProps> = ({ onOpenBo
 
               <button
                 onClick={onOpenBooking}
-                className="w-full mt-2 py-2.5 bg-slate-800 hover:bg-orange-500 text-slate-200 hover:text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-1.5"
+                className="w-full mt-2 py-2.5 bg-slate-100 hover:bg-orange-500 text-slate-800 hover:text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-1.5"
               >
                 <span>Call for a Quote</span>
                 <ArrowRight className="w-3.5 h-3.5" />

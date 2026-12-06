@@ -109,50 +109,50 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
       <div 
-        className="bg-[#12141c] border border-white/10 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-slate-100"
+        className="bg-slate-50 border border-slate-200 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden text-slate-800"
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 bg-[#1a1d28] border-b border-white/10 flex items-center justify-between">
+        <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-orange-400">
+            <div className="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-orange-600">
               <Wrench className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center space-x-2">
-                <h2 className="font-heading font-extrabold text-lg text-white">Join Adaptivity as a Mobile Tech</h2>
-                <span className="text-[11px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold">
+                <h2 className="font-heading font-extrabold text-lg text-slate-900">Join Adaptivity as a Mobile Tech</h2>
+                <span className="text-[11px] bg-emerald-500/20 text-emerald-700 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold">
                   70% Revenue Split to Techs + 100% Tips
                 </span>
               </div>
-              <p className="text-xs text-slate-400">Justin, Northlake, Argyle & Denton County Mobile Dispatch Network</p>
+              <p className="text-xs text-slate-600">Justin, Northlake, Argyle & Denton County Mobile Dispatch Network</p>
             </div>
           </div>
 
           <button 
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors"
+            className="w-8 h-8 rounded-lg bg-slate-900/[0.03] hover:bg-slate-900/5 flex items-center justify-center text-slate-600 hover:text-slate-900 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Benefits Strip */}
-        <div className="bg-gradient-to-r from-amber-950/40 via-orange-950/40 to-slate-900 border-b border-white/5 px-6 py-3 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-300">
+        <div className="bg-gradient-to-r from-amber-50 via-orange-50 to-slate-50 border-b border-slate-200 px-6 py-3 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-700">
           <div className="flex items-center space-x-2">
-            <Wrench className="w-4 h-4 text-orange-400 flex-shrink-0" />
+            <Wrench className="w-4 h-4 text-orange-600 flex-shrink-0" />
             <span>Must Own Tools</span>
           </div>
           <div className="flex items-center space-x-2">
-            <Truck className="w-4 h-4 text-amber-400 flex-shrink-0" />
+            <Truck className="w-4 h-4 text-amber-700 flex-shrink-0" />
             <span>Own Rig/Truck</span>
           </div>
           <div className="flex items-center space-x-2">
-            <DollarSign className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+            <DollarSign className="w-4 h-4 text-emerald-700 flex-shrink-0" />
             <span>70% Labor Payout</span>
           </div>
           <div className="flex items-center space-x-2">
-            <Compass className="w-4 h-4 text-blue-400 flex-shrink-0" />
+            <Compass className="w-4 h-4 text-blue-700 flex-shrink-0" />
             <span>Set Own Territory</span>
           </div>
         </div>
@@ -161,18 +161,18 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
         <div className="flex-grow overflow-y-auto p-6">
           {isSubmitted ? (
             <div className="py-12 text-center space-y-4">
-              <div className="w-16 h-16 bg-emerald-500/20 border border-emerald-500/40 rounded-full flex items-center justify-center mx-auto text-emerald-400 animate-bounce">
+              <div className="w-16 h-16 bg-emerald-500/20 border border-emerald-500/40 rounded-full flex items-center justify-center mx-auto text-emerald-700 animate-bounce">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="text-2xl font-heading font-black text-white">Technician Application Received!</h3>
-              <p className="text-sm text-slate-300 max-w-md mx-auto">
+              <h3 className="text-2xl font-heading font-black text-slate-900">Technician Application Received!</h3>
+              <p className="text-sm text-slate-700 max-w-md mx-auto">
                 Thanks, <strong>{name}</strong>. Your application is in our admin inbox. We’ll contact you at{' '}
                 <strong>{phone}</strong> within 24 hours to talk through next steps, including the contractor
                 agreement and your W-9.
               </p>
-              <p className="text-xs text-slate-400 max-w-md mx-auto">
+              <p className="text-xs text-slate-600 max-w-md mx-auto">
                 Preferred work style:{' '}
-                <strong className="text-white">
+                <strong className="text-slate-900">
                   {jobCapacity === 'multi' ? 'Multi-job (take several jobs)' : 'Standalone (one job at a time)'}
                 </strong>
                 . You can change this anytime by telling dispatch.
@@ -189,7 +189,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
           ) : (
             <form onSubmit={handleFormSubmit} className="space-y-6">
               {/* Form Step Indicators */}
-              <div className="flex items-center justify-between text-xs border-b border-white/10 pb-4">
+              <div className="flex items-center justify-between text-xs border-b border-slate-200 pb-4">
                 <div className="flex items-center space-x-4 font-semibold">
                   <span className={`px-2.5 py-1 rounded-lg ${step === 1 ? 'bg-orange-500 text-white' : 'bg-white/5 text-slate-400'}`}>
                     1. Contact Info
@@ -201,69 +201,69 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     3. Rig & Pay Setup
                   </span>
                 </div>
-                <span className="text-slate-400 font-mono">Step {step} of 3</span>
+                <span className="text-slate-600 font-mono">Step {step} of 3</span>
               </div>
 
               {/* STEP 1: Personal Info */}
               {step === 1 && (
                 <div className="space-y-4">
-                  <h3 className="font-heading font-extrabold text-base text-white">Applicant Contact & Experience</h3>
+                  <h3 className="font-heading font-extrabold text-base text-slate-900">Applicant Contact & Experience</h3>
                   
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div>
-                      <label className="block text-slate-300 font-semibold mb-1">Full Name</label>
+                      <label className="block text-slate-700 font-semibold mb-1">Full Name</label>
                       <input
                         type="text"
                         required
                         value={name}
                         onChange={e => setName(e.target.value)}
                         placeholder="e.g. Jason Myers"
-                        className="w-full bg-slate-900/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-orange-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-orange-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-slate-300 font-semibold mb-1">Mobile Phone (For Dispatch Texts)</label>
+                      <label className="block text-slate-700 font-semibold mb-1">Mobile Phone (For Dispatch Texts)</label>
                       <input
                         type="tel"
                         required
                         value={phone}
                         onChange={e => setPhone(e.target.value)}
                         placeholder="(940) 555-0192"
-                        className="w-full bg-slate-900/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-orange-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-orange-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-slate-300 font-semibold mb-1">Email Address</label>
+                      <label className="block text-slate-700 font-semibold mb-1">Email Address</label>
                       <input
                         type="email"
                         required
                         value={email}
                         onChange={e => setEmail(e.target.value)}
                         placeholder="mechanic@gmail.com"
-                        className="w-full bg-slate-900/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-orange-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-orange-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-slate-300 font-semibold mb-1">Home / Service Base Zip Code</label>
+                      <label className="block text-slate-700 font-semibold mb-1">Home / Service Base Zip Code</label>
                       <input
                         type="text"
                         required
                         value={zip}
                         onChange={e => setZip(e.target.value)}
                         placeholder="76247"
-                        className="w-full bg-slate-900/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-orange-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-orange-500"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-slate-300 font-semibold mb-1">Years of Experience</label>
+                      <label className="block text-slate-700 font-semibold mb-1">Years of Experience</label>
                       <select
                         value={yearsExp}
                         onChange={e => setYearsExp(e.target.value)}
-                        className="w-full bg-slate-900/80 border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-orange-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-orange-500"
                       >
                         <option value="2-4 Years">2-4 Years Professional Experience</option>
                         <option value="5-8 Years">5-8 Years Senior Technician</option>
@@ -272,7 +272,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     </div>
 
                     <div>
-                      <label className="block text-slate-300 font-semibold mb-1.5">
+                      <label className="block text-slate-700 font-semibold mb-1.5">
                         Trade specialties (select all that apply)
                       </label>
                       <div className="grid grid-cols-2 gap-2 text-xs">
@@ -296,8 +296,8 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                               onClick={() => toggleTrade(trade)}
                               className={`p-2.5 rounded-xl border text-left font-semibold transition-all ${
                                 on
-                                  ? 'bg-orange-500/20 border-orange-500 text-orange-300'
-                                  : 'bg-white/5 border-white/10 text-slate-400'
+                                  ? 'bg-orange-500/20 border-orange-500 text-orange-700'
+                                  : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                               }`}
                             >
                               {on ? '✓ ' : '+ '}
@@ -309,9 +309,9 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     </div>
 
                     <div>
-                      <label className="block text-slate-300 font-semibold mb-1">Do You Own a Reliable Truck/Van for Dispatch?</label>
+                      <label className="block text-slate-700 font-semibold mb-1">Do You Own a Reliable Truck/Van for Dispatch?</label>
                       <div className="flex items-center space-x-4 pt-2">
-                        <label className="flex items-center space-x-2 text-white font-medium cursor-pointer">
+                        <label className="flex items-center space-x-2 text-slate-900 font-medium cursor-pointer">
                           <input
                             type="radio"
                             checked={hasVehicle}
@@ -320,7 +320,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                           />
                           <span>Yes (Truck / Van / Utility Rig)</span>
                         </label>
-                        <label className="flex items-center space-x-2 text-white font-medium cursor-pointer">
+                        <label className="flex items-center space-x-2 text-slate-900 font-medium cursor-pointer">
                           <input
                             type="radio"
                             checked={!hasVehicle}
@@ -351,14 +351,14 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="font-heading font-extrabold text-base text-white flex items-center gap-2">
+                      <h3 className="font-heading font-extrabold text-base text-slate-900 flex items-center gap-2">
                         <Wrench className="w-4 h-4 text-orange-500" />
                         Technician Tool Ownership Verification
                       </h3>
-                      <p className="text-xs text-slate-400">Mobile mechanics must provide their own hand, power, & diagnostic tools.</p>
+                      <p className="text-xs text-slate-600">Mobile mechanics must provide their own hand, power, & diagnostic tools.</p>
                     </div>
 
-                    <span className="text-xs font-bold px-3 py-1 rounded-lg bg-orange-500/20 text-orange-400 border border-orange-500/30">
+                    <span className="text-xs font-bold px-3 py-1 rounded-lg bg-orange-500/20 text-orange-600 border border-orange-500/30">
                       {checkedToolCount} of 8 Verified
                     </span>
                   </div>
@@ -367,81 +367,81 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     <div 
                       onClick={() => toggleTool('obdScanner')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.obdScanner ? 'bg-orange-950/20 border-orange-500 text-white' : 'bg-white/[0.02] border-white/10 text-slate-400'
+                        tools.obdScanner ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Bi-Directional OBD-II Scanner</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.obdScanner ? 'text-orange-400' : 'text-slate-600'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.obdScanner ? 'text-orange-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('impactTools')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.impactTools ? 'bg-orange-950/20 border-orange-500 text-white' : 'bg-white/[0.02] border-white/10 text-slate-400'
+                        tools.impactTools ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Cordless Impact Wrenches (1/2" & 3/8")</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.impactTools ? 'text-orange-400' : 'text-slate-600'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.impactTools ? 'text-orange-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('floorJack')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.floorJack ? 'bg-orange-950/20 border-orange-500 text-white' : 'bg-white/[0.02] border-white/10 text-slate-400'
+                        tools.floorJack ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Low-Profile Floor Jack & Heavy Jack Stands</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.floorJack ? 'text-orange-400' : 'text-slate-600'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.floorJack ? 'text-orange-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('multimeter')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.multimeter ? 'bg-orange-950/20 border-orange-500 text-white' : 'bg-white/[0.02] border-white/10 text-slate-400'
+                        tools.multimeter ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Digital Multimeter & Probe Tester</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.multimeter ? 'text-orange-400' : 'text-slate-600'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.multimeter ? 'text-orange-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('brakeBleeder')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.brakeBleeder ? 'bg-orange-950/20 border-orange-500 text-white' : 'bg-white/[0.02] border-white/10 text-slate-400'
+                        tools.brakeBleeder ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Brake Caliper Tool Kit & Pressure Bleeder</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.brakeBleeder ? 'text-orange-400' : 'text-slate-600'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.brakeBleeder ? 'text-orange-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('torqueWrench')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.torqueWrench ? 'bg-orange-950/20 border-orange-500 text-white' : 'bg-white/[0.02] border-white/10 text-slate-400'
+                        tools.torqueWrench ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Calibrated Torque Wrenches (Ft-lbs / In-lbs)</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.torqueWrench ? 'text-orange-400' : 'text-slate-600'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.torqueWrench ? 'text-orange-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('oilCatch')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.oilCatch ? 'bg-orange-950/20 border-orange-500 text-white' : 'bg-white/[0.02] border-white/10 text-slate-400'
+                        tools.oilCatch ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Spill-Proof Fluid Catch & Transfer Pumps</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.oilCatch ? 'text-orange-400' : 'text-slate-600'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.oilCatch ? 'text-orange-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('handToolsSet')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.handToolsSet ? 'bg-orange-950/20 border-orange-500 text-white' : 'bg-white/[0.02] border-white/10 text-slate-400'
+                        tools.handToolsSet ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Complete Metric & SAE Socket / Wrench Set</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.handToolsSet ? 'text-orange-400' : 'text-slate-600'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.handToolsSet ? 'text-orange-600' : 'text-slate-500'}`} />
                     </div>
                   </div>
 
@@ -449,7 +449,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white"
+                      className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900"
                     >
                       ← Back
                     </button>
@@ -468,13 +468,13 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
               {/* STEP 3: Certifications & Pay Option */}
               {step === 3 && (
                 <div className="space-y-4">
-                  <h3 className="font-heading font-extrabold text-base text-white flex items-center gap-2">
-                    <Award className="w-4 h-4 text-amber-400" />
+                  <h3 className="font-heading font-extrabold text-base text-slate-900 flex items-center gap-2">
+                    <Award className="w-4 h-4 text-amber-700" />
                     ASE Certifications & Compensation Structure
                   </h3>
 
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold text-slate-300">ASE Certifications Held (Select all that apply):</label>
+                    <label className="block text-xs font-semibold text-slate-700">ASE Certifications Held (Select all that apply):</label>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                       {['A1 Engine Repair', 'A4 Brakes', 'A5 Suspension', 'A6 Electrical', 'A7 Heating/AC', 'A8 Performance', 'ASE Master Tech', 'L1 Advanced Diagnostics'].map(cert => (
                         <button
@@ -483,8 +483,8 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                           onClick={() => toggleAse(cert)}
                           className={`p-2 rounded-lg border text-left text-[11px] font-semibold transition-all ${
                             aseCerts.includes(cert)
-                              ? 'bg-amber-500/20 border-amber-500 text-amber-400'
-                              : 'bg-white/5 border-white/10 text-slate-400'
+                              ? 'bg-amber-500/20 border-amber-500 text-amber-700'
+                              : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                           }`}
                         >
                           {aseCerts.includes(cert) ? '✓ ' : '+ '} {cert}
@@ -494,7 +494,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                   </div>
 
                   <div className="space-y-2 pt-2">
-                    <label className="block text-xs font-semibold text-slate-300">
+                    <label className="block text-xs font-semibold text-slate-700">
                       How do you want to work? (changeable later in Settings)
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -503,15 +503,15 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                         onClick={() => setJobCapacity('multi')}
                         className={`p-4 rounded-xl border text-left transition-all ${
                           jobCapacity === 'multi'
-                            ? 'bg-emerald-950/30 border-emerald-500 text-white'
-                            : 'bg-white/5 border-white/10 text-slate-400'
+                            ? 'bg-emerald-50 border-emerald-500 text-slate-900'
+                            : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                         }`}
                       >
-                        <div className="flex items-center gap-2 font-bold text-sm text-emerald-400 mb-1">
+                        <div className="flex items-center gap-2 font-bold text-sm text-emerald-700 mb-1">
                           <Layers className="w-4 h-4" />
                           Multi-job
                         </div>
-                        <p className="text-[11px] text-slate-300">
+                        <p className="text-[11px] text-slate-700">
                           Claim and juggle multiple active dispatches — best if you want max volume and earnings.
                         </p>
                       </button>
@@ -520,15 +520,15 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                         onClick={() => setJobCapacity('standalone')}
                         className={`p-4 rounded-xl border text-left transition-all ${
                           jobCapacity === 'standalone'
-                            ? 'bg-sky-950/30 border-sky-500 text-white'
-                            : 'bg-white/5 border-white/10 text-slate-400'
+                            ? 'bg-sky-50 border-sky-500 text-slate-900'
+                            : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                         }`}
                       >
-                        <div className="flex items-center gap-2 font-bold text-sm text-sky-400 mb-1">
+                        <div className="flex items-center gap-2 font-bold text-sm text-sky-700 mb-1">
                           <User className="w-4 h-4" />
                           Standalone (single)
                         </div>
-                        <p className="text-[11px] text-slate-300">
+                        <p className="text-[11px] text-slate-700">
                           One active job at a time — focus on a single customer until that job is done.
                         </p>
                       </button>
@@ -536,27 +536,27 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                   </div>
 
                   <div className="space-y-2 pt-2">
-                    <label className="block text-xs font-semibold text-slate-300">Preferred Pay Plan:</label>
+                    <label className="block text-xs font-semibold text-slate-700">Preferred Pay Plan:</label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                       <div
                         onClick={() => setPayPreference('revshare')}
                         className={`p-4 rounded-xl border cursor-pointer transition-all ${
-                          payPreference === 'revshare' ? 'bg-emerald-950/30 border-emerald-500 text-white' : 'bg-white/5 border-white/10 text-slate-400'
+                          payPreference === 'revshare' ? 'bg-emerald-50 border-emerald-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                         }`}
                       >
-                        <div className="flex items-center justify-between font-bold text-sm text-emerald-400 mb-1">
+                        <div className="flex items-center justify-between font-bold text-sm text-emerald-700 mb-1">
                           <span>70/30 Revenue Split + 100% Tips</span>
                           <span>Mechanic Keeps 70%</span>
                         </div>
-                        <p className="text-[11px] text-slate-300">Mechanics keep {TECH_LABOR_SHARE_PERCENT}% of labor billed ({100 - TECH_LABOR_SHARE_PERCENT}% platform) — ${TECH_HOURLY_DOLLARS} for every hour billed at our ${LABOR_RATE_PER_HOUR_DOLLARS}/hr rate.</p>
+                        <p className="text-[11px] text-slate-700">Mechanics keep {TECH_LABOR_SHARE_PERCENT}% of labor billed ({100 - TECH_LABOR_SHARE_PERCENT}% platform) — ${TECH_HOURLY_DOLLARS} for every hour billed at our ${LABOR_RATE_PER_HOUR_DOLLARS}/hr rate.</p>
                       </div>
 
                       <div
-                        className="p-4 rounded-xl border border-white/10 bg-white/[0.03] text-slate-500 cursor-not-allowed opacity-80 relative"
+                        className="p-4 rounded-xl border border-slate-200 bg-slate-900/[0.03] text-slate-500 cursor-not-allowed opacity-80 relative"
                         aria-disabled="true"
                         title="Flat hourly is coming soon"
                       >
-                        <span className="absolute top-3 right-3 text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/40">
+                        <span className="absolute top-3 right-3 text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-700 border border-orange-500/40">
                           Coming soon
                         </span>
                         <div className="flex items-center justify-between font-bold text-sm text-slate-500 mb-1 pr-24">
@@ -570,9 +570,9 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     </div>
                   </div>
 
-                  <div className="bg-slate-950 border border-white/10 p-3.5 rounded-xl text-xs space-y-1">
-                    <strong className="text-emerald-400 font-bold block">How you get paid</strong>
-                    <p className="text-[11px] text-slate-300">
+                  <div className="bg-white border border-slate-200 p-3.5 rounded-xl text-xs space-y-1">
+                    <strong className="text-emerald-700 font-bold block">How you get paid</strong>
+                    <p className="text-[11px] text-slate-700">
                       Customers pay at the vehicle when the job is done (card or tap on Square, cash, or Zelle), and every payment is
                       reported to dispatch when the job is done. You keep {TECH_LABOR_SHARE_PERCENT}% of the diagnostic and
                       labor, plus the travel fee, the parts pickup fee and any parts you bought, in full. Tips are yours. No side deals
@@ -580,25 +580,25 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     </p>
                   </div>
 
-                  <div className="bg-amber-950/40 border border-amber-500/30 p-3.5 rounded-xl text-xs space-y-2">
-                    <strong className="text-amber-300 font-bold block">Liability &amp; insurance</strong>
-                    <p className="text-[11px] text-slate-300 leading-relaxed">{TECH_LIABILITY_SUMMARY}</p>
-                    <p className="text-[11px] text-slate-400 leading-relaxed">{TECH_INSURANCE_RECOMMENDATION}</p>
-                    <p className="text-[11px] text-slate-400 leading-relaxed">{TECH_WORKERS_COMP_NOTICE}</p>
+                  <div className="bg-amber-50 border border-amber-500/30 p-3.5 rounded-xl text-xs space-y-2">
+                    <strong className="text-amber-700 font-bold block">Liability &amp; insurance</strong>
+                    <p className="text-[11px] text-slate-700 leading-relaxed">{TECH_LIABILITY_SUMMARY}</p>
+                    <p className="text-[11px] text-slate-600 leading-relaxed">{TECH_INSURANCE_RECOMMENDATION}</p>
+                    <p className="text-[11px] text-slate-600 leading-relaxed">{TECH_WORKERS_COMP_NOTICE}</p>
                     <label className="flex items-start gap-2.5 cursor-pointer pt-1">
                       <input
                         type="checkbox"
                         checked={acceptedLiability}
                         onChange={(e) => setAcceptedLiability(e.target.checked)}
-                        className="mt-0.5 rounded border-white/20"
+                        className="mt-0.5 rounded border-slate-200"
                         required
                       />
-                      <span className="text-[11px] text-slate-200 leading-relaxed">{TECH_LIABILITY_ACK_LABEL}</span>
+                      <span className="text-[11px] text-slate-800 leading-relaxed">{TECH_LIABILITY_ACK_LABEL}</span>
                     </label>
                   </div>
 
                   {submitError && (
-                    <p className="text-xs text-amber-400 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2">
+                    <p className="text-xs text-amber-700 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2">
                       {submitError}
                     </p>
                   )}
@@ -607,7 +607,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     <button
                       type="button"
                       onClick={() => setStep(2)}
-                      className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white"
+                      className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900"
                     >
                       ← Back
                     </button>

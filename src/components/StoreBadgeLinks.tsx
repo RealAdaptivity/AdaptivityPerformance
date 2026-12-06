@@ -31,10 +31,10 @@ export const StoreBadgeLinks: React.FC<StoreBadgeLinksProps> = ({
           aria-label="Download on the App Store"
           className={`inline-flex items-center gap-2.5 ${height} px-4 rounded-xl bg-black border border-white/20 hover:border-white/40 hover:bg-black/90 transition-colors`}
         >
-          <AppleLogo className="w-5 h-5 text-white shrink-0" />
+          <AppleLogo className="w-5 h-5 text-slate-900 shrink-0" />
           <span className="flex flex-col leading-none text-left">
-            <span className={`${textSub} text-slate-300`}>Download on the</span>
-            <span className={`${textMain} font-semibold text-white`}>App Store</span>
+            <span className={`${textSub} text-slate-700`}>Download on the</span>
+            <span className={`${textMain} font-semibold text-slate-900`}>App Store</span>
           </span>
         </a>
       ) : null}
@@ -47,8 +47,8 @@ export const StoreBadgeLinks: React.FC<StoreBadgeLinksProps> = ({
         >
           <GooglePlayLogo className="w-5 h-5 shrink-0" />
           <span className="flex flex-col leading-none text-left">
-            <span className={`${textSub} text-slate-300`}>Get it on</span>
-            <span className={`${textMain} font-semibold text-white`}>Google Play</span>
+            <span className={`${textSub} text-slate-700`}>Get it on</span>
+            <span className={`${textMain} font-semibold text-slate-900`}>Google Play</span>
           </span>
         </a>
       ) : null}

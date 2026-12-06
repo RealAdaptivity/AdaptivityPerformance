@@ -45,22 +45,22 @@ export const ReviewRequestCard: React.FC<Props> = ({ bookingId, vehicleDescripti
         type="button"
         onClick={dismiss}
         aria-label="Dismiss review request"
-        className="absolute top-3 right-3 p-1.5 text-slate-500 hover:text-white rounded-full hover:bg-white/10 transition-colors"
+        className="absolute top-3 right-3 p-1.5 text-slate-500 hover:text-slate-900 rounded-full hover:bg-slate-900/5 transition-colors"
       >
         <X className="w-4 h-4" />
       </button>
 
-      <div className="flex items-center gap-1 text-amber-400">
+      <div className="flex items-center gap-1 text-amber-700">
         {[0, 1, 2, 3, 4].map((i) => (
           <Star key={i} className="w-4 h-4 fill-current" />
         ))}
       </div>
 
       <div className="space-y-1 pr-6">
-        <p className="text-sm font-bold text-white">
+        <p className="text-sm font-bold text-slate-900">
           How did we do{vehicleDescription ? ` on the ${vehicleDescription}` : ''}?
         </p>
-        <p className="text-xs text-slate-400 leading-relaxed">
+        <p className="text-xs text-slate-600 leading-relaxed">
           {techName ? `${techName} and the` : 'The'} team would appreciate 30 seconds of your time. Reviews
           are how neighbors in your zip find us — it is the whole marketing budget.
         </p>
@@ -86,7 +86,7 @@ export const ReviewRequestCard: React.FC<Props> = ({ bookingId, vehicleDescripti
             trackEvent(CONVERSION_EVENTS.referralShared, { source: 'portal_post_job', method: 'native' });
             void shareAdaptivity();
           }}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-white/15 text-xs font-bold text-slate-200 hover:border-white/30 transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 hover:border-slate-300 transition-colors"
         >
           <Share2 className="w-3.5 h-3.5" />
           Tell a neighbor

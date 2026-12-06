@@ -11,19 +11,16 @@
 
 :root {
   font-family: 'Outfit', system-ui, -apple-system, sans-serif;
-  color-scheme: dark;
-  background-color: #0b0c10;
-  color: #f1f5f9;
+  color-scheme: light;
+  background-color: #ffffff;
+  color: #0f172a;
 }
 
 body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-  background-color: #0b0c10;
-  background-image: 
-    radial-gradient(circle at 15% 15%, rgba(255, 85, 0, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 85% 65%, rgba(255, 140, 0, 0.05) 0%, transparent 45%);
+  background-color: #ffffff;
 }
 
 .font-heading {
@@ -35,10 +32,10 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0c10;
+  background: #f1f5f9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #252833;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -58,20 +55,19 @@ body {
 
 /* Glassmorphism card */
 .glass-panel {
-  background: rgba(18, 20, 26, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 .glass-panel-hover:hover {
   border-color: rgba(255, 85, 0, 0.4);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 85, 0, 0.15);
+  box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(255, 85, 0, 0.12);
 }
 
 /* Metallic badge */
 .metallic-border {
   border: 1px solid transparent;
-  background-image: linear-gradient(#12141a, #12141a), linear-gradient(135deg, rgba(255,85,0,0.6), rgba(255,255,255,0.1), rgba(255,85,0,0.2));
+  background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(135deg, rgba(255,85,0,0.6), rgba(15,23,42,0.1), rgba(255,85,0,0.2));
   background-origin: border-box;
   background-clip: padding-box, border-box;
 }
@@ -117,7 +113,7 @@ body {
 }
 
 .animate-shimmer {
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
   background-size: 200% 100%;
   animation: shimmer 2.5s infinite;
 }
@@ -132,7 +128,7 @@ body {
 }
 .hover-lift:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 85, 0, 0.15);
+  box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.2), 0 0 0 1px rgba(255, 85, 0, 0.12);
   border-color: rgba(255, 85, 0, 0.4);
 }
 
@@ -238,4 +234,101 @@ html {
 .slide-confirm:focus-visible {
   outline: 2px solid var(--color-brand-soft);
   outline-offset: 3px;
+}
+
+/* Drive-in scroll scene (DriveInSection). The section is tall and its stage is
+   sticky; script writes --p, --car-x, --wheel, --speed, --lights, --pitch,
+   --rev, --line0..2 and --cta on the stage as you scroll. */
+.drive-in {
+  height: 340vh;
+}
+@media (max-width: 640px) {
+  .drive-in {
+    height: 280vh;
+  }
+}
+.drive-car {
+  transform: translateX(calc(-50% + var(--car-x, 0px) + var(--rev, 0px))) rotate(var(--pitch, 0deg));
+  transform-origin: 50% 90%;
+  will-change: transform;
+}
+.drive-wheel {
+  transform: rotate(var(--wheel, 0deg));
+  transform-origin: 0 0;
+}
+.drive-beam {
+  opacity: calc(var(--lights, 0) * 0.9);
+  transition: opacity 0.08s linear;
+}
+.drive-headlight {
+  opacity: calc(0.45 + var(--lights, 0) * 0.55);
+}
+.drive-smoke {
+  opacity: var(--smoke, 0);
+  transform: scale(calc(0.6 + var(--smoke, 0) * 0.8));
+  transform-origin: 60px 180px;
+}
+.drive-speed {
+  opacity: var(--speed, 0);
+  transform: translateX(calc(var(--p, 0) * -600px));
+}
+.drive-skyline {
+  transform: translateX(calc(var(--p, 0) * -25%));
+}
+.drive-dashes {
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 56px, transparent 56px 120px);
+}
+.drive-line {
+  opacity: 0;
+}
+.drive-line:nth-child(1) {
+  opacity: var(--line0, 0);
+  transform: translateY(calc((1 - var(--line0, 0)) * 28px)) scale(calc(0.94 + var(--line0, 0) * 0.06));
+}
+.drive-line:nth-child(2) {
+  opacity: var(--line1, 0);
+  transform: translateY(calc((1 - var(--line1, 0)) * 28px)) scale(calc(0.94 + var(--line1, 0) * 0.06));
+}
+.drive-line:nth-child(3) {
+  opacity: var(--line2, 0);
+  transform: translateY(calc((1 - var(--line2, 0)) * 28px)) scale(calc(0.94 + var(--line2, 0) * 0.06));
+}
+.drive-cta {
+  opacity: var(--cta, 0);
+  transform: translateY(calc((1 - var(--cta, 0)) * 28px));
+  pointer-events: none;
+}
+.drive-stage[data-cta='on'] .drive-cta {
+  pointer-events: auto;
+}
+/* Reduced motion: one screen, the car parked with its lights on, the offer up. */
+.drive-stage[data-still='true'] .drive-cta {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.drive-stage[data-still='true'] .drive-beam {
+  opacity: 0.9;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drive-in {
+    height: auto;
+  }
+}
+.drive-shake {
+  transform: translate(var(--shake, 0px), calc(var(--shake, 0px) * -0.6));
+}
+.drive-car {
+  transform: translateX(calc(-50% + var(--car-x, 0px) + var(--rev, 0px))) rotate(var(--pitch, 0deg)) scale(var(--zoom, 1));
+}
+.drive-dashes {
+  transform: translateX(var(--rush, 0px));
+}
+.drive-skyline {
+  transform: translateX(calc(var(--rush, 0px) * 0.12));
+}
+.drive-flame {
+  opacity: var(--smoke, 0);
+  transform: scaleX(calc(0.4 + var(--smoke, 0) * 1.4));
+  transform-origin: 30px 161px;
 }

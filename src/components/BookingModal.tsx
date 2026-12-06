@@ -145,15 +145,15 @@ const VEHICLE_CLASS_LABEL: Record<VehicleClass, string> = { regular: '', europea
 const money = (n: number) => `$${n % 1 === 0 ? n : n.toFixed(2)}`;
 
 const inputClass = (invalid: boolean) =>
-  `w-full min-h-[52px] rounded-2xl border bg-[#12141c] px-4 text-base text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand/60 ${
-    invalid ? 'border-amber-400/70' : 'border-white/[0.12]'
+  `w-full min-h-[52px] rounded-2xl border bg-slate-50 px-4 text-base text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand/60 ${
+    invalid ? 'border-amber-400/70' : 'border-slate-200'
   }`;
-const labelClass = 'mb-2 block text-xs font-semibold uppercase tracking-[0.06em] text-slate-400';
+const labelClass = 'mb-2 block text-xs font-semibold uppercase tracking-[0.06em] text-slate-600';
 const optionalTag = <span className="normal-case tracking-normal font-normal">(optional)</span>;
 
 const FieldError: React.FC<{ id: string; message?: string }> = ({ id, message }) =>
   message ? (
-    <p id={id} className="mt-1.5 text-[13px] text-amber-300">
+    <p id={id} className="mt-1.5 text-[13px] text-amber-700">
       {message}
     </p>
   ) : null;
@@ -161,8 +161,8 @@ const FieldError: React.FC<{ id: string; message?: string }> = ({ id, message })
 const choiceClass = (on: boolean) =>
   `rounded-2xl border transition-colors ${
     on
-      ? 'border-brand bg-brand/15 text-white'
-      : 'border-white/[0.12] bg-[#12141c] text-slate-200 hover:border-white/25'
+      ? 'border-brand bg-brand/15 text-slate-900'
+      : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-slate-300'
   }`;
 
 export const BookingModal: React.FC<BookingModalProps> = ({
@@ -632,27 +632,27 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         : null;
 
   const priceCard = (compact = false) => (
-    <div className={`rounded-2xl border border-brand/35 bg-[#12141c] ${compact ? 'p-4' : 'p-5'} space-y-2.5`}>
+    <div className={`rounded-2xl border border-brand/35 bg-slate-50 ${compact ? 'p-4' : 'p-5'} space-y-2.5`}>
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-sm text-slate-300">Diagnostic visit</span>
+        <span className="text-sm text-slate-700">Diagnostic visit</span>
         <span className="font-heading text-lg font-bold">{money(charges.diagnostic)}</span>
       </div>
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-sm text-slate-300">Travel</span>
+        <span className="text-sm text-slate-700">Travel</span>
         <span className="font-heading text-lg font-bold">
-          {charges.travel ? money(charges.travel) : <span className="text-sm font-semibold text-slate-400">None — drop-off</span>}
+          {charges.travel ? money(charges.travel) : <span className="text-sm font-semibold text-slate-600">None — drop-off</span>}
         </span>
       </div>
-      <div className="h-px bg-white/[0.08]" />
+      <div className="h-px bg-slate-900/5" />
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-sm font-semibold">Due at the visit</span>
         <span className="font-heading text-lg font-bold">{money(charges.dueAtVisit)}</span>
       </div>
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-sm font-semibold">Due today</span>
-        <span className="font-heading text-xl font-bold text-brand-soft">$0</span>
+        <span className="font-heading text-xl font-bold text-orange-600">$0</span>
       </div>
-      <p className="text-[13px] leading-relaxed text-slate-400">
+      <p className="text-[13px] leading-relaxed text-slate-600">
         No card needed. Pay your tech in person when the job is done. Any repair is quoted before it starts; the
         diagnostic is its own charge and is not applied toward the repair.
         {charges.travel ? ` ${WEATHER_FEE_NOTE} Members pay no travel or weather fee.` : ''}
@@ -672,9 +672,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       aria-modal="true"
       aria-labelledby="booking-step-title"
     >
-      <div className="relative flex h-full w-full overflow-hidden bg-[#0b0c10] text-white md:grid md:h-[min(780px,94vh)] md:max-w-[900px] md:grid-cols-[220px_minmax(0,1fr)] md:rounded-3xl md:border md:border-white/10 md:shadow-2xl lg:max-w-[1120px] lg:grid-cols-[220px_minmax(0,1fr)_300px]">
+      <div className="relative flex h-full w-full overflow-hidden bg-white text-slate-900 md:grid md:h-[min(780px,94vh)] md:max-w-[900px] md:grid-cols-[220px_minmax(0,1fr)] md:rounded-3xl md:border md:border-slate-200 md:shadow-2xl lg:max-w-[1120px] lg:grid-cols-[220px_minmax(0,1fr)_300px]">
         {/* Step rail — tablets and up */}
-        <aside className="hidden md:flex flex-col gap-7 border-r border-white/[0.06] bg-[#0e1016] p-6">
+        <aside className="hidden md:flex flex-col gap-7 border-r border-slate-200 bg-slate-100 p-6">
           <BrandLogo size={40} />
           <ol className="space-y-1" aria-label="Booking steps">
             {BOOKING_STEPS.map((s, i) => {
@@ -688,14 +688,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               ) : (
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-heading text-[13px] font-bold ${
-                    current ? 'bg-brand text-[#0b0c10]' : 'border border-zinc-700 text-zinc-400'
+                    current ? 'bg-brand text-[#0b0c10]' : 'border border-slate-200 text-zinc-400'
                   }`}
                 >
                   {i < COUNTED_STEPS ? i + 1 : <Check className="h-3 w-3" aria-hidden="true" />}
                 </span>
               );
               const text = (
-                <span className={current ? 'font-semibold text-white' : complete ? 'text-slate-300' : 'text-zinc-400'}>
+                <span className={current ? 'font-semibold text-slate-900' : complete ? 'text-slate-700' : 'text-slate-600'}>
                   {s.label}
                 </span>
               );
@@ -705,7 +705,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <button
                       type="button"
                       onClick={() => (step === REVIEW_STEP ? editFromReview(i) : goTo(i))}
-                      className="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-2 text-left text-[15px] hover:bg-white/[0.04]"
+                      className="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-2 text-left text-[15px] hover:bg-slate-900/[0.03]"
                     >
                       {badge}
                       {text}
@@ -723,10 +723,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               );
             })}
           </ol>
-          <p className="mt-auto text-[13px] leading-relaxed text-slate-400">
+          <p className="mt-auto text-[13px] leading-relaxed text-slate-600">
             Rather talk to someone?
             <br />
-            <a href={SITE_PHONE_TEL} className="font-semibold text-brand-soft hover:text-white">
+            <a href={SITE_PHONE_TEL} className="font-semibold text-orange-600 hover:text-slate-900">
               {SITE_PHONE_DISPLAY}
             </a>
           </p>
@@ -734,14 +734,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
         {/* The current screen */}
         <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-          <div className="border-b border-white/[0.06] px-3 pb-3 pt-2.5 md:border-0 md:px-10 md:pb-0 md:pt-6">
+          <div className="border-b border-slate-200 px-3 pb-3 pt-2.5 md:border-0 md:px-10 md:pb-0 md:pt-6">
             <div className="flex items-center justify-between gap-2">
               {!done && step > 0 ? (
                 <button
                   type="button"
                   onClick={back}
                   aria-label="Back"
-                  className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-200 hover:bg-white/5 md:hidden"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-800 hover:bg-slate-900/[0.03] md:hidden"
                 >
                   <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -750,9 +750,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <BrandLogo size={34} />
                 </span>
               )}
-              <p className="text-[13px] font-semibold text-slate-400">
+              <p className="text-[13px] font-semibold text-slate-600">
                 {phoneBooking && (
-                  <span className="mr-2 inline-flex items-center gap-1 rounded-full bg-brand/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-brand-soft">
+                  <span className="mr-2 inline-flex items-center gap-1 rounded-full bg-brand/15 px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-orange-600">
                     <Phone className="h-3 w-3" aria-hidden="true" /> {techBooking ? 'Your booking' : 'Phone booking'}
                   </span>
                 )}
@@ -762,7 +762,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close booking"
-                className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-300 hover:bg-white/5 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-900/[0.03] hover:text-slate-900"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -770,7 +770,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             {!done && (
               <div className="mt-2.5 grid grid-cols-5 gap-1.5 px-1 md:hidden" aria-hidden="true">
                 {Array.from({ length: COUNTED_STEPS }, (_, i) => (
-                  <div key={i} className={`h-1 rounded-full ${i <= step ? 'bg-brand' : 'bg-zinc-800'}`} />
+                  <div key={i} className={`h-1 rounded-full ${i <= step ? 'bg-brand' : 'bg-slate-100'}`} />
                 ))}
               </div>
             )}
@@ -790,7 +790,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             {stepId === 'need' && (
               <div className="mt-2 space-y-6">
-                <p className="text-[15px] leading-relaxed text-slate-400">
+                <p className="text-[15px] leading-relaxed text-slate-600">
                   Not sure what’s wrong? Pick “Diagnose a problem” — the tech finds it on site.
                 </p>
                 <div>
@@ -810,7 +810,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       );
                     })}
                   </div>
-                  <label htmlFor="bk-all-services" className="mt-4 block text-sm font-semibold text-brand-soft">
+                  <label htmlFor="bk-all-services" className="mt-4 block text-sm font-semibold text-orange-600">
                     {quickPick ? 'Something else? See all services' : 'Selected service'}
                   </label>
                   <select
@@ -854,11 +854,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 {/* Optional on purpose: a car that will not start is a bad moment
                     to ask someone to film it. */}
                 <div>
-                  <label className="flex min-h-[64px] cursor-pointer items-center gap-3.5 rounded-2xl border border-dashed border-white/20 px-4 hover:border-brand/50">
-                    <Camera className="h-6 w-6 shrink-0 text-brand-soft" aria-hidden="true" />
+                  <label className="flex min-h-[64px] cursor-pointer items-center gap-3.5 rounded-2xl border border-dashed border-slate-200 px-4 hover:border-brand/50">
+                    <Camera className="h-6 w-6 shrink-0 text-orange-600" aria-hidden="true" />
                     <span className="flex flex-col">
                       <span className="text-[15px] font-semibold">Add photos or a video</span>
-                      <span className="text-[13px] text-slate-400">
+                      <span className="text-[13px] text-slate-600">
                         Optional · up to {MAX_MEDIA_FILES} files, 50 MB each · a sound clip helps a lot
                       </span>
                     </span>
@@ -886,16 +886,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       {mediaFiles.map((f, i) => (
                         <li
                           key={`${f.name}-${i}`}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#12141c] py-1 pl-3.5 pr-1"
+                          className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 py-1 pl-3.5 pr-1"
                         >
-                          <span className="truncate text-[13px] text-slate-300">{f.name}</span>
+                          <span className="truncate text-[13px] text-slate-700">{f.name}</span>
                           <span className="flex shrink-0 items-center gap-1">
                             <span className="text-xs text-slate-500">{(f.size / 1024 / 1024).toFixed(1)} MB</span>
                             <button
                               type="button"
                               aria-label={`Remove ${f.name}`}
                               onClick={() => setMediaFiles((prev) => prev.filter((_, j) => j !== i))}
-                              className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-400 hover:text-red-300"
+                              className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 hover:text-red-600"
                             >
                               <Trash2 className="h-4 w-4" aria-hidden="true" />
                             </button>
@@ -905,7 +905,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     </ul>
                   )}
                   {mediaNotice && (
-                    <p className="mt-2 flex items-start gap-1.5 text-[13px] text-amber-300">
+                    <p className="mt-2 flex items-start gap-1.5 text-[13px] text-amber-700">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {mediaNotice}
                     </p>
                   )}
@@ -915,7 +915,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             {stepId === 'vehicle' && (
               <div className="mt-2 space-y-5">
-                <p className="text-[15px] leading-relaxed text-slate-400">
+                <p className="text-[15px] leading-relaxed text-slate-600">
                   So the tech brings the right parts and tools the first time.
                 </p>
                 <div>
@@ -943,7 +943,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         void decodeVin(vehicleDetails.vin);
                       }}
                       disabled={!isValidVin(vehicleDetails.vin) || vinLookup.status === 'loading'}
-                      className="inline-flex min-h-[52px] shrink-0 items-center gap-1.5 rounded-2xl border border-white/[0.14] px-4 text-sm font-semibold text-slate-200 hover:border-white/30 disabled:opacity-40"
+                      className="inline-flex min-h-[52px] shrink-0 items-center gap-1.5 rounded-2xl border border-slate-200 px-4 text-sm font-semibold text-slate-800 hover:border-slate-300 disabled:opacity-40"
                     >
                       {vinLookup.status === 'loading' ? (
                         <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -956,9 +956,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <FieldError id="bk-vin-err" message={errors.vin} />
                   <div aria-live="polite">
                     {vinLookup.status === 'done' && (
-                      <div className="mt-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-3 text-[13px] leading-relaxed text-emerald-100">
+                      <div className="mt-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-3 text-[13px] leading-relaxed text-emerald-800">
                         <p className="flex items-start gap-2">
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
                           <span>
                             <strong>{vinLookup.summary.description}</strong>
                             {vinLookup.summary.trim ? ` · ${vinLookup.summary.trim}` : ''} — filled in below. Fix
@@ -966,21 +966,21 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           </span>
                         </p>
                         {vinLookup.summary.warnings.map((w) => (
-                          <p key={w} className="mt-1.5 pl-6 text-amber-200">{w}</p>
+                          <p key={w} className="mt-1.5 pl-6 text-amber-800">{w}</p>
                         ))}
                       </div>
                     )}
                     {vinLookup.status === 'error' && (
-                      <p className="mt-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-[13px] text-amber-100">
+                      <p className="mt-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-[13px] text-amber-800">
                         {vinLookup.message} You can still fill the vehicle in below.
                       </p>
                     )}
                   </div>
                   <p
                     id="bk-vin-help"
-                    className="mt-2.5 flex items-start gap-2.5 rounded-xl bg-[#12141c] px-3.5 py-3 text-[13px] leading-relaxed text-slate-400"
+                    className="mt-2.5 flex items-start gap-2.5 rounded-xl bg-slate-50 px-3.5 py-3 text-[13px] leading-relaxed text-slate-600"
                   >
-                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-soft" aria-hidden="true" />
+                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" aria-hidden="true" />
                     {phoneBooking
                       ? `Ask the ${who} to read it off the bottom corner of the windshield on the driver’s side, the driver’s door jamb sticker, or their insurance card. It decodes as soon as all 17 characters are in.`
                       : 'Bottom corner of the windshield on the driver’s side, the sticker in the driver’s door jamb, or your insurance card.'}
@@ -1087,7 +1087,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <option value="european">European</option>
                     <option value="diesel">Diesel (pickups to 18-wheelers)</option>
                   </select>
-                  <p id="bk-vehicle-type-help" className="mt-2 text-[13px] leading-relaxed text-slate-400">
+                  <p id="bk-vehicle-type-help" className="mt-2 text-[13px] leading-relaxed text-slate-600">
                     {vehicleClass === 'diesel'
                       ? `Labor on any diesel is $${DIESEL_LABOR_RATE_PER_HOUR_DOLLARS}/hr, European diesels included.`
                       : vehicleClass === 'european'
@@ -1101,7 +1101,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             {stepId === 'when' && (
               <div className="mt-2 space-y-6">
-                <p className="text-[15px] leading-relaxed text-slate-400">
+                <p className="text-[15px] leading-relaxed text-slate-600">
                   Pick a day and a window. We text you to lock in the exact time.
                 </p>
                 <fieldset className="min-w-0">
@@ -1122,7 +1122,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           }}
                           className={`flex min-h-[76px] w-16 shrink-0 flex-col items-center justify-center gap-0.5 sm:w-auto ${choiceClass(on)}`}
                         >
-                          <span className={`text-xs font-semibold ${on ? 'text-brand-soft' : 'text-slate-400'}`}>
+                          <span className={`text-xs font-semibold ${on ? 'text-orange-600' : 'text-slate-600'}`}>
                             {d.short}
                           </span>
                           <span className="font-heading text-[22px] font-bold">{d.dayOfMonth}</span>
@@ -1153,7 +1153,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowLaterDate(true)}
-                      className="mt-2 min-h-[44px] text-sm font-semibold text-brand-soft hover:text-white"
+                      className="mt-2 min-h-[44px] text-sm font-semibold text-orange-600 hover:text-slate-900"
                     >
                       Need a later date?
                     </button>
@@ -1178,7 +1178,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           className={`flex min-h-[60px] items-center justify-between gap-3 px-[18px] text-left ${choiceClass(on)}`}
                         >
                           <span className="text-base font-semibold">{name}</span>
-                          <span className={`text-sm font-medium ${on ? 'text-brand-soft' : 'text-slate-400'}`}>
+                          <span className={`text-sm font-medium ${on ? 'text-orange-600' : 'text-slate-600'}`}>
                             {hours}
                           </span>
                         </button>
@@ -1192,7 +1192,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             {stepId === 'where' && serviceMode === 'mobile' && (
               <div className="mt-2 space-y-5">
-                <p className="text-[15px] leading-relaxed text-slate-400">
+                <p className="text-[15px] leading-relaxed text-slate-600">
                   Home, work, or wherever it’s parked. We come to you.
                 </p>
                 <div>
@@ -1262,10 +1262,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 )}
                 {coverage && !errors.zip && (
                   <p
-                    className="flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3.5 text-sm leading-snug text-emerald-100"
+                    className="flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3.5 text-sm leading-snug text-emerald-800"
                     aria-live="polite"
                   >
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-300" aria-hidden="true" />
+                    <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
                     <span>
                       <strong>{coverage.city} is in our area.</strong> Flat {money(TRAVEL_FEE_DOLLARS)} travel fee, paid
                       at the visit.
@@ -1289,21 +1289,21 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             {stepId === 'where' && serviceMode === 'shop' && (
               <div className="mt-4 space-y-5">
-                <div className="space-y-1 rounded-2xl border border-white/10 bg-[#12141c] p-5 text-sm text-slate-300">
-                  <p className="flex items-center gap-1.5 font-semibold text-white">
-                    <MapPin className="h-4 w-4 text-brand-soft" aria-hidden="true" /> Drop-off location
+                <div className="space-y-1 rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-700">
+                  <p className="flex items-center gap-1.5 font-semibold text-slate-900">
+                    <MapPin className="h-4 w-4 text-orange-600" aria-hidden="true" /> Drop-off location
                   </p>
                   {selectedPartner ? (
                     <>
-                      <p className="font-semibold text-white">{selectedPartner.businessName}</p>
+                      <p className="font-semibold text-slate-900">{selectedPartner.businessName}</p>
                       <p>{selectedPartner.address}</p>
-                      {selectedPartner.hoursNote && <p className="text-slate-400">{selectedPartner.hoursNote}</p>}
+                      {selectedPartner.hoursNote && <p className="text-slate-600">{selectedPartner.hoursNote}</p>}
                     </>
                   ) : (
                     // Drop-off only ever means a partner's garage: Adaptivity itself is mobile only.
                     <p>Partner garage — we’ll text you the address to confirm.</p>
                   )}
-                  <p className="pt-2 text-slate-400">You bring the car in, so travel doesn’t apply.</p>
+                  <p className="pt-2 text-slate-600">You bring the car in, so travel doesn’t apply.</p>
                 </div>
                 <div>
                   <label htmlFor="bk-notes" className={labelClass}>
@@ -1322,7 +1322,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
             {stepId === 'contact' && (
               <div className="mt-2 space-y-5">
-                <p className="text-[15px] leading-relaxed text-slate-400">
+                <p className="text-[15px] leading-relaxed text-slate-600">
                   {phoneBooking
                     ? `The ${who}’s details. We text this number to confirm and when the tech is on the way.`
                     : 'We text when your tech is on the way.'}
@@ -1400,7 +1400,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       placeholder="Friend’s code"
                       aria-describedby="bk-referral-note"
                     />
-                    <p id="bk-referral-note" className="mt-1.5 text-xs text-slate-400">
+                    <p id="bk-referral-note" className="mt-1.5 text-xs text-slate-600">
                       You both get $25 credit when your first job is done. Create an account after you book so yours
                       has somewhere to go.
                     </p>
@@ -1409,15 +1409,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowReferral(true)}
-                    className="min-h-[44px] text-sm font-semibold text-brand-soft hover:text-white"
+                    className="min-h-[44px] text-sm font-semibold text-orange-600 hover:text-slate-900"
                   >
                     Have a referral code?
                   </button>
                 )}
                 <div>
                   <label
-                    className={`flex cursor-pointer items-start gap-3 rounded-2xl border bg-[#12141c] px-4 py-3.5 ${
-                      errors.agreed ? 'border-amber-400/70' : 'border-white/10'
+                    className={`flex cursor-pointer items-start gap-3 rounded-2xl border bg-slate-50 px-4 py-3.5 ${
+                      errors.agreed ? 'border-amber-400/70' : 'border-slate-200'
                     }`}
                   >
                     <input
@@ -1432,13 +1432,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       className="mt-0.5 h-[22px] w-[22px] shrink-0 accent-brand"
                     />
                     {phoneBooking ? (
-                      <span className="text-[13px] leading-relaxed text-slate-300">
+                      <span className="text-[13px] leading-relaxed text-slate-700">
                         I read the {who} the{' '}
                         <a
                           href="/terms"
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-semibold text-brand-soft hover:underline"
+                          className="font-semibold text-orange-600 hover:underline"
                         >
                           Terms of Service
                         </a>{' '}
@@ -1448,13 +1448,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         STOP to opt out.
                       </span>
                     ) : (
-                    <span className="text-[13px] leading-relaxed text-slate-300">
+                    <span className="text-[13px] leading-relaxed text-slate-700">
                       I agree to the{' '}
                       <a
                         href="/terms"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-brand-soft hover:underline"
+                        className="font-semibold text-orange-600 hover:underline"
                       >
                         Terms of Service
                       </a>{' '}
@@ -1492,16 +1492,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     { label: serviceMode === 'shop' ? 'Drop-off' : 'Where', value: whereLabel || '—', sub: notes.trim(), edit: 3 },
                     { label: 'You', value: fullName.trim() || '—', sub: [displayPhone(phone), email.trim()].filter(Boolean).join(' · '), edit: 4 },
                   ].map((row) => (
-                    <div key={row.label} className="flex items-start justify-between gap-3 border-b border-white/[0.08] py-3.5">
+                    <div key={row.label} className="flex items-start justify-between gap-3 border-b border-slate-200 py-3.5">
                       <div className="min-w-0">
-                        <dt className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">{row.label}</dt>
+                        <dt className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-600">{row.label}</dt>
                         <dd className="mt-1 text-base font-semibold">{row.value}</dd>
-                        {row.sub && <dd className="mt-0.5 line-clamp-2 text-sm text-slate-400">{row.sub}</dd>}
+                        {row.sub && <dd className="mt-0.5 line-clamp-2 text-sm text-slate-600">{row.sub}</dd>}
                       </div>
                       <button
                         type="button"
                         onClick={() => editFromReview(row.edit)}
-                        className="min-h-[44px] shrink-0 px-1 text-sm font-semibold text-brand-soft hover:text-white"
+                        className="min-h-[44px] shrink-0 px-1 text-sm font-semibold text-orange-600 hover:text-slate-900"
                         aria-label={`Edit ${row.label.toLowerCase()}`}
                       >
                         Edit
@@ -1513,7 +1513,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   {priceCard()}
                 </div>
                 {submitError && (
-                  <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+                  <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700">
                     {submitError}
                   </p>
                 )}
@@ -1526,7 +1526,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <Check className="h-8 w-8 text-brand" strokeWidth={2.6} aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-brand-soft">
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.06em] text-orange-600">
                     Confirmation #{bookingRef}
                   </p>
                   <h2
@@ -1537,7 +1537,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   >
                     {techBooking ? 'Booked.' : phoneBooking ? 'On the board.' : 'You’re on the board.'}
                   </h2>
-                  <p className="mt-2.5 text-[15px] text-slate-400">
+                  <p className="mt-2.5 text-[15px] text-slate-600">
                     {whenLabel} · {vehicle}
                   </p>
                   {alreadyBooked && (
@@ -1552,16 +1552,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     </p>
                   )}
                   {confirmationEmailed && !alreadyBooked && (
-                    <p className="mt-3 flex items-center gap-2 text-sm text-emerald-300">
+                    <p className="mt-3 flex items-center gap-2 text-sm text-emerald-700">
                       <Check className="h-4 w-4 shrink-0" aria-hidden="true" /> Confirmation emailed to {email.trim()}.
                     </p>
                   )}
                 </div>
                 {phoneBooking ? (
                   <div className="space-y-4">
-                    <div className="rounded-2xl border border-brand/30 bg-[#12141c] p-5">
-                      <p className="text-xs font-semibold uppercase tracking-[0.06em] text-brand-soft">Tell the {who}</p>
-                      <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-slate-200">
+                    <div className="rounded-2xl border border-brand/30 bg-slate-50 p-5">
+                      <p className="text-xs font-semibold uppercase tracking-[0.06em] text-orange-600">Tell the {who}</p>
+                      <ul className="mt-3 space-y-2 text-[15px] leading-relaxed text-slate-800">
                         <li>
                           “Your confirmation number is <strong>{bookingRef}</strong>.”
                         </li>
@@ -1576,11 +1576,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       </ul>
                     </div>
                     {mediaNotice && (
-                      <p className="flex items-start gap-1.5 text-[13px] text-amber-300">
+                      <p className="flex items-start gap-1.5 text-[13px] text-amber-700">
                         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {mediaNotice}
                       </p>
                     )}
-                    <p className="text-[13px] text-slate-400">
+                    <p className="text-[13px] text-slate-600">
                       {techBooking
                         ? 'It’s on your Booked list. Tap Start when you head out.'
                         : 'It’s on the dispatch board now as a phone booking under your name. Assign a tech from there.'}
@@ -1611,7 +1611,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <li key={i} className="flex gap-3.5 py-2.5 text-[15px] leading-relaxed">
                       <span
                         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold ${
-                          i === 0 ? 'bg-brand text-[#0b0c10]' : 'bg-zinc-800 text-white'
+                          i === 0 ? 'bg-brand text-[#0b0c10]' : 'bg-slate-100 text-white'
                         }`}
                       >
                         {i + 1}
@@ -1620,12 +1620,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     </li>
                   ))}
                 </ol>
-                <p className="flex items-center gap-2 text-sm text-emerald-300">
+                <p className="flex items-center gap-2 text-sm text-emerald-700">
                   <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" /> Repairs carry our 12-month / 12,000-mile
                   warranty, registered automatically.
                 </p>
                 {mediaNotice && (
-                  <p className="flex items-start gap-1.5 text-[13px] text-amber-300">
+                  <p className="flex items-start gap-1.5 text-[13px] text-amber-700">
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> {mediaNotice}
                   </p>
                 )}
@@ -1634,7 +1634,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     a job. tel: so it dials straight from the phone they booked on. */}
                 <a
                   href={SITE_PHONE_TEL}
-                  className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-white/[0.14] text-[15px] font-semibold hover:border-brand/50"
+                  className="flex min-h-[52px] items-center justify-center gap-2 rounded-2xl border border-slate-200 text-[15px] font-semibold hover:border-brand/50"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" /> Need it sooner? Call {SITE_PHONE_DISPLAY}
                 </a>
@@ -1642,13 +1642,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 {accountStatus === 'idle' && (
                   <form
                     onSubmit={(e) => void handleCreateAccount(e)}
-                    className="space-y-3 rounded-2xl border border-brand/30 bg-[#12141c] p-5"
+                    className="space-y-3 rounded-2xl border border-brand/30 bg-slate-50 p-5"
                   >
                     <div className="flex items-start gap-2.5">
-                      <UserPlus className="mt-0.5 h-5 w-5 shrink-0 text-brand-soft" aria-hidden="true" />
+                      <UserPlus className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" aria-hidden="true" />
                       <div>
                         <p className="text-base font-semibold">Create an account to track it</p>
-                        <p className="mt-0.5 text-[13px] text-slate-400">
+                        <p className="mt-0.5 text-[13px] text-slate-600">
                           Follow this job, keep your vehicle on file, and book faster next time. Uses {email}.
                         </p>
                       </div>
@@ -1682,7 +1682,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       minLength={8}
                     />
                     {accountError && (
-                      <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+                      <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-700">
                         {accountError}
                       </p>
                     )}
@@ -1703,7 +1703,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 )}
                 {accountStatus === 'created' && (
                   <div className="space-y-2">
-                    <p className="text-sm font-semibold text-emerald-300">Account created. This visit is in your portal.</p>
+                    <p className="text-sm font-semibold text-emerald-700">Account created. This visit is in your portal.</p>
                     <a
                       href={portalPath()}
                       className="flex min-h-[52px] items-center justify-center rounded-2xl bg-brand font-heading font-bold text-[#0b0c10]"
@@ -1713,14 +1713,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   </div>
                 )}
                 {accountStatus === 'confirm_email' && (
-                  <div className="space-y-2 rounded-2xl border border-amber-500/30 bg-[#12141c] p-4">
-                    <p className="text-sm text-amber-200">
+                  <div className="space-y-2 rounded-2xl border border-amber-500/30 bg-slate-50 p-4">
+                    <p className="text-sm text-amber-800">
                       Account created. Confirm your email if asked, then sign in at the customer portal — we’ll attach
                       #{bookingRef} automatically.
                     </p>
                     <a
                       href={portalPath()}
-                      className="flex min-h-[48px] items-center justify-center rounded-xl bg-zinc-800 font-semibold hover:bg-zinc-700"
+                      className="flex min-h-[48px] items-center justify-center rounded-xl bg-slate-100 font-semibold hover:bg-slate-200"
                     >
                       Go to customer portal
                     </a>
@@ -1736,7 +1736,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         text: `I just booked mobile auto service with Adaptivity Performance (${bookingRef}). Driveway service for Justin, Northlake and ${LOCAL_HUB.radiusMiles} miles around.`,
                       });
                     }}
-                    className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl border border-white/[0.14] text-sm font-semibold hover:border-brand/50"
+                    className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 text-sm font-semibold hover:border-brand/50"
                   >
                     <Share2 className="h-4 w-4" aria-hidden="true" /> Share with a neighbor
                   </button>
@@ -1744,7 +1744,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     href={GOOGLE_REVIEW_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl border border-white/[0.14] text-sm font-semibold hover:border-brand/50"
+                    className="flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 text-sm font-semibold hover:border-brand/50"
                   >
                     <Star className="h-4 w-4" aria-hidden="true" /> Leave a review
                   </a>
@@ -1752,7 +1752,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="min-h-[48px] w-full rounded-xl bg-zinc-800 text-sm font-semibold hover:bg-zinc-700"
+                  className="min-h-[48px] w-full rounded-xl bg-slate-100 text-sm font-semibold hover:bg-slate-200"
                 >
                   Done
                 </button>
@@ -1763,13 +1763,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           </div>
 
           {!done && (
-            <div className="border-t border-white/[0.06] bg-[#0b0c10] px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 sm:px-8 md:border-0 md:px-10 md:pb-8">
+            <div className="border-t border-slate-200 bg-white px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 sm:px-8 md:border-0 md:px-10 md:pb-8">
               <div className="flex items-center gap-3">
                 {step > 0 && (
                   <button
                     type="button"
                     onClick={back}
-                    className="hidden min-h-[52px] rounded-2xl border border-white/[0.14] px-6 text-[15px] font-semibold hover:border-white/30 md:block"
+                    className="hidden min-h-[52px] rounded-2xl border border-slate-200 px-6 text-[15px] font-semibold hover:border-slate-300 md:block"
                   >
                     Back
                   </button>
@@ -1789,14 +1789,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   )}
                 </button>
               </div>
-              {footNote && <p className="mt-2 text-center text-xs text-slate-400 md:text-left">{footNote}</p>}
+              {footNote && <p className="mt-2 text-center text-xs text-slate-600 md:text-left">{footNote}</p>}
             </div>
           )}
         </div>
 
         {/* Live summary — desktop */}
-        <aside className="hidden lg:flex flex-col gap-5 border-l border-white/[0.06] bg-[#0e1016] px-6 pb-7 pt-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-400">Your visit</p>
+        <aside className="hidden lg:flex flex-col gap-5 border-l border-slate-200 bg-slate-100 px-6 pb-7 pt-10">
+          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-slate-600">Your visit</p>
           <dl className="space-y-4">
             {[
               { label: 'Service', value: serviceLabel, sub: issueDescription.trim(), reached: true },
@@ -1805,11 +1805,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               { label: serviceMode === 'shop' ? 'Drop-off' : 'Where', value: whereLabel, reached: furthestStep >= 3 },
             ].map((row) => (
               <div key={row.label}>
-                <dt className={`text-[13px] ${row.reached && row.value ? 'text-slate-400' : 'text-zinc-500'}`}>{row.label}</dt>
-                <dd className={`mt-0.5 text-[15px] ${row.reached && row.value ? 'font-semibold' : 'text-zinc-500'}`}>
+                <dt className={`text-[13px] ${row.reached && row.value ? 'text-slate-600' : 'text-slate-500'}`}>{row.label}</dt>
+                <dd className={`mt-0.5 text-[15px] ${row.reached && row.value ? 'font-semibold' : 'text-slate-500'}`}>
                   {row.reached && row.value ? row.value : 'Not yet'}
                 </dd>
-                {row.sub && <dd className="mt-0.5 line-clamp-2 text-[13px] text-slate-400">{row.sub}</dd>}
+                {row.sub && <dd className="mt-0.5 line-clamp-2 text-[13px] text-slate-600">{row.sub}</dd>}
               </div>
             ))}
           </dl>

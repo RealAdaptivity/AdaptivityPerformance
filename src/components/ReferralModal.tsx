@@ -67,11 +67,11 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({ isOpen, onClose })
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-      <div className="relative w-full max-w-lg bg-[#12141c] border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-lg bg-slate-50 border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden">
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white rounded-full bg-white/5 hover:bg-white/10 transition-colors"
+          className="absolute top-4 right-4 p-2 text-slate-600 hover:text-slate-900 rounded-full bg-slate-900/[0.03] hover:bg-slate-900/5 transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
@@ -81,36 +81,36 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({ isOpen, onClose })
             <Gift className="w-8 h-8" />
           </div>
           <div>
-            <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-amber-500/10 border border-amber-500/30 text-amber-400">
+            <span className="px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-amber-500/10 border border-amber-500/30 text-amber-700">
               Give $25, Get $25
             </span>
-            <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-white mt-2">
+            <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
               Share Adaptivity &amp; earn credit
             </h3>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
+            <p className="text-xs sm:text-sm text-slate-600 mt-1">
               When a friend books with your code and their first job is done, you each get $25 credit on
               your account.
             </p>
           </div>
           {state === 'ready' && creditCents > 0 && (
-            <p className="text-xs font-bold text-emerald-400">
+            <p className="text-xs font-bold text-emerald-700">
               ${(creditCents / 100).toFixed(2)} credit available on your account
             </p>
           )}
         </div>
 
         {state === 'loading' && (
-          <div className="flex items-center justify-center gap-2 py-8 text-slate-400 text-sm">
+          <div className="flex items-center justify-center gap-2 py-8 text-slate-600 text-sm">
             <Loader2 className="w-4 h-4 animate-spin" />
             Generating your code…
           </div>
         )}
 
         {state === 'signedOut' && (
-          <div className="bg-[#181b26] rounded-2xl border border-white/10 p-5 space-y-3 text-center">
-            <LogIn className="w-6 h-6 text-amber-400 mx-auto" />
-            <p className="text-sm font-bold text-white">Sign in to get your code</p>
-            <p className="text-xs text-slate-400 leading-relaxed">
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-3 text-center">
+            <LogIn className="w-6 h-6 text-amber-700 mx-auto" />
+            <p className="text-sm font-bold text-slate-900">Sign in to get your code</p>
+            <p className="text-xs text-slate-600 leading-relaxed">
               Referral credit has to be tied to an account — that is the only way we can put the $25 on
               your balance when your friend&rsquo;s job is done.
             </p>
@@ -124,12 +124,12 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({ isOpen, onClose })
         )}
 
         {state === 'error' && (
-          <div className="bg-[#181b26] rounded-2xl border border-amber-500/30 p-5 text-center space-y-3">
-            <p className="text-sm text-slate-300">We couldn&rsquo;t reach your account just now.</p>
+          <div className="bg-slate-50 rounded-2xl border border-amber-500/30 p-5 text-center space-y-3">
+            <p className="text-sm text-slate-700">We couldn&rsquo;t reach your account just now.</p>
             <button
               type="button"
               onClick={() => void loadCode()}
-              className="px-5 py-2.5 rounded-xl border border-white/15 text-xs font-bold text-slate-200"
+              className="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800"
             >
               Try again
             </button>
@@ -137,8 +137,8 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({ isOpen, onClose })
         )}
 
         {state === 'ready' && (
-          <div className="bg-[#181b26] rounded-2xl border border-white/10 p-4 space-y-3 text-xs">
-            <label htmlFor="referral-link" className="text-slate-400 font-bold uppercase tracking-wider block text-[10px]">
+          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3 text-xs">
+            <label htmlFor="referral-link" className="text-slate-600 font-bold uppercase tracking-wider block text-[10px]">
               Your shareable referral link
             </label>
             <div className="flex items-center gap-2">
@@ -148,13 +148,13 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({ isOpen, onClose })
                 readOnly
                 value={referralLink}
                 onFocus={(e) => e.currentTarget.select()}
-                className="flex-1 min-w-0 bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-amber-300 font-mono focus:outline-none"
+                className="flex-1 min-w-0 bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-amber-700 font-mono focus:outline-none"
               />
               <button
                 onClick={handleCopy}
-                className="px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold hover:bg-amber-500/25 flex items-center gap-1.5 transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-700 font-bold hover:bg-amber-500/25 flex items-center gap-1.5 transition-colors"
               >
-                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                {copied ? <Check className="w-4 h-4 text-emerald-700" /> : <Copy className="w-4 h-4" />}
                 <span>{copied ? 'Copied!' : 'Copy'}</span>
               </button>
             </div>
@@ -163,9 +163,9 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({ isOpen, onClose })
               <a
                 href={`sms:?&body=${encodeURIComponent(shareBody)}`}
                 onClick={() => share('sms', () => {})}
-                className="py-2.5 rounded-xl border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 hover:border-white/25 transition-colors"
+                className="py-2.5 rounded-xl border border-slate-200 text-slate-800 font-bold flex items-center justify-center gap-1.5 hover:border-slate-300 transition-colors"
               >
-                <MessageSquare className="w-4 h-4 text-emerald-400" />
+                <MessageSquare className="w-4 h-4 text-emerald-700" />
                 Text it
               </a>
               <a
@@ -173,9 +173,9 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({ isOpen, onClose })
                   'A mobile mechanic that actually comes to you'
                 )}&body=${encodeURIComponent(shareBody)}`}
                 onClick={() => share('email', () => {})}
-                className="py-2.5 rounded-xl border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 hover:border-white/25 transition-colors"
+                className="py-2.5 rounded-xl border border-slate-200 text-slate-800 font-bold flex items-center justify-center gap-1.5 hover:border-slate-300 transition-colors"
               >
-                <Mail className="w-4 h-4 text-sky-400" />
+                <Mail className="w-4 h-4 text-sky-700" />
                 Email it
               </a>
             </div>
@@ -199,7 +199,7 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({ isOpen, onClose })
         )}
 
         <div className="mt-6 text-center">
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-slate-600">
             Credit posts to your balance automatically once your neighbor&rsquo;s service is completed.
           </p>
         </div>

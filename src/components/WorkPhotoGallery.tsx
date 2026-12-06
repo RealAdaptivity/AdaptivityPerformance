@@ -22,7 +22,7 @@ const PhotoTile: React.FC<{ photo: WorkPhoto; wideWidthPx: number; children: Rea
 }) => (
   <li className="w-[72%] shrink-0 snap-start sm:w-auto">
     <figure>
-      <div className="aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-[#12141c]">
+      <div className="aspect-[3/4] overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
         <img
           src={workPhotoSrc(photo.slug, WIDTH, BASE)}
           srcSet={workPhotoSrcSet(photo.slug, BASE)}
@@ -50,7 +50,7 @@ const PhotoRow: React.FC<{ label: string; children: React.ReactNode }> = ({ labe
   </ul>
 );
 
-const captionClass = 'block text-[13px] leading-snug text-slate-400';
+const captionClass = 'block text-[13px] leading-snug text-slate-600';
 
 const JobPhotos: React.FC<{ job: WorkJob; wideWidthPx: number }> = ({ job, wideWidthPx }) => (
   <PhotoRow label={`Photos: ${job.title}`}>
@@ -71,10 +71,10 @@ export const WorkPhotoGallery: React.FC<{
     {WORK_JOBS.map((job) => (
       <article key={job.slug} aria-labelledby={`job-${job.slug}`} className="space-y-3">
         <div>
-          <h3 id={`job-${job.slug}`} className="text-lg font-bold text-white">
+          <h3 id={`job-${job.slug}`} className="text-lg font-bold text-slate-900">
             {job.title}
           </h3>
-          <p className="mt-0.5 text-sm text-slate-400">{job.summary}</p>
+          <p className="mt-0.5 text-sm text-slate-600">{job.summary}</p>
         </div>
         <JobPhotos job={job} wideWidthPx={wideWidthPx} />
       </article>
@@ -88,7 +88,7 @@ export const WorkJobCovers: React.FC = () => (
   <PhotoRow label="Recent jobs">
     {homepageJobs().map((job) => (
       <PhotoTile key={job.slug} photo={job.photos[0]} wideWidthPx={240}>
-        <span className="block text-[14px] font-semibold leading-snug text-white">{job.title}</span>
+        <span className="block text-[14px] font-semibold leading-snug text-slate-900">{job.title}</span>
         <span className={`${captionClass} mt-0.5`}>{job.summary}</span>
       </PhotoTile>
     ))}

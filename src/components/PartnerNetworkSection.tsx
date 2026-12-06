@@ -20,17 +20,17 @@ export const PartnerNetworkSection: React.FC<PartnerNetworkSectionProps> = ({
   }, []);
 
   return (
-    <section id="partners" className="py-16 bg-[#0b0c10] border-t border-white/10">
+    <section id="partners" className="py-16 bg-white border-t border-slate-200">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-10">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/30 px-3 py-1.5 rounded-full">
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-500/10 border border-sky-500/30 px-3 py-1.5 rounded-full">
             <Building2 className="w-3.5 h-3.5" />
             Shop & garage partnerships
           </span>
-          <h2 className="font-heading text-3xl lg:text-4xl font-black text-white">
+          <h2 className="font-heading text-3xl lg:text-4xl font-black text-slate-900">
             We bring customers to local shops & garages
           </h2>
-          <p className="text-sm text-slate-400 leading-relaxed">
+          <p className="text-sm text-slate-600 leading-relaxed">
             Own a shop, bay, or private garage? Partner with Adaptivity — we handle booking, scheduling,
             and dispatch. You host the work (or we send a mobile tech to your space) and grow volume without
             extra marketing spend.
@@ -54,13 +54,13 @@ export const PartnerNetworkSection: React.FC<PartnerNetworkSectionProps> = ({
           ].map((item) => (
             <div
               key={item.title}
-              className="rounded-2xl border border-white/10 bg-[#12141c] p-4 text-left space-y-1.5"
+              className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left space-y-1.5"
             >
-              <p className="font-bold text-white flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <p className="font-bold text-slate-900 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                 {item.title}
               </p>
-              <p className="text-slate-400 leading-relaxed">{item.body}</p>
+              <p className="text-slate-600 leading-relaxed">{item.body}</p>
             </div>
           ))}
         </div>
@@ -78,18 +78,18 @@ export const PartnerNetworkSection: React.FC<PartnerNetworkSectionProps> = ({
           {partners.map((p) => (
             <div
               key={p.id}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#12141c] px-4 py-3"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3"
             >
               <div className="space-y-1">
-                <p className="font-bold text-white text-sm flex items-center gap-2">
+                <p className="font-bold text-slate-900 text-sm flex items-center gap-2">
                   {p.businessName}
                   {p.isAdaptivityOwned && (
-                    <span className="text-[10px] font-bold text-orange-300 bg-orange-500/15 border border-orange-500/30 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold text-orange-700 bg-orange-500/15 border border-orange-500/30 px-2 py-0.5 rounded-full">
                       Adaptivity hub
                     </span>
                   )}
                 </p>
-                <p className="text-xs text-slate-400 flex items-center gap-1.5">
+                <p className="text-xs text-slate-600 flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 shrink-0" />
                   {p.address}
                 </p>
@@ -103,7 +103,7 @@ export const PartnerNetworkSection: React.FC<PartnerNetworkSectionProps> = ({
                   {p.hoursNote && <span>{p.hoursNote}</span>}
                 </p>
               </div>
-              <span className="shrink-0 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-slate-400 text-xs font-semibold">
+              <span className="shrink-0 px-3 py-1.5 rounded-xl bg-slate-900/[0.03] border border-slate-200 text-slate-600 text-xs font-semibold">
                 Facility In Progress
               </span>
             </div>

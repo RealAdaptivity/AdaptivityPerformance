@@ -47,7 +47,7 @@ export const JobChatPanel: React.FC<Props> = ({ bookingId, selfId, title = 'Job 
   };
 
   return (
-    <div className="rounded-xl border border-white/10 bg-[#0f1118] p-3 space-y-2">
+    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
       <p className="text-[10px] uppercase font-bold text-slate-500">{title}</p>
       <div className="max-h-48 overflow-y-auto space-y-2 pr-1">
         {messages.length === 0 && (
@@ -59,7 +59,7 @@ export const JobChatPanel: React.FC<Props> = ({ bookingId, selfId, title = 'Job 
             <div
               key={m.id}
               className={`text-xs rounded-lg px-2.5 py-1.5 max-w-[90%] ${
-                mine ? 'ml-auto bg-orange-500/20 text-orange-100' : 'bg-white/5 text-slate-200'
+                mine ? 'ml-auto bg-orange-500/20 text-orange-800' : 'bg-slate-900/[0.03] text-slate-800'
               }`}
             >
               <p className="whitespace-pre-wrap break-words">{m.body}</p>
@@ -70,7 +70,7 @@ export const JobChatPanel: React.FC<Props> = ({ bookingId, selfId, title = 'Job 
           );
         })}
       </div>
-      {error && <p className="text-[11px] text-red-400">{error}</p>}
+      {error && <p className="text-[11px] text-red-600">{error}</p>}
       <div className="flex gap-2">
         <input
           value={draft}
@@ -82,7 +82,7 @@ export const JobChatPanel: React.FC<Props> = ({ bookingId, selfId, title = 'Job 
             }
           }}
           placeholder="Message…"
-          className="flex-1 bg-[#12141c] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-white"
+          className="flex-1 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900"
           maxLength={2000}
         />
         <button

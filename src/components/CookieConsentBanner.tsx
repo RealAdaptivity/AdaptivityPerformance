@@ -35,10 +35,10 @@ export const CookieConsentBanner: React.FC = () => {
       aria-label="Cookie consent"
       className="fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] md:bottom-0 z-[60] px-3 pb-2 md:p-4 animate-[slideUpFade_0.4s_ease-out]"
     >
-      <div className="max-w-3xl mx-auto bg-[#12141c]/95 backdrop-blur-xl border border-white/10 rounded-xl shadow-2xl shadow-black/60 px-3 py-2.5 md:px-4 md:py-3 flex items-center gap-3">
-        <p className="flex-1 min-w-0 text-[11px] md:text-xs text-slate-300 leading-snug">
+      <div className="max-w-3xl mx-auto bg-slate-50/95 backdrop-blur-xl border border-slate-200 rounded-xl shadow-2xl shadow-slate-900/10 px-3 py-2.5 md:px-4 md:py-3 flex items-center gap-3">
+        <p className="flex-1 min-w-0 text-[11px] md:text-xs text-slate-700 leading-snug">
           We use cookies to see how the site is used.{' '}
-          <a href="/privacy" className="text-orange-400 hover:underline font-medium whitespace-nowrap">
+          <a href="/privacy" className="text-orange-600 hover:underline font-medium whitespace-nowrap">
             Privacy Policy
           </a>
         </p>
@@ -46,7 +46,7 @@ export const CookieConsentBanner: React.FC = () => {
           id="cookie-decline-btn"
           type="button"
           onClick={decline}
-          className="shrink-0 px-3 py-1.5 text-[11px] md:text-xs font-bold text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition-colors"
+          className="shrink-0 px-3 py-1.5 text-[11px] md:text-xs font-bold text-slate-700 bg-slate-900/[0.03] hover:bg-slate-900/5 border border-slate-200 rounded-lg transition-colors"
         >
           Decline
         </button>

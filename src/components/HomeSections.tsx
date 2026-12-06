@@ -40,7 +40,7 @@ const RADIUS = LOCAL_HUB.radiusMiles;
 /** One flat travel fee on every mobile visit, wherever it is in the radius. */
 const TRAVEL = `$${TRAVEL_FEE_DOLLARS}`;
 
-const sectionHeading = 'font-heading font-bold text-white tracking-[-0.03em]';
+const sectionHeading = 'font-heading font-bold text-slate-900 tracking-[-0.03em]';
 
 /** What the call-out buys, before anything else is asked of the reader. */
 export const PriceBand: React.FC = () => (
@@ -49,32 +49,32 @@ export const PriceBand: React.FC = () => (
       What a visit costs
     </h2>
     <div className="grid gap-4 md:grid-cols-3 md:gap-5">
-      <div className="rounded-[18px] border border-white/[0.09] bg-[#12141c] p-6 sm:p-7">
+      <div className="rounded-[18px] border border-slate-200 bg-slate-50 p-6 sm:p-7">
         <p className="font-heading text-4xl font-bold tracking-[-0.04em] text-brand">{FEE}</p>
-        <h3 className="mt-2.5 text-[17px] font-bold text-white">diagnostic visit</h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">
+        <h3 className="mt-2.5 text-[17px] font-bold text-slate-900">diagnostic visit</h3>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
           Plus a flat {TRAVEL} travel fee anywhere within {RADIUS} miles of{' '}
           {LOCAL_HUB.city}. Both paid in person — no card to book.
         </p>
         <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
           {WEATHER_FEE_NOTE} Members pay no travel or weather fee.
         </p>
-        <p className="mt-2 text-[13px] leading-relaxed text-emerald-300/90">
+        <p className="mt-2 text-[13px] leading-relaxed text-emerald-700">
           {FIRST_RESPONDER_DISCOUNT_NOTE}
         </p>
       </div>
-      <div className="rounded-[18px] border border-white/[0.09] bg-[#12141c] p-6 sm:p-7">
-        <p className="font-heading text-4xl font-bold tracking-[-0.04em] text-white">Then</p>
-        <h3 className="mt-2.5 text-[17px] font-bold text-white">you get a straight answer</h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">
+      <div className="rounded-[18px] border border-slate-200 bg-slate-50 p-6 sm:p-7">
+        <p className="font-heading text-4xl font-bold tracking-[-0.04em] text-slate-900">Then</p>
+        <h3 className="mt-2.5 text-[17px] font-bold text-slate-900">you get a straight answer</h3>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
           A certified tech diagnoses it on the spot and tells you what it is, what it takes and
           what it costs.
         </p>
       </div>
-      <div className="rounded-[18px] border border-white/[0.09] bg-[#12141c] p-6 sm:p-7">
-        <p className="font-heading text-4xl font-bold tracking-[-0.04em] text-white">You</p>
-        <h3 className="mt-2.5 text-[17px] font-bold text-white">decide before we start</h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">
+      <div className="rounded-[18px] border border-slate-200 bg-slate-50 p-6 sm:p-7">
+        <p className="font-heading text-4xl font-bold tracking-[-0.04em] text-slate-900">You</p>
+        <h3 className="mt-2.5 text-[17px] font-bold text-slate-900">decide before we start</h3>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
           Nothing is done to the vehicle without your say-so, and you get an itemised invoice for
           what was.
         </p>
@@ -96,7 +96,7 @@ export const ServicesGrid: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
       <h2 id="services-heading" className={`${sectionHeading} text-3xl sm:text-[38px]`}>
         What we fix in your driveway
       </h2>
-      <a href={SITE_PHONE_TEL} className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-brand-soft hover:text-white">
+      <a href={SITE_PHONE_TEL} className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-orange-600 hover:text-slate-900">
         Something else? Call us <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </a>
     </div>
@@ -107,14 +107,14 @@ export const ServicesGrid: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
           <button
             type="button"
             onClick={() => onBook({ services: [service.title] }, 'home_service_card')}
-            className="group flex h-full w-full flex-col rounded-2xl border border-white/[0.09] bg-[#12141c] p-5 text-left transition-colors hover:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+            className="group flex h-full w-full flex-col rounded-2xl border border-slate-200 bg-slate-50 p-5 text-left transition-colors hover:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
           >
             <span className="text-brand"><ServiceIcon serviceId={service.id} /></span>
-            <span className="mt-4 text-base font-bold leading-snug text-white">{service.title}</span>
-            <span className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-400">{service.description}</span>
+            <span className="mt-4 text-base font-bold leading-snug text-slate-900">{service.title}</span>
+            <span className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-600">{service.description}</span>
             <span className="mt-4 flex items-center justify-between gap-2">
-              <span className="text-[13px] font-bold text-brand-soft">{servicePriceLabel(service)}</span>
-              <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-slate-400 group-hover:text-white">
+              <span className="text-[13px] font-bold text-orange-600">{servicePriceLabel(service)}</span>
+              <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-slate-600 group-hover:text-slate-900">
                 Call to book <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
             </span>
@@ -124,15 +124,15 @@ export const ServicesGrid: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
       <li>
         <SiteLink
           to="services"
-          className="group flex h-full min-h-[180px] w-full flex-col justify-between rounded-2xl border border-dashed border-white/[0.16] p-5 transition-colors hover:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
+          className="group flex h-full min-h-[180px] w-full flex-col justify-between rounded-2xl border border-dashed border-slate-200 p-5 transition-colors hover:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
         >
-          <span className="text-base font-bold leading-snug text-white">
+          <span className="text-base font-bold leading-snug text-slate-900">
             See all {BOOKABLE_SERVICE_CATALOG.length} services
           </span>
-          <span className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-400">
+          <span className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-600">
             Every service we book, with what each one costs to start.
           </span>
-          <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-bold text-brand-soft group-hover:text-white">
+          <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-bold text-orange-600 group-hover:text-slate-900">
             All services <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </span>
         </SiteLink>
@@ -149,12 +149,12 @@ export const ServicesGrid: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
 const TUNE_SERVICE_TITLE = BOOKABLE_SERVICE_CATALOG.find((s) => s.id === 'performance_tune')?.title;
 
 const PerformanceStrip: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
-  <div className="mt-4 flex flex-col gap-5 rounded-2xl border border-white/[0.09] bg-[#12141c] p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
+  <div className="mt-4 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
     <div className="flex items-start gap-4">
       <span className="text-brand shrink-0"><Gauge className="w-7 h-7" aria-hidden="true" /></span>
       <div>
-        <h3 className="text-lg font-bold text-white">Mobile performance tuning &amp; installs</h3>
-        <p className="mt-1 text-[13px] leading-relaxed text-slate-400">
+        <h3 className="text-lg font-bold text-slate-900">Mobile performance tuning &amp; installs</h3>
+        <p className="mt-1 text-[13px] leading-relaxed text-slate-600">
           ECU tunes and calibration, cold air intakes, exhaust, lift and leveling kits, and other
           bolt-on upgrades — tuned and installed in your driveway, priced before we start.
         </p>
@@ -163,7 +163,7 @@ const PerformanceStrip: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
     <div className="flex flex-col gap-3 sm:flex-row sm:shrink-0">
       <SiteLink
         to="performance"
-        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/[0.16] px-5 text-sm font-bold text-slate-200 hover:border-brand/50 hover:text-white"
+        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 px-5 text-sm font-bold text-slate-800 hover:border-brand/50 hover:text-slate-900"
       >
         See performance work
       </SiteLink>
@@ -188,24 +188,24 @@ export const HowItWorks: React.FC = () => (
       <ol className="grid gap-6 sm:grid-cols-3 sm:gap-5">
         <li className="border-t-[3px] border-brand pt-5">
           <span className="font-heading text-[13px] font-bold tracking-[0.1em] text-brand">STEP 01</span>
-          <h3 className="mt-3 text-xl font-bold text-white">Call {SITE_PHONE_DISPLAY}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400">
+          <h3 className="mt-3 text-xl font-bold text-slate-900">Call {SITE_PHONE_DISPLAY}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
             Talk to a person: tell us the vehicle, the address and what it’s doing, and we set a
             time. Text photos or a video of the noise if you have them.
           </p>
         </li>
-        <li className="border-t-[3px] border-white/[0.16] pt-5">
-          <span className="font-heading text-[13px] font-bold tracking-[0.1em] text-slate-400">STEP 02</span>
-          <h3 className="mt-3 text-xl font-bold text-white">A certified tech comes out</h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400">
+        <li className="border-t-[3px] border-slate-200 pt-5">
+          <span className="font-heading text-[13px] font-bold tracking-[0.1em] text-slate-600">STEP 02</span>
+          <h3 className="mt-3 text-xl font-bold text-slate-900">A certified tech comes out</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
             We text you a booking reference straight away, and a certified tech comes to the
             address you gave us.
           </p>
         </li>
-        <li className="border-t-[3px] border-white/[0.16] pt-5">
-          <span className="font-heading text-[13px] font-bold tracking-[0.1em] text-slate-400">STEP 03</span>
-          <h3 className="mt-3 text-xl font-bold text-white">Fixed where it sits</h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400">
+        <li className="border-t-[3px] border-slate-200 pt-5">
+          <span className="font-heading text-[13px] font-bold tracking-[0.1em] text-slate-600">STEP 03</span>
+          <h3 className="mt-3 text-xl font-bold text-slate-900">Fixed where it sits</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
             You approve the price before a single bolt is turned, and get an itemised invoice when
             it’s done.
           </p>
@@ -222,7 +222,7 @@ export const RecentWork: React.FC = () => (
     <h2 id="work-heading" className={`${sectionHeading} text-3xl sm:text-[38px] leading-[1.1]`}>
       Real jobs, real driveways
     </h2>
-    <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-400">
+    <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate-600">
       Photos our technicians took on real jobs, every one done where the car was parked, with no tow
       and no shop. No stock photos here.
     </p>
@@ -232,7 +232,7 @@ export const RecentWork: React.FC = () => (
     <SiteLink
       to="about"
       hash="our-work"
-      className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-brand-soft hover:text-white"
+      className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-orange-600 hover:text-slate-900"
     >
       See every photo, job by job <ArrowRight className="w-4 h-4" aria-hidden="true" />
     </SiteLink>
@@ -249,7 +249,7 @@ export const CoverageSection: React.FC = () => {
     <section
       id="coverage"
       aria-labelledby="coverage-heading"
-      className="mt-14 lg:mt-16 border-y border-white/[0.08] bg-[#0e1016] scroll-mt-24"
+      className="mt-14 lg:mt-16 border-y border-slate-200 bg-slate-100 scroll-mt-24"
     >
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 py-10 lg:py-12 grid gap-8 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-12">
         <div>
@@ -257,25 +257,25 @@ export const CoverageSection: React.FC = () => {
             {total} towns, {RADIUS} miles
             <br className="hidden lg:block" /> around {LOCAL_HUB.city}
           </h2>
-          <p className="mt-3.5 text-[15px] leading-relaxed text-slate-400">
+          <p className="mt-3.5 text-[15px] leading-relaxed text-slate-600">
             Travel is a flat {TRAVEL} everywhere on this list — the same whether you’re next door or at the
             edge of the radius.
           </p>
-          <a href="#book" className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-brand-soft hover:text-white">
+          <a href="#book" className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-orange-600 hover:text-slate-900">
             Check your ZIP <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
         <ul className="columns-2 sm:columns-3 lg:columns-4 gap-x-7 text-sm leading-[2.1]">
           {towns.map((town) => (
             <li key={town.slug} className="break-inside-avoid">
-              <a href={cityPathOf(town.slug)} className="text-slate-300 hover:text-white">
+              <a href={cityPathOf(town.slug)} className="text-slate-700 hover:text-slate-900">
                 {town.city}
               </a>
             </li>
           ))}
           {remaining > 0 && (
             <li className="break-inside-avoid">
-              <SiteLink to="coverage" className="font-semibold text-brand-soft hover:text-white">
+              <SiteLink to="coverage" className="font-semibold text-orange-600 hover:text-slate-900">
                 + {remaining} more
               </SiteLink>
             </li>
@@ -289,20 +289,20 @@ export const CoverageSection: React.FC = () => {
 export const TrustBand: React.FC = () => (
   <section id="warranty" aria-label="Warranty and reviews" className="container mx-auto max-w-7xl px-4 sm:px-6 pt-12 lg:pt-14 scroll-mt-24">
     <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-      <div className="flex gap-4 rounded-[18px] border border-brand/35 bg-[#12141c] p-6 sm:p-7">
+      <div className="flex gap-4 rounded-[18px] border border-brand/35 bg-slate-50 p-6 sm:p-7">
         <ShieldCheck className="mt-0.5 w-7 h-7 shrink-0 text-brand" aria-hidden="true" />
         <div>
-          <h3 className="font-heading text-[22px] font-bold tracking-tight text-white">12 months / 12,000 miles</h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400">
+          <h3 className="font-heading text-[22px] font-bold tracking-tight text-slate-900">12 months / 12,000 miles</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
             Parts and labour on the work we do, whichever comes first. If it goes wrong, we come
             back out.
           </p>
         </div>
       </div>
-      <div className="flex gap-4 rounded-[18px] border border-white/[0.09] bg-[#12141c] p-6 sm:p-7">
-        <Star className="mt-0.5 w-7 h-7 shrink-0 text-brand-soft" aria-hidden="true" />
+      <div className="flex gap-4 rounded-[18px] border border-slate-200 bg-slate-50 p-6 sm:p-7">
+        <Star className="mt-0.5 w-7 h-7 shrink-0 text-orange-600" aria-hidden="true" />
         <div>
-          <h3 className="font-heading text-[22px] font-bold tracking-tight text-white">
+          <h3 className="font-heading text-[22px] font-bold tracking-tight text-slate-900">
             Rated {GOOGLE_RATING} on Google
           </h3>
           <p className="mt-1 flex gap-0.5" aria-hidden="true">
@@ -313,7 +313,7 @@ export const TrustBand: React.FC = () => (
               />
             ))}
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400">
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
             We don’t print testimonials on our own site. Read what {LOCAL_HUB.city}-area drivers
             actually wrote, on Google.
           </p>
@@ -321,7 +321,7 @@ export const TrustBand: React.FC = () => (
             href={GOOGLE_REVIEW_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-brand-soft hover:text-white"
+            className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-orange-600 hover:text-slate-900"
           >
             Read our Google reviews <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
@@ -336,16 +336,16 @@ export const TrustBand: React.FC = () => (
  *  way in from the homepage at all. */
 export const MoreLinks: React.FC = () => (
   <section aria-label="More from Adaptivity" className="container mx-auto max-w-7xl px-4 sm:px-6 pt-12 lg:pt-14">
-    <div className="flex flex-col gap-6 rounded-[18px] border border-white/[0.08] bg-[#0e1016] p-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
+    <div className="flex flex-col gap-6 rounded-[18px] border border-slate-200 bg-slate-100 p-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
       <div>
         <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">Also from Adaptivity</p>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
-          <li><SiteLink to="membership" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">VIP membership</SiteLink></li>
-          <li><SiteLink to="partners" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">Partner shops</SiteLink></li>
-          <li><SiteLink to="performance" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">Performance tuning</SiteLink></li>
-          <li><SiteLink to="join" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">Join as a tech</SiteLink></li>
-          <li><SiteLink to="learn" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">Want to learn</SiteLink></li>
-          <li><SiteLink to="faq" className="inline-flex min-h-[40px] items-center text-slate-200 hover:text-brand-soft">FAQ</SiteLink></li>
+          <li><SiteLink to="membership" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-orange-600">VIP membership</SiteLink></li>
+          <li><SiteLink to="partners" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-orange-600">Partner shops</SiteLink></li>
+          <li><SiteLink to="performance" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-orange-600">Performance tuning</SiteLink></li>
+          <li><SiteLink to="join" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-orange-600">Join as a tech</SiteLink></li>
+          <li><SiteLink to="learn" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-orange-600">Want to learn</SiteLink></li>
+          <li><SiteLink to="faq" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-orange-600">FAQ</SiteLink></li>
         </ul>
       </div>
       {CUSTOMER_APP_LIVE && (
@@ -379,7 +379,7 @@ export const FinalCta: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
         </button>
         <a
           href={`sms:${SITE_PHONE_E164}`}
-          className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-2xl border-[1.5px] border-[#0b0c10]/50 bg-[#0b0c10]/[0.08] px-7 text-base font-bold text-[#0b0c10] hover:bg-[#0b0c10]/[0.14]"
+          className="inline-flex min-h-[56px] items-center justify-center gap-2 rounded-2xl border-[1.5px] border-[#0b0c10]/50 bg-white/[0.08] px-7 text-base font-bold text-[#0b0c10] hover:bg-white/[0.14]"
         >
           <MessageSquare className="w-4 h-4" aria-hidden="true" /> Text us a photo
         </a>
