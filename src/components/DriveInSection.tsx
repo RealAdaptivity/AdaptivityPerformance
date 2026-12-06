@@ -43,7 +43,8 @@ function window01(p: number, a: number, b: number, f = 0.05): number {
 }
 
 const LINES = [
-  { text: 'No tow truck.', from: 0.04, to: 0.3 },
+  // Already up when the scene scrolls into view, so it never opens on an empty stage.
+  { text: 'No tow truck.', from: -0.2, to: 0.3 },
   { text: 'No waiting room.', from: 0.3, to: 0.56 },
   { text: 'Just a tech in your driveway.', from: 0.56, to: 0.84 },
 ];
