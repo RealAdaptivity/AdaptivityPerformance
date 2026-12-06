@@ -3,9 +3,10 @@ import { CheckCircle2, Loader2, Shield, UserMinus } from 'lucide-react';
 import { fetchAdminAccounts, grantAdmin, revokeAdmin, type AdminAccount } from '../services/adminAccounts';
 
 /**
- * Add or remove dashboard admins. The person signs up at /portal first (a
- * normal customer account); adding their email here makes it an admin, and
- * they sign in at /admin with the password they already chose.
+ * Add or remove dashboard admins. Customer and tech sign-up is closed, so a new
+ * admin's account is created by inviting them from the Supabase dashboard; the
+ * invite email lets them choose a password, adding their email here makes the
+ * account an admin, and they sign in at /admin.
  */
 export const AdminsAdmin: React.FC<{ currentAdminId: string }> = ({ currentAdminId }) => {
   const [admins, setAdmins] = useState<AdminAccount[]>([]);
@@ -74,8 +75,8 @@ export const AdminsAdmin: React.FC<{ currentAdminId: string }> = ({ currentAdmin
         <h2 className="text-sm font-bold text-white">Add an admin</h2>
         <ol className="mt-2 list-decimal space-y-1 pl-5 text-xs leading-relaxed text-slate-400">
           <li>
-            Have them create an account at <span className="text-slate-200">adaptivityperformance.com/portal</span>{' '}
-            (Sign up) and confirm their email.
+            Invite them from the Supabase dashboard (Authentication → Users → Invite user). The email lets
+            them choose a password.
           </li>
           <li>Enter that email below.</li>
           <li>

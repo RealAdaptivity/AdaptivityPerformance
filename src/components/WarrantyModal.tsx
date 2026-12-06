@@ -69,7 +69,7 @@ export const WarrantyModal: React.FC<WarrantyModalProps> = ({ isOpen, onClose, o
             <div>
               <strong className="text-white text-sm block">Digital Record & Easy Warranty Claims</strong>
               <p className="text-slate-400 mt-0.5">
-                Your repair receipt is stored digitally in your Adaptivity App account. Zero paper receipt hassle.
+                Your repair receipt is emailed and texted to you, and we keep a copy on file. Zero paper receipt hassle.
               </p>
             </div>
           </div>

@@ -42,13 +42,13 @@ const STEPS = [
   },
   {
     n: '03',
-    title: 'Create your tech login',
-    body: 'Once approved, create your tech login and you are ready to claim jobs. Customers pay you in person at the vehicle.',
+    title: 'Get set up with dispatch',
+    body: 'Once approved, we go over the contractor agreement and your W-9 with you, and you are ready for jobs. Customers pay you in person at the vehicle.',
   },
   {
     n: '04',
-    title: 'Claim jobs & get paid',
-    body: 'Jobs matching your specialties show on the board. Claim one, do the work and close it out in the app — we handle customers, dispatch and receipts.',
+    title: 'Take jobs & get paid',
+    body: 'Dispatch calls you with jobs that match your specialties. Take one, do the work and report it back to dispatch — we handle customers, scheduling and receipts.',
   },
 ];
 
@@ -90,7 +90,7 @@ const REQUIREMENTS = [
             'IRS Form W-9 / tax ID (SSN or EIN) given to dispatch before your first claimed job',
       `Form 1099-NEC: if Adaptivity pays you $${FORM_1099_NEC_THRESHOLD_DOLLARS.toLocaleString('en-US')} or more in a calendar year, Adaptivity files with the IRS and sends you a copy by Jan 31`,
       'Professional communication with customers — you’re the face of Adaptivity on site',
-      'No side deals with Adaptivity customers — every job is closed out in the app, whether they pay by card, cash or Zelle',
+      'No side deals with Adaptivity customers — every job is reported to dispatch, whether they pay by card, cash or Zelle',
     ],
   },
 ];
@@ -308,7 +308,7 @@ export const JoinAsTechPage: React.FC<Props> = ({ onOpenRecruitment, onOpenPartn
               <DollarSign className="w-5 h-5 text-emerald-400" />
               <h3 className="font-bold text-white">70% labor + 100% tips</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Revenue-share techs keep 70% of labor billed (30% to Adaptivity). Tips go fully to you. You take payment on site and the app records it.
+                Revenue-share techs keep 70% of labor billed (30% to Adaptivity). Tips go fully to you. You take payment on site and report it to dispatch.
               </p>
             </div>
             <div className="rounded-2xl border border-white/10 bg-[#12141c] p-5 space-y-2 relative overflow-hidden">

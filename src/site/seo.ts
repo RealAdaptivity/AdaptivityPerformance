@@ -303,7 +303,7 @@ export const SITE_FAQS = [
   },
   {
     q: 'Will I receive a digital inspection report after my service?',
-    a: 'Yes. Every completed service includes a digital multi-point inspection report with technician notes, photos of key findings, parts used with part numbers, labor time, and the final invoice. Reports are sent via email and SMS and are also accessible through your Customer Portal at adaptivityperformance.com/portal.',
+    a: 'Yes. Every completed service includes a digital multi-point inspection report with technician notes, photos of key findings, parts used with part numbers, labor time, and the final invoice. Reports are sent via email and SMS, and we keep a copy on file if you need it again.',
   },
 
   // WARRANTY & LEGAL

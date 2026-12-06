@@ -269,7 +269,6 @@ ${refunded > 0 ? small('Refunded', `-${money(refunded)}`) : ''}
 ${r.signerName ? `<p style="font-size:13px;color:#52525b;margin:16px 0 0">Approved and signed by ${esc(r.signerName)}.</p>` : ''}
 ${r.techNotes?.trim() ? `<p style="font-size:13px;color:#52525b;margin:8px 0 0">Technician notes: ${esc(r.techNotes.trim())}</p>` : ''}
 ${warranty ? `<p style="font-size:13px;margin:16px 0 0">${esc(warranty)}</p>` : ''}
-<p style="margin:20px 0 0"><a href="${esc(site)}/portal" style="display:inline-block;background:#ea580c;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">View or print your invoice</a></p>
 </div>
 <p style="font-size:12px;color:#71717a;text-align:center;margin-top:16px">Questions? Call ${esc(r.businessPhone)} · <a href="${esc(site)}" style="color:#c2410c">${esc(site.replace(/^https?:\/\//, ''))}</a><br>${esc(BUSINESS.legalName)} · ${esc(BUSINESS.address)}</p>
 </div></body></html>`;

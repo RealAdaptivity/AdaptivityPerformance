@@ -1,51 +1,48 @@
 import React, { useEffect, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
+import { Lock, Phone } from 'lucide-react';
 import { supabase } from '../services/supabaseClient';
-import {
-  clearPortalViewMode,
-  fetchPortalProfile,
-  getPortalViewMode,
-  setPortalViewMode,
-  signOutPortal,
-  type PortalProfile,
-  type PortalRole,
-} from './portalAuth';
-import { PortalLogin } from './PortalLogin';
-import { AdminPortalChooser } from './AdminPortalChooser';
-import { CustomerPortal } from './customer/CustomerPortal';
-import { TechPortal } from './tech/TechPortal';
-import { TechSetPassword } from './TechSetPassword';
-import { linkApprovedTechApplication } from '../services/techApplications';
-import { claimPendingGuestBooking } from '../services/linkGuestBooking';
+import { fetchPortalProfile, signOutPortal } from './portalAuth';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
 
-function readTechInviteFlag(): boolean {
+/**
+ * /portal and /login. Customer and technician accounts are closed: visits are
+ * booked by phone and the shop runs everything from the admin dashboard at
+ * /admin. This page says so, and signs out anyone still holding a customer or
+ * tech session so the data behind those accounts is not left open in a tab.
+ *
+ * One thing still happens here: password emails (invites and resets) land on
+ * /portal, and /admin has no reset form of its own, so a visitor arriving from
+ * one of those links can still choose a password. An admin then goes on to
+ * /admin; anyone else is signed out again.
+ *
+ * The customer and tech portal screens are still in src/portal/customer and
+ * src/portal/tech, unreferenced, so they can be brought back if wanted.
+ */
+
+function readPasswordLinkFlag(): boolean {
   if (typeof window === 'undefined') return false;
   if (new URLSearchParams(window.location.search).get('techInvite') === '1') return true;
-  const hash = window.location.hash.startsWith('#')
-    ? window.location.hash.slice(1)
-    : window.location.hash;
+  const hash = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : window.location.hash;
   const type = new URLSearchParams(hash).get('type')?.toLowerCase();
   return type === 'invite' || type === 'recovery' || type === 'signup';
 }
 
-function clearTechInviteFlag() {
-  if (typeof window === 'undefined') return;
-  const params = new URLSearchParams(window.location.search);
-  if (!params.has('techInvite')) return;
-  params.delete('techInvite');
-  const qs = params.toString();
-  const path = window.location.pathname;
-  window.history.replaceState({}, '', qs ? `${path}?${qs}` : path);
+function adminUrl(): string {
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base.endsWith('/') ? base : `${base}/`}admin`;
+}
+
+async function isAdmin(user: User): Promise<boolean> {
+  const profile = await fetchPortalProfile(user.id);
+  return profile?.role === 'admin';
 }
 
 export const PortalApp: React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
-  const [profile, setProfile] = useState<PortalProfile | null>(null);
   const [loading, setLoading] = useState(true);
-  const [adminView, setAdminView] = useState<PortalRole | null>(() => getPortalViewMode());
-  const [techInitialTab, setTechInitialTab] = useState('jobs');
-  const [needsPasswordSetup, setNeedsPasswordSetup] = useState(() => readTechInviteFlag());
-
+  const [settingPassword, setSettingPassword] = useState(() => readPasswordLinkFlag());
+  const [passwordSaved, setPasswordSaved] = useState(false);
 
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => {
@@ -56,137 +53,145 @@ export const PortalApp: React.FC = () => {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
-      if (event === 'PASSWORD_RECOVERY' || event === 'SIGNED_IN') {
-        if (readTechInviteFlag() || event === 'PASSWORD_RECOVERY') {
-          setNeedsPasswordSetup(true);
-        }
-      }
+      if (event === 'PASSWORD_RECOVERY') setSettingPassword(true);
     });
     return () => subscription.unsubscribe();
   }, []);
 
+  /* A signed-in visitor who is not choosing a password: admins belong on
+     /admin, and a customer or tech session is ended. */
   useEffect(() => {
-    if (!user) {
-      setProfile(null);
-      setAdminView(null);
-      return;
-    }
+    if (!user || settingPassword) return;
+    let cancelled = false;
     void (async () => {
-      try {
-        await linkApprovedTechApplication();
-      } catch {
-        /* optional */
+      if (await isAdmin(user)) {
+        if (!cancelled) window.location.replace(adminUrl());
+        return;
       }
-      const next = await fetchPortalProfile(user.id);
-      setProfile(next);
-      if (next?.role === 'customer') {
-        void claimPendingGuestBooking();
-      }
+      await signOutPortal();
     })();
-  }, [user]);
-
-  useEffect(() => {
-    if (profile?.role === 'admin') {
-      setAdminView(getPortalViewMode());
-    }
-  }, [profile]);
-
-  const handleSignOut = async () => {
-    clearPortalViewMode();
-    clearTechInviteFlag();
-    setNeedsPasswordSetup(false);
-    await signOutPortal();
-    setUser(null);
-    setProfile(null);
-    setAdminView(null);
-  };
-
-  const pickAdminView = (mode: PortalRole) => {
-    setPortalViewMode(mode);
-    setAdminView(mode);
-  };
-
-  const finishPasswordSetup = async () => {
-    clearTechInviteFlag();
-    setNeedsPasswordSetup(false);
-    if (user) {
-      try {
-        await linkApprovedTechApplication();
-      } catch {
-        /* */
-      }
-      setProfile(await fetchPortalProfile(user.id));
-    }
-    setPortalViewMode('tech');
-    setAdminView('tech');
-    setTechInitialTab('settings');
-  };
+    return () => {
+      cancelled = true;
+    };
+  }, [user, settingPassword]);
 
   if (loading) {
     return (
       <div className="min-h-screen bg-[#090a0f] flex items-center justify-center text-slate-400 text-sm">
-        Loading portal…
+        Loading…
       </div>
     );
   }
 
-  if (user && needsPasswordSetup) {
+  if (user && settingPassword) {
     return (
-      <TechSetPassword
+      <SetPassword
         email={user.email}
-        onDone={() => {
-          void finishPasswordSetup();
+        onDone={async () => {
+          if (await isAdmin(user)) {
+            window.location.replace(adminUrl());
+            return;
+          }
+          await signOutPortal();
+          setPasswordSaved(true);
+          setSettingPassword(false);
         }}
       />
     );
   }
 
-  if (!user || !profile) {
-    return <PortalLogin />;
-  }
+  return <AccountsClosed passwordSaved={passwordSaved} />;
+};
 
-  if (profile.role === 'admin') {
-    if (!adminView) {
-      return <AdminPortalChooser onContinue={pickAdminView} />;
+const AccountsClosed: React.FC<{ passwordSaved: boolean }> = ({ passwordSaved }) => (
+  <div className="min-h-screen bg-[#090a0f] text-slate-100 flex items-center justify-center p-4">
+    <div className="w-full max-w-md bg-[#12141c] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 text-center shadow-2xl">
+      {passwordSaved && (
+        <p className="text-xs text-emerald-200 bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2">
+          Password saved. If you&rsquo;re staff, ask an admin to give you dashboard access, then sign in
+          at {adminUrl()}.
+        </p>
+      )}
+      <h1 className="font-heading text-2xl font-bold text-white">Online accounts are closed</h1>
+      <p className="text-sm text-slate-400 leading-relaxed">
+        We no longer use customer or technician logins. To book a visit, check on a job or get a copy
+        of an invoice, call us.
+      </p>
+      <a
+        href={SITE_PHONE_TEL}
+        className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-orange-500 px-5 text-xl font-bold text-white hover:bg-orange-600"
+      >
+        <Phone className="w-5 h-5" aria-hidden="true" /> {SITE_PHONE_DISPLAY}
+      </a>
+      <a href={import.meta.env.BASE_URL || '/'} className="inline-block text-sm font-semibold text-slate-300 hover:text-white">
+        Back to the website
+      </a>
+      <p className="pt-2 border-t border-white/10 text-[11px] text-slate-500">
+        Staff: <a href={adminUrl()} className="text-slate-300 hover:text-white underline">admin sign-in</a>
+      </p>
+    </div>
+  </div>
+);
+
+const SetPassword: React.FC<{ email?: string; onDone: () => Promise<void> }> = ({ email, onDone }) => {
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    if (password.length < 8) return setError('Use at least 8 characters.');
+    if (password !== confirm) return setError('The two passwords don’t match.');
+    setSaving(true);
+    try {
+      const { error: err } = await supabase.auth.updateUser({ password });
+      if (err) throw err;
+      await onDone();
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Could not save password.');
+    } finally {
+      setSaving(false);
     }
-    if (adminView === 'tech') {
-      return (
-        <TechPortal
-          profile={profile}
-          onSignOut={handleSignOut}
-          adminViewAs="tech"
-          onSwitchAdminView={() => pickAdminView('customer')}
-          initialTab={techInitialTab}
-        />
-      );
-    }
-    return (
-      <CustomerPortal
-        profile={profile}
-        onSignOut={handleSignOut}
-        adminViewAs="customer"
-        onSwitchAdminView={() => pickAdminView('tech')}
-      />
-    );
-  }
+  };
 
-  if (profile.role === 'tech') {
-    return (
-      <TechPortal
-        profile={profile}
-        onSignOut={handleSignOut}
-        initialTab={techInitialTab}
-      />
-    );
-  }
-
-  if (profile.role === 'customer') {
-    return <CustomerPortal profile={profile} onSignOut={handleSignOut} />;
-  }
+  const input =
+    'w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-orange-500 outline-none';
 
   return (
-    <div className="min-h-screen bg-[#090a0f] flex items-center justify-center text-rose-300 text-sm p-6 text-center">
-      Unknown account role. Contact support.
+    <div className="min-h-screen bg-[#090a0f] text-slate-100 flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-[#12141c] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
+        <div className="text-center space-y-2">
+          <div className="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center mx-auto">
+            <Lock className="w-5 h-5 text-orange-400" aria-hidden="true" />
+          </div>
+          <h1 className="font-heading text-xl font-extrabold text-white">Choose a password</h1>
+          <p className="text-xs text-slate-400 leading-relaxed">
+            For <span className="text-slate-200">{email || 'your account'}</span>. Admins sign in with it at{' '}
+            {adminUrl()}.
+          </p>
+        </div>
+        {error && (
+          <p className="text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2">{error}</p>
+        )}
+        <form onSubmit={(e) => void submit(e)} className="space-y-3 text-sm">
+          <div>
+            <label htmlFor="set-password" className="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+            <input id="set-password" type="password" required autoComplete="new-password" minLength={8}
+              value={password} onChange={(e) => setPassword(e.target.value)} className={input} />
+          </div>
+          <div>
+            <label htmlFor="set-password-confirm" className="block text-xs font-semibold text-slate-300 mb-1">Confirm password</label>
+            <input id="set-password-confirm" type="password" required autoComplete="new-password" minLength={8}
+              value={confirm} onChange={(e) => setConfirm(e.target.value)} className={input} />
+          </div>
+          <button type="submit" disabled={saving}
+            className="w-full py-3.5 bg-gradient-to-r from-orange-500 to-amber-600 text-white font-extrabold text-xs rounded-xl disabled:opacity-60">
+            {saving ? 'Saving…' : 'Save password'}
+          </button>
+        </form>
+      </div>
     </div>
   );
 };
