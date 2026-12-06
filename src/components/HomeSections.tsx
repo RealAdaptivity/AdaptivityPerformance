@@ -1,17 +1,11 @@
 import React from 'react';
 import {
   ArrowRight,
-  BatteryCharging,
-  Cog,
-  Disc,
-  Droplet,
   Gauge,
   MessageSquare,
   Phone,
   ShieldCheck,
   Star,
-  Stethoscope,
-  Wrench,
 } from 'lucide-react';
 import { LOCAL_CITIES, LOCAL_HUB, cityPathOf } from '../site/localSeo';
 import { GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_E164, SITE_PHONE_TEL } from '../site/seo';
@@ -22,7 +16,6 @@ import {
   TRAVEL_FEE_DOLLARS,
   WEATHER_FEE_NOTE,
   FIRST_RESPONDER_DISCOUNT_NOTE,
-  type ServiceKind,
 } from '../services/serviceCatalog';
 import {
   featuredServices,
@@ -31,6 +24,7 @@ import {
   type BookingPrefill,
 } from '../site/homeContent';
 import { StoreBadgeLinks } from './StoreBadgeLinks';
+import { ServiceIcon } from './ServiceIcon';
 import { WorkJobCovers } from './WorkPhotoGallery';
 import { CUSTOMER_APP_LIVE } from '../config/customerAppLinks';
 
@@ -45,15 +39,6 @@ const FEE = `$${DIAGNOSTIC_FEE_DOLLARS}`;
 const RADIUS = LOCAL_HUB.radiusMiles;
 /** One flat travel fee on every mobile visit, wherever it is in the radius. */
 const TRAVEL = `$${TRAVEL_FEE_DOLLARS}`;
-
-const SERVICE_ICON: Partial<Record<ServiceKind, React.ReactNode>> = {
-  diagnostic: <Stethoscope className="w-6 h-6" aria-hidden="true" />,
-  battery: <BatteryCharging className="w-6 h-6" aria-hidden="true" />,
-  oil_change: <Droplet className="w-6 h-6" aria-hidden="true" />,
-  brakes: <Disc className="w-6 h-6" aria-hidden="true" />,
-  transmission_oil: <Cog className="w-6 h-6" aria-hidden="true" />,
-  differential: <Gauge className="w-6 h-6" aria-hidden="true" />,
-};
 
 const sectionHeading = 'font-heading font-bold text-white tracking-[-0.03em]';
 
@@ -124,7 +109,7 @@ export const ServicesGrid: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
             onClick={() => onBook({ services: [service.title] }, 'home_service_card')}
             className="group flex h-full w-full flex-col rounded-2xl border border-white/[0.09] bg-[#12141c] p-5 text-left transition-colors hover:border-brand/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
           >
-            <span className="text-brand">{SERVICE_ICON[service.kind] ?? <Wrench className="w-6 h-6" aria-hidden="true" />}</span>
+            <span className="text-brand"><ServiceIcon serviceId={service.id} /></span>
             <span className="mt-4 text-base font-bold leading-snug text-white">{service.title}</span>
             <span className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-400">{service.description}</span>
             <span className="mt-4 flex items-center justify-between gap-2">

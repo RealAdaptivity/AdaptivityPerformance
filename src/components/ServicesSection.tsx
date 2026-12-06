@@ -6,6 +6,7 @@ import {
   specialtyForServiceKind,
   type CatalogService,
 } from '../services/serviceCatalog';
+import { ServiceIcon } from './ServiceIcon';
 
 const SPECIALTY_LABELS: Record<string, string> = {
   mechanical: 'Diagnostics & Mechanical',
@@ -76,15 +77,15 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenBooking,
                 {SPECIALTY_LABELS[key] || key}
               </h3>
               <ul className="space-y-2">
-                {items.slice(0, 6).map((s) => (
+                {items.map((s) => (
                   <li key={s.id}>
                     <button
                       type="button"
                       onClick={() => (onBookService ? onBookService(s.id) : onOpenBooking())}
                       className="w-full flex items-start gap-3 text-left rounded-xl px-2.5 py-2 hover:bg-white/5 transition-colors group"
                     >
-                      <span className="text-base leading-none mt-0.5" aria-hidden>
-                        {s.icon}
+                      <span className="text-brand shrink-0 mt-px">
+                        <ServiceIcon serviceId={s.id} className="w-5 h-5" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm font-semibold text-slate-200 group-hover:text-orange-300">
