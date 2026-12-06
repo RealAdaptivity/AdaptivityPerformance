@@ -7,6 +7,13 @@ interface PerformanceSectionProps {
 
 const PERFORMANCE_SERVICES = [
   {
+    title: 'Mobile ECU Tuning & Calibration',
+    tag: 'Tuning',
+    description: 'Custom engine tuning, speedometer recalibration for larger tires, and full computer re-flashing, done at your place.',
+    specs: ['Superchips & HP Tuners', 'Tire size gear ratio fixes', 'Live telemetry monitoring'],
+    highlightPrice: 'From $250',
+  },
+  {
     title: 'Truck Lifts & Leveling Kits',
     tag: 'Suspension',
     description: 'Precision 2"-6" lift kits, coilover upgrades, and leveling kits engineered for North Texas trucks.',
@@ -27,13 +34,6 @@ const PERFORMANCE_SERVICES = [
     specs: ['Zero brake fade under load', 'Braided stainless brake lines', 'Ideal for horse & RV trailers'],
     highlightPrice: 'From $390',
   },
-  {
-    title: 'ECU Tuning & Diagnostics',
-    tag: 'Electronics',
-    description: 'Custom engine tuning, speedometer recalibration for larger tires, and full computer re-flashing.',
-    specs: ['Superchips & HP Tuners', 'Tire size gear ratio fixes', 'Live telemetry monitoring'],
-    highlightPrice: 'From $250',
-  },
 ];
 
 export const PerformanceSection: React.FC<PerformanceSectionProps> = ({ onOpenBooking }) => {
@@ -45,13 +45,13 @@ export const PerformanceSection: React.FC<PerformanceSectionProps> = ({ onOpenBo
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
           <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20">
             <Flame className="w-3.5 h-3.5" />
-            <span>Adaptivity Performance Division</span>
+            <span>Mobile Performance Tuning &amp; Installs</span>
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white">
-            High Performance & <span className="text-orange-500">Custom Upgrades</span>
+            Performance Tuning <span className="text-orange-500">&amp; Installs</span>
           </h2>
           <p className="text-slate-400 text-sm sm:text-base">
-            From leveling kits on daily drivers to custom exhaust bolt-ons and heavy towing upgrades, our technicians install them at your place, backed by our warranty.
+            ECU tunes, cold air intakes, exhaust, lift and leveling kits, and towing upgrades: our technicians tune and install them in your driveway, price the job before they start, and back the labor with our warranty.
           </p>
         </div>
 
@@ -92,7 +92,7 @@ export const PerformanceSection: React.FC<PerformanceSectionProps> = ({ onOpenBo
                 onClick={onOpenBooking}
                 className="w-full mt-2 py-2.5 bg-slate-800 hover:bg-orange-500 text-slate-200 hover:text-white font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-1.5"
               >
-                <span>Request Custom Quote</span>
+                <span>Call for a Quote</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

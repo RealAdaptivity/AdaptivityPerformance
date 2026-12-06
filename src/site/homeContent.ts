@@ -78,7 +78,7 @@ export function townsForDisplay<T extends TownForDisplay>(
   return { towns, remaining: sorted.length - towns.length, total: sorted.length };
 }
 
-/** "$100" for the diagnostic itself; "From $100" for anything priced on site. */
+/** "$120" for the diagnostic itself; "From $120" for anything priced on site. */
 export function servicePriceLabel(service: { kind: string; price: number }): string {
   const amount = `$${service.price}`;
   return service.kind === 'diagnostic' ? amount : `From ${amount}`;

@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking, onOpenTracker }) 
           </div>
 
           <p className="text-slate-400 leading-relaxed">
-            Mobile auto repair from Justin, TX. ASE-certified technicians come to your driveway or workplace anywhere within {LOCAL_HUB.radiusMiles} miles — a $100 diagnostic, a price you approve before any work, and a 12-month / 12,000-mile warranty.
+            Mobile auto repair from Justin, TX. ASE-certified technicians come to your driveway or workplace anywhere within {LOCAL_HUB.radiusMiles} miles — a $120 diagnostic, a price you approve before any work, and a 12-month / 12,000-mile warranty.
           </p>
 
           <div className="flex items-center space-x-3 text-white font-semibold pt-1">
@@ -72,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking, onOpenTracker }) 
         <div className="space-y-3">
           <h4 className="font-heading text-sm font-bold text-white uppercase tracking-wider">For customers</h4>
           <ul className="space-y-2">
-            <li><button type="button" onClick={onOpenBooking} className="hover:text-orange-400 transition-colors">Book a visit</button></li>
+            <li><button type="button" onClick={onOpenBooking} className="hover:text-orange-400 transition-colors">Call to book</button></li>
             <li><button type="button" onClick={onOpenTracker} className="hover:text-orange-400 transition-colors">Track my repair</button></li>
             <li><SiteLink to="services" className="hover:text-orange-400 transition-colors">Services &amp; prices</SiteLink></li>
             <li><SiteLink to="coverage" className="hover:text-orange-400 transition-colors">Service area — {LOCAL_HUB.radiusMiles} miles from Justin</SiteLink></li>

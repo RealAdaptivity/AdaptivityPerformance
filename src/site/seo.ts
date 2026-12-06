@@ -164,8 +164,8 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
     path: '/diagnostics',
   },
   performance: {
-    title: 'Performance Upgrades | Adaptivity Performance Justin TX',
-    description: 'Exhaust, tuning and bolt-on performance upgrades, installed at your place by our mobile techs.',
+    title: 'Mobile Performance Tuning & Installs | Adaptivity Performance Justin TX',
+    description: 'Mobile ECU tuning, cold air intakes, exhaust, lift kits and bolt-on performance upgrades, tuned and installed at your place by our mobile techs in Justin, Northlake and DFW.',
     path: '/performance',
   },
   wantToTeach: {
@@ -190,7 +190,7 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
   },
   refunds: {
     title: 'Refund & Cancellation Policy | Adaptivity Performance',
-    description: 'Clear refund terms for the $100 diagnostic, 12-month warranties, and customer cancellations.',
+    description: 'Clear refund terms for the $120 diagnostic, 12-month warranties, and customer cancellations.',
     path: '/refund-policy',
   },
 };
@@ -243,7 +243,7 @@ export const SITE_FAQS = [
   },
   {
     q: 'Do you charge a diagnostic fee?',
-    a: 'Yes. A $100 diagnostic fee applies to all vehicle inspections and check engine light scans. It pays for the technician\'s time, testing and equipment, and it is separate from the repair: it is not credited toward the repair, whether or not you go ahead with the work.',
+    a: 'Yes. A $120 diagnostic fee applies to all vehicle inspections and check engine light scans. It pays for the technician\'s time, testing and equipment, and it is separate from the repair: it is not credited toward the repair, whether or not you go ahead with the work.',
   },
   {
     q: 'Do you offer financing or payment plans?',
@@ -255,11 +255,11 @@ export const SITE_FAQS = [
   },
   {
     q: 'Do I need to pay anything to book an appointment?',
-    a: 'No. Booking takes no card and charges nothing. You pay your technician in person when the work is done, by card, tap or chip on their reader. The $100 diagnostic is paid at the visit and is separate from any repair you approve.',
+    a: 'No. Booking takes no card and charges nothing. You pay your technician in person when the work is done, by card, tap or chip on their reader. The $120 diagnostic is paid at the visit and is separate from any repair you approve.',
   },
   {
     q: 'What happens if I need to cancel or reschedule my appointment?',
-    a: 'Nothing is charged when you book, so canceling or rescheduling more than 2 hours before your appointment window costs nothing. Cancellations within 2 hours of the appointment are billed the $100 diagnostic as a late cancellation fee, and so are no-shows without notice.',
+    a: 'Nothing is charged when you book, so canceling or rescheduling more than 2 hours before your appointment window costs nothing. Cancellations within 2 hours of the appointment are billed the $120 diagnostic as a late cancellation fee, and so are no-shows without notice.',
   },
 
   // SERVICES
@@ -291,7 +291,7 @@ export const SITE_FAQS = [
   // BOOKING PROCESS
   {
     q: 'How do I book an appointment?',
-    a: `Booking is 100% online — click Book Service on our website, enter your vehicle details and service address, and choose an appointment window. No card is needed and nothing is charged online; you pay in person when the job is done. For same-day emergency dispatch, call or text us directly at ${SITE_PHONE_DISPLAY}.`,
+    a: `Call us at ${SITE_PHONE_DISPLAY}. We book every visit by phone: tell us the vehicle, the service address and what it is doing, and we set an appointment window with you. No card is needed and nothing is charged when you book; you pay in person when the job is done. You can also text us a photo of the problem at the same number.`,
   },
   {
     q: 'How long does a typical mobile repair take?',
@@ -330,12 +330,12 @@ export const SITE_FAQS = [
     a: 'Yes, for non-high-voltage systems. We service EV and hybrid vehicles for standard maintenance: 12V battery service, tire rotations, brake service including regenerative braking systems, cabin air filters, wiper blades, and software diagnostic reads. We do not perform high-voltage battery pack replacement, inverter repair, or high-voltage wiring work — those require manufacturer-certified EV facilities.',
   },
   {
-    q: 'Do you do truck lifts, leveling kits, and performance upgrades?',
-    a: 'Yes, at your place. We install leveling kits, bolt-on suspension lifts, coilover upgrades, custom exhaust systems, cold air intakes, programmer tunes, upgraded brake packages, and other bolt-on performance modifications on site. Every lift needs a wheel alignment afterward, and we plan that with you before the install. We service trucks, SUVs, and off-road vehicles.',
+    q: 'Do you do mobile performance tuning and installs?',
+    a: 'Yes, at your place. We do ECU tuning and calibration, including speedometer recalibration after bigger tires, and we install leveling kits, bolt-on suspension lifts, coilover upgrades, custom exhaust systems, cold air intakes, programmer tunes, upgraded brake packages, and other bolt-on performance modifications on site. Every lift needs a wheel alignment afterward, and we plan that with you before the install. We service trucks, SUVs, and off-road vehicles.',
   },
   {
     q: 'What services do you provide on-site?',
-    a: 'Our fully-equipped mobile service vans handle on-site diagnostics, brake pads & rotors, battery replacements, starter/alternator replacements, fluid flushes, oil services, and multi-point inspections directly in your driveway or workplace parking lot.',
+    a: 'Our fully-equipped mobile service vans handle on-site diagnostics, brake pads & rotors, battery replacements, starter/alternator replacements, fluid flushes, oil services, and multi-point inspections directly in your driveway or workplace parking lot. We also do mobile performance tuning and install performance parts: intakes, exhaust, lift and leveling kits, and other bolt-ons.',
   },
 ];
 
@@ -389,7 +389,7 @@ export async function shareAdaptivity(opts?: { title?: string; text?: string; ur
   const title = opts?.title || 'Adaptivity Performance';
   const text =
     opts?.text ||
-    `Mobile mechanic for Justin, Northlake & ${LOCAL_HUB.radiusMiles} miles around — book a $100 diagnostic visit. ${SITE_PHONE_DISPLAY}`;
+    `Mobile mechanic for Justin, Northlake & ${LOCAL_HUB.radiusMiles} miles around — book a $120 diagnostic visit. ${SITE_PHONE_DISPLAY}`;
   const url = opts?.url || SITE_ORIGIN;
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {
