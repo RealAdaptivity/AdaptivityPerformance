@@ -41,7 +41,7 @@ export const SEOContentBlock: React.FC = () => {
         <div className="bg-[#12141c] p-8 rounded-3xl border border-white/10 mb-16 space-y-6">
           <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20 w-fit">
             <MapPin className="w-3.5 h-3.5" />
-            <span>Mobile Auto Repair in Justin & Northlake, TX</span>
+            <span>Mobile Performance Tuning &amp; Auto Repair in Justin &amp; Northlake, TX</span>
           </div>
 
           <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-white">

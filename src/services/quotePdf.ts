@@ -97,7 +97,7 @@ ${PRINT_DOCUMENT_STYLES}
           <div class="brand-mark">AP</div>
           <div>
             <h1 class="brand-name">Adaptivity Performance</h1>
-            <p class="brand-tag">Mobile auto repair · Justin, TX · ${escapeHtml(SITE_PHONE_DISPLAY)}</p>
+            <p class="brand-tag">Mobile performance tuning &amp; auto repair · Justin, TX · ${escapeHtml(SITE_PHONE_DISPLAY)}</p>
           </div>
         </div>
         <div class="doc-meta">

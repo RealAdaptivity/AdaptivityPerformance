@@ -104,19 +104,19 @@ export type SeoMeta = {
 
 export const PAGE_SEO: Record<string, SeoMeta> = {
   home: {
-    title: 'Mobile Mechanic Justin TX | Driveway Auto Repair — Adaptivity Performance',
+    title: 'Mobile Performance Tuning & Auto Repair | Justin TX — Adaptivity Performance',
     description:
-      `Mobile mechanic serving Justin, TX and every driveway within ${LOCAL_HUB.radiusMiles} miles — Northlake, Argyle, Roanoke, Denton, Keller, Haslet and north Fort Worth. On-site brakes, diagnostics, starters, batteries and oil changes. Call ${SITE_PHONE_DISPLAY}.`,
+      `Mobile performance tuning and auto repair serving Justin, TX and every driveway within ${LOCAL_HUB.radiusMiles} miles — Northlake, Argyle, Roanoke, Denton, Keller, Haslet and north Fort Worth. ECU tuning and performance installs, plus brakes, diagnostics, starters, batteries and oil changes. Call ${SITE_PHONE_DISPLAY}.`,
     path: '/',
   },
   about: {
-    title: 'About Us | Mobile Auto Repair in Justin, TX — Adaptivity Performance',
+    title: 'About Us | Mobile Performance Tuning & Auto Repair in Justin, TX — Adaptivity Performance',
     description:
       `Adaptivity Performance is a mobile-only auto repair company in Justin, TX. ASE-certified technicians come to you anywhere within ${LOCAL_HUB.radiusMiles} miles, with the price agreed before any work and a 12-month / 12,000-mile warranty.`,
     path: '/about',
   },
   services: {
-    title: 'Mobile Auto Repair Services | Justin, TX — Adaptivity Performance',
+    title: 'Mobile Tuning & Auto Repair Services | Justin, TX — Adaptivity Performance',
     description:
       'Brake replacement, check engine diagnostics, battery and starter swaps, A/C repair, pre-purchase inspections and full synthetic oil changes — done in your driveway.',
     path: '/services',
