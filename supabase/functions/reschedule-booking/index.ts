@@ -135,10 +135,9 @@ Deno.serve(async (req) => {
       preferredDate: dateStr,
       preferredTimeWindow: windowLabel,
       releasedTech: Boolean(shouldRelease),
-      paymentHoldKept: true,
       message: shouldRelease
-        ? 'Rescheduled. Card hold kept. Job returned to the open pool for the new slot.'
-        : 'Rescheduled. Card hold kept.',
+        ? 'Rescheduled. We will assign a technician for the new time.'
+        : 'Rescheduled.',
     });
   } catch (e) {
     return jsonResponse({ error: e instanceof Error ? e.message : 'Reschedule failed' }, 500);

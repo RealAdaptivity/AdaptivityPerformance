@@ -106,7 +106,7 @@ requireText(w9Migration, 'not coalesce(v_detail.tax_id_provided, false)', 'W-9 c
   // said otherwise.
   const seo = JSON.parse(read('src/site/localSeoData.json'));
   for (const service of seo.services ?? []) {
-    if (!/diagnostic hold/i.test(service.priceUnit ?? '')) continue;
+    if (!/diagnostic/i.test(service.priceUnit ?? '')) continue;
     if (service.priceFrom !== hold || service.priceTo !== hold) {
       throw new Error(
         `Diagnostic hold: localSeoData service "${service.slug}" prices the hold at ` +
