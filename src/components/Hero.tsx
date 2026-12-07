@@ -50,21 +50,21 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
         : null;
 
   return (
-    <section className="bg-[#0b0c10] border-b border-white/[0.06]">
+    <section className="bg-white border-b border-slate-200">
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 pt-10 pb-14 lg:pt-16 lg:pb-20">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_442px] lg:gap-x-14 lg:gap-y-8">
           <div className="lg:col-start-1 lg:row-start-1 self-end">
             <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-brand border border-brand/40 bg-brand/[0.08] rounded-full px-3.5 py-1.5">
               Mobile performance tuning &amp; auto repair
             </span>
-            <h1 className="mt-5 sm:mt-6 font-heading font-bold text-white text-[40px] leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[66px]">
+            <h1 className="mt-5 sm:mt-6 font-heading font-bold text-slate-900 text-[40px] leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[66px]">
               We bring the shop
               <br className="hidden sm:block" /> to your driveway.
             </h1>
-            <p className="mt-4 sm:mt-5 max-w-xl text-[15px] sm:text-lg leading-relaxed text-slate-300">
+            <p className="mt-4 sm:mt-5 max-w-xl text-[15px] sm:text-lg leading-relaxed text-slate-700">
               ASE-certified techs and the full toolset, anywhere within {radius} miles of{' '}
               {LOCAL_HUB.city}. Diagnostics, brakes, fluids and maintenance — fixed where the
-              vehicle already sits, with <strong className="font-semibold text-white">no towing</strong>.
+              vehicle already sits, with <strong className="font-semibold text-slate-900">no towing</strong>.
             </p>
           </div>
 
@@ -72,18 +72,18 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-[22px] border border-white/[0.11] bg-[#12141c] p-5 sm:p-7"
+              className="rounded-[22px] border border-slate-200 bg-slate-50 p-5 sm:p-7"
             >
-              <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-white">
+              <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
                 Check your ZIP, then call to book
               </h2>
-              <p className="mt-1.5 text-sm text-slate-400">
+              <p className="mt-1.5 text-sm text-slate-600">
                 We book every visit by phone, so you talk to a person from the start.
               </p>
 
               <div className="mt-5 space-y-4">
                 <div>
-                  <label htmlFor="hero-zip" className="block text-[11px] font-bold uppercase tracking-[0.08em] text-slate-400 mb-2">
+                  <label htmlFor="hero-zip" className="block text-[11px] font-bold uppercase tracking-[0.08em] text-slate-600 mb-2">
                     Your ZIP code
                   </label>
                   <input
@@ -100,12 +100,12 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
                     }}
                     aria-invalid={zipError ? true : undefined}
                     aria-describedby={zipError ? 'hero-zip-error' : undefined}
-                    className={`w-full min-h-[52px] rounded-xl bg-[#0b0c10] px-4 text-base font-medium text-white placeholder:text-slate-500 border focus:outline-none focus:ring-2 focus:ring-brand/60 ${
-                      zipError ? 'border-amber-400/70' : 'border-white/[0.14]'
+                    className={`w-full min-h-[52px] rounded-xl bg-white px-4 text-base font-medium text-slate-900 placeholder:text-slate-500 border focus:outline-none focus:ring-2 focus:ring-brand/60 ${
+                      zipError ? 'border-amber-400/70' : 'border-slate-200'
                     }`}
                   />
                   {zipError && (
-                    <p id="hero-zip-error" className="mt-2 text-xs font-medium text-amber-300">
+                    <p id="hero-zip-error" className="mt-2 text-xs font-medium text-amber-700">
                       {zipError}
                     </p>
                   )}
@@ -115,11 +115,11 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
               <div aria-live="polite" className="empty:hidden mt-4">
                 {result?.kind === 'covered' && (
                   <div className="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3">
-                    <p className="flex items-center gap-2 text-sm font-bold text-emerald-200">
+                    <p className="flex items-center gap-2 text-sm font-bold text-emerald-700">
                       <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                       Yes — we cover {result.city}.
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-emerald-100/80">
+                    <p className="mt-1 text-xs leading-relaxed text-emerald-800">
                       {result.distanceMiles === 0
                         ? 'That’s our home town'
                         : `${result.distanceMiles} mi from ${LOCAL_HUB.city}`}
@@ -129,14 +129,14 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
                 )}
                 {result?.kind === 'outside' && (
                   <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-3">
-                    <p className="text-sm font-bold text-amber-200">We don’t reach {result.zip} yet.</p>
-                    <p className="mt-1 text-xs leading-relaxed text-amber-100/80">
+                    <p className="text-sm font-bold text-amber-800">We don’t reach {result.zip} yet.</p>
+                    <p className="mt-1 text-xs leading-relaxed text-amber-800">
                       We dispatch within {radius} miles of {LOCAL_HUB.city}. If you’re just past the
                       edge, call us — we may still be able to help.
                     </p>
                     <a
                       href={SITE_PHONE_TEL}
-                      className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-amber-200 hover:text-white"
+                      className="mt-2 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-amber-800 hover:text-slate-900"
                     >
                       <Phone className="w-4 h-4" aria-hidden="true" /> Call {SITE_PHONE_DISPLAY}
                     </a>
@@ -159,8 +159,8 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
                 )}
               </button>
 
-              <p className="mt-4 text-center text-[13px] leading-relaxed text-slate-400">
-                <strong className="font-bold text-brand-soft">${DIAGNOSTIC_FEE_DOLLARS}</strong> brings a tech
+              <p className="mt-4 text-center text-[13px] leading-relaxed text-slate-600">
+                <strong className="font-bold text-orange-600">${DIAGNOSTIC_FEE_DOLLARS}</strong> brings a tech
                 out and tells you exactly what’s wrong. The repair price is agreed with you before any
                 work starts.
               </p>
@@ -173,22 +173,22 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
                 href={GOOGLE_REVIEW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-[#171a21] px-4 py-2 text-[13px] font-semibold text-slate-200 hover:border-amber-400/60"
+                className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-slate-50 px-4 py-2 text-[13px] font-semibold text-slate-800 hover:border-amber-400/60"
               >
                 <Star className="w-4 h-4 text-amber-400 fill-amber-400" aria-hidden="true" />
                 {GOOGLE_RATING} on Google
               </a>
             </li>
-            <li className="inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-[#171a21] px-4 py-2 text-[13px] font-semibold text-slate-200">
-              <ShieldCheck className="w-4 h-4 text-brand-soft" aria-hidden="true" />
+            <li className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-[13px] font-semibold text-slate-800">
+              <ShieldCheck className="w-4 h-4 text-orange-600" aria-hidden="true" />
               12-month / 12,000-mile warranty
             </li>
-            <li className="inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-[#171a21] px-4 py-2 text-[13px] font-semibold text-slate-200">
-              <Wrench className="w-4 h-4 text-brand-soft" aria-hidden="true" />
+            <li className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-[13px] font-semibold text-slate-800">
+              <Wrench className="w-4 h-4 text-orange-600" aria-hidden="true" />
               ASE-certified technicians
             </li>
-            <li className="inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-[#171a21] px-4 py-2 text-[13px] font-semibold text-slate-200">
-              <MapPin className="w-4 h-4 text-brand-soft" aria-hidden="true" />
+            <li className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-[13px] font-semibold text-slate-800">
+              <MapPin className="w-4 h-4 text-orange-600" aria-hidden="true" />
               {townCount} towns, {radius}-mile radius
             </li>
           </ul>

@@ -37,13 +37,13 @@ export const CallToBookDialog: React.FC<Props> = ({ onClose, referralCode }) => 
         aria-modal="true"
         aria-labelledby="call-to-book-title"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md rounded-[22px] border border-white/[0.11] bg-[#12141c] p-6 sm:p-8 text-center shadow-2xl shadow-black/60"
+        className="relative w-full max-w-md rounded-[22px] border border-slate-200 bg-slate-50 p-6 sm:p-8 text-center shadow-2xl shadow-slate-900/10"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 hover:bg-white/5 hover:text-white"
+          className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-600 hover:bg-slate-900/[0.03] hover:text-slate-900"
         >
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
@@ -51,10 +51,10 @@ export const CallToBookDialog: React.FC<Props> = ({ onClose, referralCode }) => 
         <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/15 text-brand">
           <Phone className="w-6 h-6" aria-hidden="true" />
         </span>
-        <h2 id="call-to-book-title" className="mt-4 font-heading text-2xl font-bold tracking-tight text-white">
+        <h2 id="call-to-book-title" className="mt-4 font-heading text-2xl font-bold tracking-tight text-slate-900">
           Call to book
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
           Talk to a person, tell us the vehicle and what it&rsquo;s doing, and we&rsquo;ll set a time.
         </p>
 
@@ -67,19 +67,19 @@ export const CallToBookDialog: React.FC<Props> = ({ onClose, referralCode }) => 
         </a>
 
         {referralCode && (
-          <p className="mt-4 rounded-xl border border-white/[0.09] bg-[#0b0c10] px-4 py-3 text-sm text-slate-300">
-            Give us referral code <strong className="font-bold text-white">{referralCode}</strong> when you call.
+          <p className="mt-4 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
+            Give us referral code <strong className="font-bold text-slate-900">{referralCode}</strong> when you call.
           </p>
         )}
 
-        <p className="mt-4 text-[13px] text-slate-400">Open {BUSINESS_HOURS.label}, every day.</p>
+        <p className="mt-4 text-[13px] text-slate-600">Open {BUSINESS_HOURS.label}, every day.</p>
 
         <a
           href={`sms:${SITE_PHONE_E164}`}
           onClick={() => trackEvent(CONVERSION_EVENTS.textClicked, { source: 'call_to_book_dialog' })}
-          className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white"
+          className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-slate-700 hover:text-slate-900"
         >
-          <MessageSquare className="w-4 h-4 text-emerald-400" aria-hidden="true" /> Or text us a photo
+          <MessageSquare className="w-4 h-4 text-emerald-700" aria-hidden="true" /> Or text us a photo
         </a>
       </div>
     </div>

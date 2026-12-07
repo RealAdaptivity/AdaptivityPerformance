@@ -4,7 +4,6 @@ import {
   Phone,
   Clock,
   ShieldCheck,
-  Truck,
   UserPlus,
   Building2,
   Menu,
@@ -21,7 +20,6 @@ import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
   onOpenBooking: () => void;
-  onOpenTracker: () => void;
   onOpenRecruitment: () => void;
   onOpenPartnerApply: () => void;
   onOpenMembership: () => void;
@@ -38,7 +36,6 @@ function MenuSection({ label, children }: { label: string; children: React.React
 
 export const Navbar: React.FC<NavbarProps> = ({
   onOpenBooking,
-  onOpenTracker,
   onOpenRecruitment,
   onOpenPartnerApply,
   onOpenMembership,
@@ -79,7 +76,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     }`;
 
   return (
-    <header className="sticky top-0 z-50 bg-[#07080b]/90 backdrop-blur-xl border-b border-white/10 shadow-lg">
+    <header className="sticky top-0 z-50 bg-black border-b border-white/10 shadow-lg">
       <div className="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white text-xs py-1.5 px-4 font-medium">
         <div className="container mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center space-x-2 min-w-0">
@@ -179,16 +176,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <SiteLink to="contact" onNavigate={close} className={itemClass}>
                     <Phone className="w-4 h-4 text-orange-400" /> Contact
                   </SiteLink>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onOpenTracker();
-                      close();
-                    }}
-                    className={itemClass}
-                  >
-                    <Truck className="w-4 h-4 text-orange-400" /> Track Dispatch
-                  </button>
                 </MenuSection>
 
                 <MenuSection label="Work with us">

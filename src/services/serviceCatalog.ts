@@ -119,6 +119,7 @@ function consult(
 
 export function formatCatalogPriceRange(s: Pick<CatalogService, 'typicalMinDollars' | 'typicalMaxDollars'>): string | null {
   if (s.typicalMinDollars == null || s.typicalMaxDollars == null) return null;
+  if (s.typicalMinDollars === s.typicalMaxDollars) return `$${s.typicalMinDollars}`;
   return `Typically $${s.typicalMinDollars}–$${s.typicalMaxDollars}`;
 }
 

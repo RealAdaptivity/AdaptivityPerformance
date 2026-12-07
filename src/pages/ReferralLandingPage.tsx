@@ -54,21 +54,21 @@ export const ReferralLandingPage: React.FC<Props> = ({ onOpenBooking }) => {
   }, [code]);
 
   return (
-    <main className="min-h-[70vh] bg-[#090a0f] text-slate-100">
+    <main className="min-h-[70vh] bg-white text-slate-800">
       <div className="max-w-xl mx-auto px-4 py-16 space-y-6">
-        <p className="text-[11px] uppercase tracking-[0.2em] font-bold text-orange-400">
+        <p className="text-[11px] uppercase tracking-[0.2em] font-bold text-orange-600">
           Friend referral
         </p>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
           {code ? `Code ${code}` : 'Missing referral code'}
         </h1>
-        <p className="text-slate-400 text-sm leading-relaxed">
-          Call to book a mobile visit and give us this code, and you both earn <strong className="text-white">$25 credit</strong>{' '}
+        <p className="text-slate-600 text-sm leading-relaxed">
+          Call to book a mobile visit and give us this code, and you both earn <strong className="text-slate-900">$25 credit</strong>{' '}
           when your first job is done.
           $150 diagnostic · labor + parts priced on site.
         </p>
         {valid === false && code && (
-          <p className="text-xs text-amber-300">
+          <p className="text-xs text-amber-700">
             We could not verify this code — you can still call to book and give it to us on the phone.
           </p>
         )}
@@ -83,7 +83,7 @@ export const ReferralLandingPage: React.FC<Props> = ({ onOpenBooking }) => {
           <button
             type="button"
             onClick={() => navigateSite('home')}
-            className="px-5 py-3 rounded-xl border border-white/15 text-sm font-bold text-slate-300"
+            className="px-5 py-3 rounded-xl border border-slate-200 text-sm font-bold text-slate-700"
           >
             Back home
           </button>

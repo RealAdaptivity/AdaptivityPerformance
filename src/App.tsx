@@ -15,7 +15,6 @@ const PortalApp = lazy(() => import('./portal/PortalApp').then((m) => ({ default
 
 // Modals are code-split: none of them is needed to paint a landing page. Each
 // mounts only while open, so the chunk is fetched on the click that needs it.
-const RepairTrackerDemo = lazy(() => import('./components/RepairTrackerDemo').then((m) => ({ default: m.RepairTrackerDemo })));
 const TechRecruitmentModal = lazy(() => import('./components/TechRecruitmentModal').then((m) => ({ default: m.TechRecruitmentModal })));
 const PartnerApplyModal = lazy(() => import('./components/PartnerApplyModal').then((m) => ({ default: m.PartnerApplyModal })));
 const MembershipModal = lazy(() => import('./components/MembershipModal').then((m) => ({ default: m.MembershipModal })));
@@ -85,7 +84,6 @@ function MainAppContent() {
      the number in CallToBookDialog. The online form (BookingModal) is still
      used by the dispatch console for bookings staff take over the phone. */
   const [callDialog, setCallDialog] = useState<{ referralCode?: string } | null>(null);
-  const [isTrackerOpen, setIsTrackerOpen] = useState(false);
   const [isRecruitmentOpen, setIsRecruitmentOpen] = useState(false);
   const [isPartnerApplyOpen, setIsPartnerApplyOpen] = useState(false);
   const [isMembershipOpen, setIsMembershipOpen] = useState(false);
@@ -205,11 +203,10 @@ function MainAppContent() {
 
 
   return (
-    <div className="min-h-screen bg-[#0b0c10] text-slate-100 flex flex-col font-sans selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 flex flex-col font-sans selection:bg-orange-500 selection:text-white">
       {!adLanding && (
       <Navbar
         onOpenBooking={() => openBooking({ source: 'navbar' })}
-        onOpenTracker={() => setIsTrackerOpen(true)}
         onOpenRecruitment={() => setIsRecruitmentOpen(true)}
         onOpenPartnerApply={() => setIsPartnerApplyOpen(true)}
         onOpenMembership={() => {
@@ -247,7 +244,6 @@ function MainAppContent() {
         <>
           <Footer
             onOpenBooking={() => openBooking({ source: 'footer' })}
-            onOpenTracker={() => setIsTrackerOpen(true)}
           />
           <StickyMobileActionBar onOpenBooking={() => openBooking({ source: 'sticky_mobile' })} />
         </>
@@ -274,13 +270,6 @@ function MainAppContent() {
         <CallToBookDialog
           referralCode={callDialog.referralCode}
           onClose={() => setCallDialog(null)}
-        />
-        )}
-
-        {isTrackerOpen && (
-        <RepairTrackerDemo
-          isOpen={isTrackerOpen}
-          onClose={() => setIsTrackerOpen(false)}
         />
         )}
 
@@ -316,7 +305,7 @@ export function App() {
   const isPortal = usePortalRoute() || isNativeShell();
 
   const routeFallback = (
-    <div className="min-h-screen bg-[#0b0c10] flex items-center justify-center text-slate-400 text-sm animate-pulse">
+    <div className="min-h-screen bg-white flex items-center justify-center text-slate-600 text-sm animate-pulse">
       Loading…
     </div>
   );

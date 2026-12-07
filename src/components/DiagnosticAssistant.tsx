@@ -79,27 +79,27 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
 
   const getUrgencyColor = (urgency: string) => {
     switch (urgency) {
-      case 'Critical': return 'bg-rose-500/20 text-rose-400 border-rose-500/40';
-      case 'High': return 'bg-orange-500/20 text-orange-400 border-orange-500/40';
-      case 'Medium': return 'bg-amber-500/20 text-amber-400 border-amber-500/40';
-      default: return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
+      case 'Critical': return 'bg-rose-500/20 text-rose-600 border-rose-500/40';
+      case 'High': return 'bg-orange-500/20 text-orange-600 border-orange-500/40';
+      case 'Medium': return 'bg-amber-500/20 text-amber-700 border-amber-500/40';
+      default: return 'bg-emerald-500/20 text-emerald-700 border-emerald-500/40';
     }
   };
 
   return (
-    <section id="diagnostics" className="py-20 bg-[#0b0c10] relative overflow-hidden">
+    <section id="diagnostics" className="py-20 bg-white relative overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
 
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-          <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-orange-400 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20">
+          <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20">
             <Stethoscope className="w-3.5 h-3.5" />
             <span>Interactive Diagnostic Assistant</span>
           </div>
-          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-white">
+          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">
             What is your vehicle <span className="text-orange-500">experiencing?</span>
           </h2>
-          <p className="text-slate-400 text-sm sm:text-base">
+          <p className="text-slate-600 text-sm sm:text-base">
             Select a symptom below to see likely causes, repair urgency, and instant recommended solutions from Adaptivity Performance.
           </p>
         </div>
@@ -113,7 +113,7 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 selectedZone === zone
                   ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-lg shadow-orange-500/20'
-                  : 'bg-[#12141c] text-slate-400 hover:text-white border border-white/5'
+                  : 'bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200'
               }`}
             >
               {zone}
@@ -133,24 +133,24 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
                   onClick={() => setActiveSymptom(item)}
                   className={`p-4 rounded-2xl border transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#161822] border-orange-500 shadow-xl shadow-orange-500/10'
-                      : 'bg-[#12141c] border-white/5 hover:border-slate-700'
+                      ? 'bg-slate-50 border-orange-500 shadow-xl shadow-orange-500/10'
+                      : 'bg-slate-50 border-slate-200 hover:border-slate-200'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex items-center space-x-2 mb-1">
-                        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-white/5">
+                        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
                           {item.zone}
                         </span>
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${getUrgencyColor(item.urgency)}`}>
                           Urgency: {item.urgency}
                         </span>
                       </div>
-                      <h4 className="font-bold text-sm text-white">{item.symptomTitle}</h4>
-                      <p className="text-xs text-slate-400 line-clamp-1 mt-1">{item.description}</p>
+                      <h4 className="font-bold text-sm text-slate-900">{item.symptomTitle}</h4>
+                      <p className="text-xs text-slate-600 line-clamp-1 mt-1">{item.description}</p>
                     </div>
-                    <ArrowRight className={`w-5 h-5 flex-shrink-0 transition-transform ${isActive ? 'text-orange-400 translate-x-1' : 'text-slate-600'}`} />
+                    <ArrowRight className={`w-5 h-5 flex-shrink-0 transition-transform ${isActive ? 'text-orange-600 translate-x-1' : 'text-slate-500'}`} />
                   </div>
                 </div>
               );
@@ -159,22 +159,22 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
 
           {/* Symptom Detail & AI Recommendation Card */}
           <div className="lg:col-span-6">
-            <div className="bg-gradient-to-b from-[#141722] to-[#0f1118] p-6 rounded-2xl border border-orange-500/30 shadow-2xl space-y-6">
+            <div className="bg-gradient-to-b from-slate-50 to-slate-50 p-6 rounded-2xl border border-orange-500/30 shadow-2xl space-y-6">
               
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+              <div className="flex items-center justify-between border-b border-slate-200 pb-4">
                 <div>
-                  <span className="text-[10px] uppercase font-extrabold tracking-widest text-orange-400">Diagnostic Analysis</span>
-                  <h3 className="font-heading text-lg font-bold text-white mt-0.5">{activeSymptom.symptomTitle}</h3>
+                  <span className="text-[10px] uppercase font-extrabold tracking-widest text-orange-600">Diagnostic Analysis</span>
+                  <h3 className="font-heading text-lg font-bold text-slate-900 mt-0.5">{activeSymptom.symptomTitle}</h3>
                 </div>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <h5 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                    <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                  <h5 className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2 flex items-center gap-1.5">
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-700" />
                     <span>Likely Root Causes</span>
                   </h5>
-                  <ul className="space-y-1.5 text-xs text-slate-300">
+                  <ul className="space-y-1.5 text-xs text-slate-700">
                     {activeSymptom.potentialCauses.map((cause, idx) => (
                       <li key={idx} className="flex items-center space-x-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
@@ -184,14 +184,14 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
                   </ul>
                 </div>
 
-                <div className="bg-[#0b0c10] p-4 rounded-xl border border-white/10 space-y-2">
-                  <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                    <Wrench className="w-3.5 h-3.5 text-orange-400" /> Recommended Action Plan
+                <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
+                  <div className="text-xs text-slate-600 font-semibold uppercase tracking-wider flex items-center gap-1.5">
+                    <Wrench className="w-3.5 h-3.5 text-orange-600" /> Recommended Action Plan
                   </div>
-                  <div className="font-bold text-sm text-white">{activeSymptom.recommendedFix}</div>
-                  <div className="flex justify-between items-center text-xs pt-2 border-t border-white/5">
-                    <span className="text-slate-400">Est. Repair Range:</span>
-                    <span className="font-extrabold text-orange-400 text-base">{activeSymptom.estimatedPriceRange}</span>
+                  <div className="font-bold text-sm text-slate-900">{activeSymptom.recommendedFix}</div>
+                  <div className="flex justify-between items-center text-xs pt-2 border-t border-slate-200">
+                    <span className="text-slate-600">Est. Repair Range:</span>
+                    <span className="font-extrabold text-orange-600 text-base">{activeSymptom.estimatedPriceRange}</span>
                   </div>
                 </div>
               </div>
