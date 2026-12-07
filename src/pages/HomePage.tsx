@@ -1,6 +1,6 @@
 import React from 'react';
 import { Hero } from '../components/Hero';
-import { DriveInSection } from '../components/DriveInSection';
+import { XrayTeardown } from '../components/XrayTeardown';
 import {
   CoverageSection,
   FinalCta,
@@ -32,7 +32,7 @@ type Props = {
 export const HomePage: React.FC<Props> = ({ onBook }) => (
   <>
     <Hero onBook={onBook} />
-    <DriveInSection onBook={onBook} />
+    <XrayTeardown onBook={onBook} />
     <PriceBand />
     <ServicesGrid onBook={onBook} />
     <HowItWorks />

@@ -236,99 +236,159 @@ html {
   outline-offset: 3px;
 }
 
-/* Drive-in scroll scene (DriveInSection). The section is tall and its stage is
-   sticky; script writes --p, --car-x, --wheel, --speed, --lights, --pitch,
-   --rev, --line0..2 and --cta on the stage as you scroll. */
-.drive-in {
-  height: 340vh;
+/* X-ray teardown scroll scene (XrayTeardown). The section is tall and its
+   stage is sticky; script writes --car-x, --wheel, --scan, --explode, --intro
+   and --outro, plus data-part / data-scanning / data-cta, on the stage. */
+.xray {
+  height: 440vh;
 }
 @media (max-width: 640px) {
-  .drive-in {
-    height: 280vh;
+  .xray {
+    height: 380vh;
   }
 }
-.drive-car {
-  transform: translateX(calc(-50% + var(--car-x, 0px) + var(--rev, 0px))) rotate(var(--pitch, 0deg));
-  transform-origin: 50% 90%;
-  will-change: transform;
-}
-.drive-wheel {
-  transform: rotate(var(--wheel, 0deg));
-  transform-origin: 0 0;
-}
-.drive-beam {
-  opacity: calc(var(--lights, 0) * 0.9);
-  transition: opacity 0.08s linear;
-}
-.drive-headlight {
-  opacity: calc(0.45 + var(--lights, 0) * 0.55);
-}
-.drive-smoke {
-  opacity: var(--smoke, 0);
-  transform: scale(calc(0.6 + var(--smoke, 0) * 0.8));
-  transform-origin: 60px 180px;
-}
-.drive-speed {
-  opacity: var(--speed, 0);
-  transform: translateX(calc(var(--p, 0) * -600px));
-}
-.drive-skyline {
-  transform: translateX(calc(var(--p, 0) * -25%));
-}
-.drive-dashes {
-  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 56px, transparent 56px 120px);
-}
-.drive-line {
-  opacity: 0;
-}
-.drive-line:nth-child(1) {
-  opacity: var(--line0, 0);
-  transform: translateY(calc((1 - var(--line0, 0)) * 28px)) scale(calc(0.94 + var(--line0, 0) * 0.06));
-}
-.drive-line:nth-child(2) {
-  opacity: var(--line1, 0);
-  transform: translateY(calc((1 - var(--line1, 0)) * 28px)) scale(calc(0.94 + var(--line1, 0) * 0.06));
-}
-.drive-line:nth-child(3) {
-  opacity: var(--line2, 0);
-  transform: translateY(calc((1 - var(--line2, 0)) * 28px)) scale(calc(0.94 + var(--line2, 0) * 0.06));
-}
-.drive-cta {
-  opacity: var(--cta, 0);
-  transform: translateY(calc((1 - var(--cta, 0)) * 28px));
-  pointer-events: none;
-}
-.drive-stage[data-cta='on'] .drive-cta {
-  pointer-events: auto;
-}
-/* Reduced motion: one screen, the car parked with its lights on, the offer up. */
-.drive-stage[data-still='true'] .drive-cta {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-.drive-stage[data-still='true'] .drive-beam {
-  opacity: 0.9;
-}
 @media (prefers-reduced-motion: reduce) {
-  .drive-in {
+  .xray {
     height: auto;
   }
 }
-.drive-shake {
-  transform: translate(var(--shake, 0px), calc(var(--shake, 0px) * -0.6));
+.xray-grid {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 50%, rgba(56, 189, 248, 0.1), transparent 70%),
+    linear-gradient(rgba(125, 211, 252, 0.07) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(125, 211, 252, 0.07) 1px, transparent 1px) 0 0 / 40px 40px;
 }
-.drive-car {
-  transform: translateX(calc(-50% + var(--car-x, 0px) + var(--rev, 0px))) rotate(var(--pitch, 0deg)) scale(var(--zoom, 1));
+.xray-car {
+  transform: translate(calc(-50% + var(--car-x, 0px)), -50%);
+  will-change: transform;
 }
-.drive-dashes {
-  transform: translateX(var(--rush, 0px));
+.xray-spin {
+  transform: rotate(var(--wheel, 0deg));
+  transform-origin: 0 0;
 }
-.drive-skyline {
-  transform: translateX(calc(var(--rush, 0px) * 0.12));
+.xray-painted {
+  clip-path: inset(0 0 0 var(--scan, 0%));
 }
-.drive-flame {
-  opacity: var(--smoke, 0);
-  transform: scaleX(calc(0.4 + var(--smoke, 0) * 1.4));
-  transform-origin: 30px 161px;
+.xray-skeleton {
+  clip-path: inset(0 calc(100% - var(--scan, 0%)) 0 0);
+  stroke: #7dd3fc;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.55));
+}
+.xray-scanline {
+  left: var(--scan, 0%);
+  background: #e0f2fe;
+  box-shadow:
+    0 0 12px 3px rgba(125, 211, 252, 0.9),
+    0 0 48px 12px rgba(56, 189, 248, 0.45);
+  opacity: 0;
+  transition: opacity 0.15s linear;
+}
+.xray-stage[data-scanning='on'] .xray-scanline {
+  opacity: 1;
+}
+/* Each part moves out along its own (--dx, --dy) as --explode goes 0 → 1. */
+.xp {
+  --dx: 0;
+  --dy: 0;
+  transform: translate(calc(var(--explode, 0) * var(--dx) * 1px), calc(var(--explode, 0) * var(--dy) * 1px));
+  transition:
+    stroke 0.25s ease,
+    fill 0.25s ease,
+    opacity 0.25s ease;
+}
+.xp-shell {
+  --dy: -58;
+  stroke-opacity: calc(1 - var(--explode, 0) * 0.7);
+}
+.xp-exhaust {
+  --dy: 42;
+}
+.xp-shaft {
+  --dy: 22;
+}
+.xp-trans {
+  --dx: -22;
+  --dy: -30;
+}
+.xp-pan {
+  --dx: 30;
+  --dy: 32;
+}
+.xp-engine {
+  --dx: 38;
+  --dy: -58;
+}
+.xp-intake {
+  --dx: 22;
+  --dy: -92;
+}
+.xp-ecu {
+  --dx: -42;
+  --dy: -70;
+}
+.xp-battery {
+  --dx: -6;
+  --dy: -100;
+}
+.xp-coil {
+  --dy: -34;
+}
+.xp-tyre {
+  --dy: 46;
+  stroke-opacity: calc(1 - var(--explode, 0) * 0.75);
+}
+/* While a system is lit, everything else steps back. */
+.xray-stage[data-part]:not([data-part='']) .xp {
+  opacity: 0.32;
+}
+.xray-stage[data-part='engine'] .xp[data-sys='engine'],
+.xray-stage[data-part='battery'] .xp[data-sys='battery'],
+.xray-stage[data-part='brakes'] .xp[data-sys='brakes'],
+.xray-stage[data-part='suspension'] .xp[data-sys='suspension'],
+.xray-stage[data-part='fluids'] .xp[data-sys='fluids'],
+.xray-stage[data-part='tune'] .xp[data-sys='tune'] {
+  opacity: 1;
+  stroke: #ff8a3d;
+  fill: rgba(253, 106, 2, 0.2);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 6px rgba(253, 106, 2, 0.9));
+}
+.xray-caption {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  pointer-events: none;
+}
+.xray-stage[data-part='engine'] [data-for='engine'],
+.xray-stage[data-part='battery'] [data-for='battery'],
+.xray-stage[data-part='brakes'] [data-for='brakes'],
+.xray-stage[data-part='suspension'] [data-for='suspension'],
+.xray-stage[data-part='fluids'] [data-for='fluids'],
+.xray-stage[data-part='tune'] [data-for='tune'] {
+  opacity: 1;
+  transform: none;
+}
+.xray-intro {
+  opacity: var(--intro, 1);
+  transform: translateY(calc((1 - var(--intro, 1)) * -24px));
+}
+.xray-outro {
+  opacity: var(--outro, 0);
+  transform: translateY(calc((1 - var(--outro, 0)) * 24px));
+  pointer-events: none;
+}
+.xray-stage[data-cta='on'] .xray-outro {
+  pointer-events: auto;
+}
+/* Reduced motion: one screen, the car parked, the offer up. */
+.xray-stage[data-still='true'] .xray-intro {
+  opacity: 0;
+}
+.xray-stage[data-still='true'] .xray-outro {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
 }
