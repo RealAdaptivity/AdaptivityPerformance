@@ -176,71 +176,165 @@ export const XrayTeardown: React.FC<Props> = ({ onBook }) => {
   );
 };
 
-/* ---------- Drawing. 640 × 220 car on a 0,-40 → 640,220 canvas. ---------- */
+/* ---------- Drawing. 640 × 220 car on a 0,-40 → 640,260 canvas. ----------
+   A low fastback GT facing right: wheels at x 164 and 486, centred on y 168,
+   44 units across the tyre; the ground is y 212. */
 
 const BODY =
-  'M38 160c-6-20 2-32 22-38l112-16c38-28 86-44 150-45 58-1 100 12 138 38l98 16c28 5 46 20 48 42v14c0 6-4 10-10 10H48c-6 0-9-3-10-8z';
-const GLASS_REAR = 'M196 106c30-24 70-38 118-40l6 40z';
-const GLASS_FRONT = 'M334 106l-4-40c42 1 74 13 100 40z';
+  'M30 188C22 176 20 152 24 138C26 128 32 121 44 117L118 106C150 99 196 82 244 75C278 70 318 69 346 72C380 77 410 90 440 102C500 110 560 117 598 125C616 129 626 140 628 156L627 178C626 186 620 190 610 190H40C35 190 32 190 30 188Z';
+const GLASS_REAR = 'M150 104C184 90 214 81 250 78C276 76 300 75 318 75L322 102Z';
+const GLASS_FRONT = 'M334 102L330 75C356 77 380 85 410 100Z';
+const SHOULDER = 'M46 124C150 114 300 112 430 114C500 115 560 121 604 133';
+const SEAMS = 'M246 108C244 140 244 166 246 182M424 106C422 140 420 166 418 182';
+const ARCHES = [
+  'M119.1 190A50 50 0 1 1 208.9 190Z',
+  'M441.1 190A50 50 0 1 1 530.9 190Z',
+];
 const WHEELS = [164, 486];
+const SPOKES = [0, 72, 144, 216, 288].flatMap((a) => [a - 8, a + 8]);
+const SPOKE = 'M-2.4 -8L-1.5 -31.5H1.5L2.4 -8Z';
 
-const Wheel: React.FC<{ cx: number; xray?: boolean }> = ({ cx, xray }) => (
-  <g transform={`translate(${cx} 168)`}>
-    {xray ? (
-      <>
-        <circle r="44" fill="none" />
-        <circle r="31" fill="none" opacity="0.6" />
-      </>
-    ) : (
-      <>
-        <circle r="44" fill="#0b0c10" />
-        <circle r="30" fill="#2b2f3a" />
-      </>
-    )}
-    <g className="xray-spin">
-      {[0, 72, 144, 216, 288].map((a) => (
-        <path
-          key={a}
-          d="M-4 -6 L-3 -27 L3 -27 L4 -6 Z"
-          fill={xray ? 'none' : '#c7ccd6'}
-          transform={`rotate(${a})`}
-          opacity={xray ? 0.5 : 1}
-        />
-      ))}
-      <circle r="8" fill={xray ? 'none' : '#c7ccd6'} />
+const Wheel: React.FC<{ cx: number; xray?: boolean }> = ({ cx, xray }) =>
+  xray ? (
+    <g transform={`translate(${cx} 168)`}>
+      <circle r="44" />
+      <circle r="34" opacity="0.6" />
+      <g className="xray-spin" opacity="0.45">
+        {SPOKES.map((a) => (
+          <path key={a} d={SPOKE} transform={`rotate(${a})`} />
+        ))}
+      </g>
     </g>
-  </g>
-);
+  ) : (
+    <g transform={`translate(${cx} 168)`}>
+      {/* Tyre and sidewall. */}
+      <circle r="44" fill="#0c0d10" />
+      <circle r="40" fill="none" stroke="#1d1f25" strokeWidth="3" />
+      <path d="M-38 -22A44 44 0 0 1 22 -38" fill="none" stroke="#33363e" strokeWidth="1.5" strokeLinecap="round" />
+      {/* Barrel and drilled rotor. */}
+      <circle r="34" fill="#15171c" />
+      <g className="xray-spin">
+        <circle r="27" fill="#575d68" />
+        <circle r="21" fill="none" stroke="#3a3e46" strokeWidth="2.2" strokeDasharray="1.6 4.2" />
+        <circle r="12" fill="#2b2e35" />
+      </g>
+      {/* Caliper stays put while the wheel turns. */}
+      <path d="M5 -27A27.5 27.5 0 0 1 25 -11L17.5 -7.5A19 19 0 0 0 3.5 -18.5Z" fill="#fd6a02" stroke="#7a2e00" strokeWidth="0.8" />
+      {/* Split five-spoke rim. */}
+      <g className="xray-spin">
+        {SPOKES.map((a) => (
+          <path key={a} d={SPOKE} transform={`rotate(${a})`} fill="url(#xr-spoke)" />
+        ))}
+        <circle r="8.5" fill="#c9ced6" />
+        <circle r="5.5" fill="#0b0c10" stroke="#fd6a02" strokeWidth="1.4" />
+      </g>
+      <circle r="33" fill="none" stroke="#b9bec8" strokeWidth="2.4" />
+      <circle r="34.6" fill="none" stroke="#0b0c10" strokeWidth="1" opacity="0.8" />
+    </g>
+  );
 
 const PaintedCar: React.FC = () => (
   <>
     <defs>
-      <linearGradient id="xr-body" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#ff9a4d" />
-        <stop offset="0.45" stopColor="#fd6a02" />
-        <stop offset="1" stopColor="#b84a00" />
+      <linearGradient id="xr-body" x1="0" y1="57" x2="0" y2="190" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor="#ffc08a" />
+        <stop offset="0.2" stopColor="#ff8a2a" />
+        <stop offset="0.48" stopColor="#fd6a02" />
+        <stop offset="0.78" stopColor="#d45200" />
+        <stop offset="1" stopColor="#7a2e00" />
       </linearGradient>
-      <linearGradient id="xr-glass" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#2a3142" />
-        <stop offset="1" stopColor="#0b0d14" />
+      <linearGradient id="xr-sheen" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stopColor="#000" stopOpacity="0.28" />
+        <stop offset="0.35" stopColor="#fff" stopOpacity="0" />
+        <stop offset="0.62" stopColor="#fff" stopOpacity="0.14" />
+        <stop offset="1" stopColor="#000" stopOpacity="0.18" />
       </linearGradient>
+      <linearGradient id="xr-glass" x1="0" y1="62" x2="0" y2="106" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor="#46516a" />
+        <stop offset="0.5" stopColor="#1a2030" />
+        <stop offset="1" stopColor="#07090e" />
+      </linearGradient>
+      <linearGradient id="xr-spoke" x1="0" y1="-32" x2="0" y2="-8" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor="#f1f3f6" />
+        <stop offset="1" stopColor="#8d939e" />
+      </linearGradient>
+      <radialGradient id="xr-arch" cx="0.5" cy="1" r="0.75">
+        <stop offset="0.55" stopColor="#050505" />
+        <stop offset="1" stopColor="#2a1203" />
+      </radialGradient>
+      <filter id="xr-glow" x="-50%" y="-200%" width="200%" height="500%">
+        <feGaussianBlur stdDeviation="2.2" />
+      </filter>
     </defs>
-    <ellipse cx="320" cy="210" rx="290" ry="12" fill="#000" opacity="0.6" />
+
+    {/* Ground shadow. */}
+    <ellipse cx="326" cy="212" rx="300" ry="9" fill="#000" opacity="0.75" />
+    <ellipse cx="164" cy="212" rx="52" ry="5" fill="#000" />
+    <ellipse cx="486" cy="212" rx="52" ry="5" fill="#000" />
+
+    {/* Body. */}
     <path d={BODY} fill="url(#xr-body)" />
-    <path d="M112 168a52 52 0 0 1 104 0z" fill="#3a1800" />
-    <path d="M434 168a52 52 0 0 1 104 0z" fill="#3a1800" />
+    <path d={BODY} fill="url(#xr-sheen)" />
+    {/* Lower sculpt rising from the front wheel to the side intake. */}
+    <path d="M540 176C470 162 360 152 262 152C240 152 226 154 216 158L214 182H540Z" fill="#000" opacity="0.14" />
+    <path d="M540 176C470 162 360 152 262 152C240 152 226 154 216 158" fill="none" stroke="#ffb878" strokeWidth="1.2" opacity="0.45" />
+    {/* Shoulder line and its shadow. */}
+    <path d={SHOULDER} fill="none" stroke="#ffd2a6" strokeWidth="1.6" opacity="0.7" />
+    <path d={SHOULDER} transform="translate(0 3)" fill="none" stroke="#8a3400" strokeWidth="1.6" opacity="0.35" />
+
+    {/* Glass, pillars and reflections. */}
+    <path d="M138 106C178 90 210 78 250 74C280 70 318 69 344 72C378 77 408 89 432 104Z" fill="#0b0c10" />
     <path d={GLASS_REAR} fill="url(#xr-glass)" />
     <path d={GLASS_FRONT} fill="url(#xr-glass)" />
-    <path d="M150 114h420" stroke="#7a3200" strokeWidth="3" opacity="0.6" />
-    <path d="M210 168h220" stroke="#0b0c10" strokeWidth="8" strokeLinecap="round" />
-    <path d="M330 106v52" stroke="#7a3200" strokeWidth="2" opacity="0.7" />
-    <rect x="300" y="122" width="22" height="5" rx="2.5" fill="#7a3200" />
-    <text x="325" y="152" textAnchor="middle" fontFamily="'Space Grotesk', Arial, sans-serif" fontWeight="800" fontSize="17" letterSpacing="3" fill="#0b0c10">
+    <path d="M236 102L272 77H288L252 102Z" fill="#fff" opacity="0.08" />
+    <path d="M356 102L344 78H354L368 102Z" fill="#fff" opacity="0.07" />
+
+    {/* Door, handle, mirror. */}
+    <path d={SEAMS} fill="none" stroke="#6e2a00" strokeWidth="1.4" opacity="0.6" />
+    <rect x="282" y="121" width="28" height="4.5" rx="2.25" fill="#5a2200" />
+    <path d="M412 100C416 91 432 89 442 95L438 104H416Z" fill="url(#xr-body)" stroke="#7a2e00" strokeWidth="0.8" />
+
+    {/* Side intake ahead of the rear wheel. */}
+    <path d="M212 158C224 147 234 140 244 135L242 156Z" fill="#0b0c10" />
+    <path d="M226 150L242 143M222 155L242 150" stroke="#2a2d34" strokeWidth="1.4" />
+    {/* Haunch over the rear wheel and the front fender crest. */}
+    <path d="M92 134C128 119 190 114 238 119" fill="none" stroke="#ffd2a6" strokeWidth="1.2" opacity="0.4" />
+    <path d="M446 124C472 117 520 115 556 121" fill="none" stroke="#ffd2a6" strokeWidth="1.2" opacity="0.35" />
+
+    {/* Wheel arches with a lit lip. */}
+    {ARCHES.map((d) => (
+      <path key={d} d={d} fill="url(#xr-arch)" />
+    ))}
+    <path d="M113.9 182A52 52 0 0 1 214.1 182M435.9 182A52 52 0 0 1 536.1 182" fill="none" stroke="#ffb070" strokeWidth="1.4" opacity="0.5" />
+
+    {/* Side skirt and the name on the door. */}
+    <path d="M209 181H441V190H209Z" fill="#0b0c10" />
+    <path d="M212 181H438" stroke="#fd6a02" strokeWidth="1.2" />
+    <text x="334" y="168" textAnchor="middle" fontFamily="'Space Grotesk', Arial, sans-serif" fontWeight="800" fontSize="14" letterSpacing="4" fill="#0b0c10" opacity="0.88">
       ADAPTIVITY
     </text>
-    <path d="M586 124c10 1 18 5 22 12h-26z" fill="#fff7e6" />
-    <path d="M40 128l18-4v14H38z" fill="#ff2d2d" />
-    <path d="M44 116l-6-14h40l4 10z" fill="#0b0c10" />
+
+    {/* Nose: LED blade headlight, intake and splitter. */}
+    <path d="M562 119C584 121 604 128 621 138L617 143C598 135 580 129 560 126Z" fill="#0b0c10" />
+    <path d="M568 123C588 126 604 132 616 139" stroke="#fff7e6" strokeWidth="5" opacity="0.8" filter="url(#xr-glow)" />
+    <path d="M568 123C588 126 604 132 616 139" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
+    <path d="M582 172L627 161V178C626 185 621 189 612 189L588 188Z" fill="#0b0c10" />
+    <path d="M598 169L601 187M606 167L609 188M614 165L616 188M621 163L622 187" stroke="#24262c" strokeWidth="1.2" />
+    <path d="M556 190H628V192L560 196Z" fill="#0b0c10" />
+
+    {/* Tail: light bar, ducktail lip, diffuser and twin tips. */}
+    <path d="M44 116L74 108L76 113L46 120Z" fill="#0b0c10" />
+    {/* Rear wing. */}
+    <path d="M62 114L60 98M94 110L92 94" stroke="#0b0c10" strokeWidth="3.2" strokeLinecap="round" />
+    <path d="M34 98C60 91 92 88 116 90L114 96C90 95 62 97 36 103Z" fill="#0b0c10" />
+    <path d="M38 98C62 92 92 90 114 91" stroke="#3a3d45" strokeWidth="1" fill="none" />
+    <path d="M24 134C30 128 40 124 54 121L54 127C42 130 32 134 26 139Z" fill="#ff2d2d" />
+    <path d="M27 133C34 128 42 125 52 123" stroke="#ff6b6b" strokeWidth="4" opacity="0.8" filter="url(#xr-glow)" />
+    <path d="M28 174L100 177V190H36C31 186 28 181 28 174Z" fill="#0b0c10" />
+    <path d="M48 176V190M64 177V190M80 177V190" stroke="#24262c" strokeWidth="1.6" />
+    <rect x="20" y="180" width="18" height="6" rx="3" fill="#a3a9b3" />
+    <rect x="20" y="180" width="5" height="6" rx="2.5" fill="#1a1a1a" />
+
     {WHEELS.map((cx) => (
       <Wheel key={cx} cx={cx} />
     ))}
@@ -256,65 +350,67 @@ const XrayCar: React.FC = () => (
       <path d={BODY} />
       <path d={GLASS_REAR} opacity="0.7" />
       <path d={GLASS_FRONT} opacity="0.7" />
-      <path d="M330 106v52M150 114h420" opacity="0.4" />
+      <path d={`${SHOULDER}${SEAMS}`} opacity="0.4" />
+      <path d="M62 114L60 98M94 110L92 94M34 98C60 91 92 88 116 90L114 96C90 95 62 97 36 103Z" opacity="0.7" />
+      <path d="M113.9 182A52 52 0 0 1 214.1 182M435.9 182A52 52 0 0 1 536.1 182" opacity="0.5" />
     </g>
 
     {/* Exhaust: manifold under the engine back to the tailpipe. */}
     <g className="xp xp-exhaust" data-sys="tune">
-      <path d="M520 150c-10 14-30 22-60 22H140" />
-      <rect x="70" y="164" width="66" height="16" rx="8" />
-      <path d="M70 172H28" />
+      <path d="M520 160c-10 14-30 22-60 22H140" />
+      <rect x="70" y="175" width="66" height="14" rx="7" />
+      <path d="M70 182H18" />
     </g>
 
     {/* Driveshaft. */}
     <g className="xp xp-shaft">
-      <path d="M420 146L204 160" strokeDasharray="10 6" />
+      <path d="M432 158L204 168" strokeDasharray="10 6" />
     </g>
 
     {/* Transmission and oil pan: fluids. */}
     <g className="xp xp-trans" data-sys="fluids">
-      <path d="M420 128h78v26h-60l-18-10z" />
-      <path d="M440 128v26M460 128v26M480 128v26" opacity="0.5" />
+      <path d="M432 140h74v24h-56l-18-10z" />
+      <path d="M450 140v24M468 140v24M486 140v24" opacity="0.5" />
     </g>
     <g className="xp xp-pan" data-sys="fluids">
-      <path d="M506 146h74l-6 12h-62z" />
-      <path d="M540 164c0 3-2 5-4 5s-4-2-4-5 4-7 4-7 4 4 4 7z" />
+      <path d="M512 162h68l-6 10h-56z" />
+      <path d="M548 182c0 3-2 5-4 5s-4-2-4-5 4-7 4-7 4 4 4 7z" />
     </g>
 
-    {/* Engine block with cylinders and intake. */}
+    {/* Engine block with cylinders. */}
     <g className="xp xp-engine" data-sys="engine">
-      <rect x="506" y="102" width="76" height="44" rx="5" />
-      <path d="M514 102v-10h60v10" />
-      <path d="M522 112v24M538 112v24M554 112v24M570 112v24" opacity="0.6" />
-      <circle cx="544" cy="124" r="5" opacity="0.6" />
+      <rect x="512" y="120" width="68" height="40" rx="5" />
+      <path d="M518 120v-8h56v8" />
+      <path d="M526 128v24M540 128v24M554 128v24M568 128v24" opacity="0.6" />
+      <circle cx="547" cy="140" r="5" opacity="0.6" />
     </g>
     <g className="xp xp-intake" data-sys="tune">
-      <path d="M574 92c10-8 22-8 30-2l-6 14c-6-4-14-4-20 0z" />
-      <path d="M580 96l20 6M578 100l18 6" opacity="0.5" />
+      <path d="M584 128c8-4 18-2 24 4l-4 10c-6-4-12-6-20-4z" />
+      <path d="M588 132l16 4M587 136l14 4" opacity="0.5" />
     </g>
 
-    {/* ECU by the firewall. */}
+    {/* ECU under the dash. */}
     <g className="xp xp-ecu" data-sys="tune">
-      <rect x="440" y="98" width="30" height="20" rx="3" />
-      <path d="M445 98v-4M452 98v-4M459 98v-4M466 98v-4M445 118v4M452 118v4M459 118v4M466 118v4" />
+      <rect x="418" y="110" width="28" height="18" rx="3" />
+      <path d="M423 110v-4M430 110v-4M437 110v-4M443 110v-4M423 128v4M430 128v4M437 128v4M443 128v4" />
     </g>
 
     {/* Battery. */}
     <g className="xp xp-battery" data-sys="battery">
-      <rect x="478" y="98" width="24" height="18" rx="2" />
-      <path d="M482 98v-4h5v4M493 98v-4h5v4M483 107h5M485.5 104.5v5M492 107h5" />
+      <rect x="484" y="114" width="22" height="16" rx="2" />
+      <path d="M488 114v-4h4v4M498 114v-4h4v4M489 122h5M491.5 119.5v5M497 122h5" />
     </g>
 
     {/* Suspension: coil-overs above each wheel. */}
     {WHEELS.map((cx) => (
-      <g key={`s${cx}`} className={`xp xp-coil xp-coil-${cx}`} data-sys="suspension">
-        <path d={`M${cx - 10} 96h20M${cx} 96v6M${cx - 8} 102l16 5-16 5 16 5-16 5 16 5-16 5`} />
+      <g key={`s${cx}`} className="xp xp-coil" data-sys="suspension">
+        <path d={`M${cx - 10} 100h20M${cx} 100v5M${cx - 8} 105l16 4-16 4 16 4-16 4 16 4-16 4`} />
       </g>
     ))}
 
     {/* Tyres (move off to reveal the brakes) and brakes. */}
     {WHEELS.map((cx) => (
-      <g key={`w${cx}`} className={`xp xp-tyre xp-tyre-${cx}`}>
+      <g key={`w${cx}`} className="xp xp-tyre">
         <Wheel cx={cx} xray />
       </g>
     ))}
@@ -322,7 +418,7 @@ const XrayCar: React.FC = () => (
       <g key={`b${cx}`} className="xp xp-brake" data-sys="brakes">
         <circle cx={cx} cy="168" r="24" />
         <circle cx={cx} cy="168" r="9" />
-        <path d={`M${cx + 6} ${168 - 27}a28 28 0 0 1 21 21l-8 3a19 19 0 0 0-14-14z`} />
+        <path d={`M${cx + 5} ${168 - 27}a27.5 27.5 0 0 1 20 16l-7.5 3.5a19 19 0 0 0-14-11z`} />
       </g>
     ))}
   </g>
