@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Phone } from 'lucide-react';
+import { CalendarCheck } from 'lucide-react';
 import { BOOKABLE_SERVICE_CATALOG, DIAGNOSTIC_FEE_DOLLARS } from '../services/serviceCatalog';
 import type { BookingPrefill } from '../site/homeContent';
 
@@ -12,7 +12,7 @@ type Props = {
 
      drive in → scan line turns the car to X-ray → body lifts, parts pull
      apart → each system lights up with its service → it all goes back
-     together → call to book.
+     together → book now.
 
    Two copies of the car are stacked: the painted one and the X-ray one. The
    scan line is just where one is clipped off and the other starts. Scroll is
@@ -140,7 +140,7 @@ export const XrayTeardown: React.FC<Props> = ({ onBook }) => {
               onClick={() => onBook({}, 'xray_teardown')}
               className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl bg-brand px-7 text-base font-bold text-[#0b0c10] hover:brightness-110"
             >
-              <Phone className="h-5 w-5" aria-hidden="true" /> Call to book · Diagnostics ${DIAGNOSTIC_FEE_DOLLARS}
+              <CalendarCheck className="h-5 w-5" aria-hidden="true" /> Book now · Diagnostics ${DIAGNOSTIC_FEE_DOLLARS}
             </button>
           </div>
         </div>

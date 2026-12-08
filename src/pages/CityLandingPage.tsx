@@ -3,12 +3,13 @@ import {
   CheckCircle2,
   Clock,
   MapPin,
-  Phone,
+  CalendarCheck,
   ShieldCheck,
   Share2,
   Star,
   Truck,
 } from 'lucide-react';
+import { CallLink } from '../components/CallLink';
 import {
   LOCAL_HUB,
   cityPathOf,
@@ -21,7 +22,7 @@ import {
   type LocalCity,
 } from '../site/localSeo';
 import { TRAVEL_FEE_DOLLARS } from '../services/serviceCatalog';
-import { GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, shareAdaptivity } from '../site/seo';
+import { GOOGLE_REVIEW_URL, shareAdaptivity } from '../site/seo';
 import { CONVERSION_EVENTS, trackEvent } from '../site/analytics';
 import { navigateSite } from '../site/siteRoute';
 import { LocalLink } from '../site/LocalLink';
@@ -83,9 +84,10 @@ export const CityLandingPage: React.FC<Props> = ({ city, onOpenBooking }) => {
               onClick={() => book('city_hero')}
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition-colors"
             >
-              <Phone className="w-4 h-4" />
-              Call {SITE_PHONE_DISPLAY} to book
+              <CalendarCheck className="w-4 h-4" />
+              Book online
             </button>
+            <CallLink source="city_hero" />
           </div>
 
           <p className="text-xs text-slate-500">
@@ -160,16 +162,19 @@ export const CityLandingPage: React.FC<Props> = ({ city, onOpenBooking }) => {
           </h2>
           <p className="text-sm text-slate-700 max-w-lg mx-auto">
             {city.city} is {city.distanceMiles} miles from the Justin hub — roughly {city.driveMinutes} minutes.
-            Call to book the $150 diagnostic visit and it comes straight off the repair.
+            Book the $150 diagnostic visit online and it comes straight off the repair.
           </p>
-          <button
-            type="button"
-            onClick={() => book('city_footer')}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition-colors"
-          >
-            <Phone className="w-4 h-4" />
-            Call {SITE_PHONE_DISPLAY} to book
-          </button>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <button
+              type="button"
+              onClick={() => book('city_footer')}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition-colors"
+            >
+              <CalendarCheck className="w-4 h-4" />
+              Book online
+            </button>
+            <CallLink source="city_footer" />
+          </div>
           <div className="flex flex-col sm:flex-row gap-3 justify-center pt-1">
             <button
               type="button"

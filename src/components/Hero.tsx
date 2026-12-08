@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, CheckCircle2, MapPin, Phone, ShieldCheck, Star, Wrench } from 'lucide-react';
+import { ArrowRight, CalendarCheck, CheckCircle2, MapPin, Phone, ShieldCheck, Star, Wrench } from 'lucide-react';
 import { LOCAL_CITIES, LOCAL_HUB } from '../site/localSeo';
 import { GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
 import { lookupServiceZip } from '../services/serviceArea';
@@ -16,9 +16,9 @@ interface HeroProps {
 
 /**
  * The top of the homepage. The right half checks the visitor's ZIP and then
- * puts the phone number in front of them: visits are booked by phone, and the
+ * sends them to book: visits are booked online (Square Appointments), and the
  * one thing this page is for is getting a driver from "my truck is making a
- * noise" to that call.
+ * noise" to a booked visit. The phone number stays right under it.
  *
  * There is deliberately no photo here any more. The old hero's background image
  * was the page's LCP element; the headline is now, and it paints without waiting
@@ -75,10 +75,10 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
               className="rounded-[22px] border border-slate-200 bg-slate-50 p-5 sm:p-7"
             >
               <h2 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
-                Check your ZIP, then call to book
+                Check your ZIP, then book online
               </h2>
               <p className="mt-1.5 text-sm text-slate-600">
-                We book every visit by phone, so you talk to a person from the start.
+                Pick a time that suits you. Rather talk to a person? Call {SITE_PHONE_DISPLAY}.
               </p>
 
               <div className="mt-5 space-y-4">
@@ -150,7 +150,7 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
               >
                 {result?.kind === 'covered' ? (
                   <>
-                    <Phone className="w-5 h-5" aria-hidden="true" /> Call {SITE_PHONE_DISPLAY} to book
+                    <CalendarCheck className="w-5 h-5" aria-hidden="true" /> Book online
                   </>
                 ) : (
                   <>

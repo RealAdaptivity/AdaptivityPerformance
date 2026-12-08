@@ -291,7 +291,7 @@ export const SITE_FAQS = [
   // BOOKING PROCESS
   {
     q: 'How do I book an appointment?',
-    a: `Call us at ${SITE_PHONE_DISPLAY}. We book every visit by phone: tell us the vehicle, the service address and what it is doing, and we set an appointment window with you. No card is needed and nothing is charged when you book; you pay in person when the job is done. You can also text us a photo of the problem at the same number.`,
+    a: `Book online: tap any Book button on this site, pick a time, and tell us the vehicle, the service address and what it is doing. Rather talk to a person? Call us at ${SITE_PHONE_DISPLAY} and we set an appointment window with you. No card is needed and nothing is charged when you book; you pay in person when the job is done. You can also text us a photo of the problem at the same number.`,
   },
   {
     q: 'How long does a typical mobile repair take?',

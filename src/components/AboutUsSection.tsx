@@ -55,8 +55,8 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
   const steps = [
     {
       icon: <CalendarCheck className="w-5 h-5 text-orange-600" />,
-      title: 'Call to book',
-      body: `Call ${SITE_PHONE_DISPLAY}. Tell us the vehicle, where it is and what it’s doing, and we set a time.`,
+      title: 'Book online',
+      body: `Pick a time on our booking page and tell us the vehicle, where it is and what it’s doing. Rather talk? Call ${SITE_PHONE_DISPLAY}.`,
     },
     {
       icon: <Wrench className="w-5 h-5 text-orange-600" />,
@@ -211,7 +211,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
               onClick={onOpenBooking}
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold"
             >
-              Call to book <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              Book now <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
             <a
               href={SITE_PHONE_TEL}

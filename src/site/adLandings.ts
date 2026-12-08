@@ -46,7 +46,7 @@ export const AD_LANDINGS: AdLanding[] = [
       '12-month / 12,000-mile warranty on parts and labor',
     ],
     proof: ['Measured, not guessed', 'One visit', 'Warrantied'],
-    ctaLabel: 'Call to book your brake job',
+    ctaLabel: 'Book your brake job',
   },
   {
     slug: 'check-engine',
@@ -76,7 +76,7 @@ export const AD_LANDINGS: AdLanding[] = [
       '12-month / 12,000-mile warranty on parts and labor',
     ],
     proof: ['ASE-level techs', 'Fully equipped vans', 'Priced before we start'],
-    ctaLabel: 'Call to book a Dallas visit',
+    ctaLabel: 'Book a Dallas visit',
   },
   {
     slug: 'fort-worth',
@@ -91,7 +91,7 @@ export const AD_LANDINGS: AdLanding[] = [
       '12-month / 12,000-mile warranty on parts and labor',
     ],
     proof: ['Already north of the loop daily', 'No tow, no drop-off', 'Warrantied'],
-    ctaLabel: 'Call to book a Fort Worth visit',
+    ctaLabel: 'Book a Fort Worth visit',
   },
   {
     slug: 'pre-purchase-inspection',
@@ -106,7 +106,7 @@ export const AD_LANDINGS: AdLanding[] = [
       'Photo report within the hour, ready to negotiate with',
     ],
     proof: ['Report in an hour', 'Private party or dealer', 'Flat price'],
-    ctaLabel: 'Call to book an inspection',
+    ctaLabel: 'Book an inspection',
   },
 ];
 

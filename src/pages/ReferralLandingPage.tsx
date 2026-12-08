@@ -63,13 +63,13 @@ export const ReferralLandingPage: React.FC<Props> = ({ onOpenBooking }) => {
           {code ? `Code ${code}` : 'Missing referral code'}
         </h1>
         <p className="text-slate-600 text-sm leading-relaxed">
-          Call to book a mobile visit and give us this code, and you both earn <strong className="text-slate-900">$25 credit</strong>{' '}
+          Book a mobile visit and put this code in the appointment note, and you both earn <strong className="text-slate-900">$25 credit</strong>{' '}
           when your first job is done.
           $150 diagnostic · labor + parts priced on site.
         </p>
         {valid === false && code && (
           <p className="text-xs text-amber-700">
-            We could not verify this code — you can still call to book and give it to us on the phone.
+            We could not verify this code — you can still book and put it in the appointment note, or give it to us on the phone.
           </p>
         )}
         <div className="flex flex-wrap gap-3">
@@ -78,7 +78,7 @@ export const ReferralLandingPage: React.FC<Props> = ({ onOpenBooking }) => {
             onClick={() => onOpenBooking({ referralCode: code || undefined, source: 'referral_landing' })}
             className="px-5 py-3 rounded-xl bg-orange-500 text-white text-sm font-bold"
           >
-            Call to book with this code
+            Book with this code
           </button>
           <button
             type="button"
