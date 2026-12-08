@@ -40,9 +40,8 @@ import { ServiceCityPage } from './pages/ServiceCityPage';
 import { AdLandingPage } from './pages/AdLandingPage';
 import { adLandingFromPath, adLandingMeta } from './site/adLandings';
 import { CONVERSION_EVENTS, trackEvent } from './site/analytics';
-import { prefersDialing } from './site/callToBook';
-import { SITE_PHONE_TEL } from './site/seo';
-import { CallToBookDialog } from './components/CallToBookDialog';
+import { openOnlineBooking } from './site/onlineBooking';
+import { ReferralBookingDialog } from './components/ReferralBookingDialog';
 import type { BookingPrefill } from './site/homeContent';
 
 function MainAppContent() {
@@ -79,11 +78,13 @@ function MainAppContent() {
     applyDocumentSeo(PAGE_SEO[page as keyof typeof PAGE_SEO] || PAGE_SEO.home);
   }, [page, cityLanding, serviceCity, adLanding]);
 
-  /* Bookings are taken by phone, not online. Every "book" button on the site
-     calls callToBook: a phone dials the shop at once, and anything else gets
-     the number in CallToBookDialog. The online form (BookingModal) is still
+  /* Visits are booked online through Square Appointments. Every "book" button
+     on the site calls bookNow, which opens the Square booking page; a visitor
+     from a referral link sees their code first (ReferralBookingDialog) so it
+     goes in the appointment note. The phone number stays on the site for
+     anyone who would rather call. The old online form (BookingModal) is still
      used by the dispatch console for bookings staff take over the phone. */
-  const [callDialog, setCallDialog] = useState<{ referralCode?: string } | null>(null);
+  const [referralDialog, setReferralDialog] = useState<string | null>(null);
   const [isRecruitmentOpen, setIsRecruitmentOpen] = useState(false);
   const [isPartnerApplyOpen, setIsPartnerApplyOpen] = useState(false);
   const [isMembershipOpen, setIsMembershipOpen] = useState(false);
@@ -144,27 +145,25 @@ function MainAppContent() {
     return () => window.clearTimeout(t);
   }, [page]);
 
-  const callToBook = (
+  const bookNow = (
     source: string,
     opts: { referralCode?: string; attribution?: Record<string, string | undefined> } = {}
   ) => {
     const attribution = Object.fromEntries(
       Object.entries(opts.attribution ?? {}).filter((e): e is [string, string] => typeof e[1] === 'string')
     );
-    trackEvent(CONVERSION_EVENTS.callClicked, {
+    trackEvent(CONVERSION_EVENTS.bookingOpened, {
       source,
       page,
       ...(pathname !== '/' ? { path: pathname } : {}),
       ...(opts.referralCode ? { referred: true } : {}),
       ...attribution,
     });
-    /* A referral code has to be read out on the call, so a referred visitor
-       always sees it on screen first, phone or not. */
-    if (prefersDialing() && !opts.referralCode) {
-      window.location.href = SITE_PHONE_TEL;
+    if (opts.referralCode) {
+      setReferralDialog(opts.referralCode);
       return;
     }
-    setCallDialog({ referralCode: opts.referralCode });
+    openOnlineBooking();
   };
 
   const openBooking = (opts?: {
@@ -174,13 +173,13 @@ function MainAppContent() {
     [key: string]: string | undefined;
   }) => {
     const { referralCode, source, ...attribution } = opts ?? {};
-    callToBook(source ?? 'site', { referralCode, attribution });
+    bookNow(source ?? 'site', { referralCode, attribution });
   };
 
   /* Only the source goes to analytics — never the ZIP or anything else the
      visitor typed. */
   const openBookingWithPrefill = (_prefill: BookingPrefill, source: string) => {
-    callToBook(source);
+    bookNow(source);
   };
 
   const handleOpenMembershipModal = (planId?: 'basic' | 'vip' | 'fleet') => {
@@ -193,11 +192,11 @@ function MainAppContent() {
     onOpenRecruitment: () => setIsRecruitmentOpen(true),
     onOpenPartnerApply: () => setIsPartnerApplyOpen(true),
     onOpenMembership: handleOpenMembershipModal,
-    onBookWithEstimate: () => callToBook('estimate'),
-    onSelectRecommendedService: () => callToBook('symptom_checker'),
-    onBookService: (serviceId: string) => callToBook('service_card', { attribution: { service: serviceId } }),
-    onBookAtShop: (partnerId: string) => callToBook('partner_shop', { attribution: { partner: partnerId } }),
-    onBookMobileZip: () => callToBook('coverage_zip'),
+    onBookWithEstimate: () => bookNow('estimate'),
+    onSelectRecommendedService: () => bookNow('symptom_checker'),
+    onBookService: (serviceId: string) => bookNow('service_card', { attribution: { service: serviceId } }),
+    onBookAtShop: (partnerId: string) => bookNow('partner_shop', { attribution: { partner: partnerId } }),
+    onBookMobileZip: () => bookNow('coverage_zip'),
     activeServiceMode,
   };
 
@@ -266,10 +265,10 @@ function MainAppContent() {
         />
         )}
 
-        {callDialog && (
-        <CallToBookDialog
-          referralCode={callDialog.referralCode}
-          onClose={() => setCallDialog(null)}
+        {referralDialog && (
+        <ReferralBookingDialog
+          referralCode={referralDialog}
+          onClose={() => setReferralDialog(null)}
         />
         )}
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { LOCAL_HUB } from '../site/localSeo';
 import {
+  CalendarCheck,
   Phone,
   Clock,
   ShieldCheck,
@@ -143,11 +144,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onOpenBooking}
             className="inline-flex items-center gap-2 whitespace-nowrap bg-gradient-to-r from-orange-500 via-orange-600 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-xl shadow-lg shadow-orange-500/25 transition-all transform hover:-translate-y-0.5 active:scale-95"
           >
-            <Phone className="w-4 h-4 hidden min-[400px]:block" aria-hidden="true" />
+            <CalendarCheck className="w-4 h-4 hidden min-[400px]:block" aria-hidden="true" />
             {/* Short from lg to xl, where it shares the row with the nav links
                 and the full label would squeeze the business name. */}
-            <span className="hidden lg:inline xl:hidden">Call</span>
-            <span className="lg:hidden xl:inline">Call to book</span>
+            <span className="hidden lg:inline xl:hidden">Book</span>
+            <span className="lg:hidden xl:inline">Book now</span>
           </button>
 
           <button
@@ -264,8 +265,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   className="mt-2 mx-1 mb-1 flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-semibold py-2.5 rounded-xl shadow-lg shadow-orange-500/25"
                 >
-                  <Phone className="w-4 h-4" />
-                  Call to book
+                  <CalendarCheck className="w-4 h-4" />
+                  Book online
                 </button>
               </div>
             </div>

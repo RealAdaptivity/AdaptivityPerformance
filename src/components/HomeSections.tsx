@@ -115,7 +115,7 @@ export const ServicesGrid: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
             <span className="mt-4 flex items-center justify-between gap-2">
               <span className="text-[13px] font-bold text-orange-600">{servicePriceLabel(service)}</span>
               <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-slate-600 group-hover:text-slate-900">
-                Call to book <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                Book now <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
             </span>
           </button>
@@ -172,7 +172,7 @@ const PerformanceStrip: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
         onClick={() => onBook(TUNE_SERVICE_TITLE ? { services: [TUNE_SERVICE_TITLE] } : {}, 'home_performance')}
         className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-5 text-sm font-bold text-[#0b0c10] hover:brightness-110"
       >
-        Call to book a tune <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        Book a tune <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </button>
     </div>
   </div>

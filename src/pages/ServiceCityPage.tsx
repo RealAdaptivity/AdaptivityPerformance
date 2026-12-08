@@ -3,11 +3,12 @@ import {
   CheckCircle2,
   Clock,
   MapPin,
-  Phone,
+  CalendarCheck,
   ShieldCheck,
   Truck,
   Wrench,
 } from 'lucide-react';
+import { CallLink } from '../components/CallLink';
 import {
   LOCAL_HUB,
   cityPathOf,
@@ -20,7 +21,6 @@ import {
   type LocalCity,
   type LocalService,
 } from '../site/localSeo';
-import { SITE_PHONE_DISPLAY } from '../site/seo';
 import { CONVERSION_EVENTS, trackEvent } from '../site/analytics';
 import { LocalLink } from '../site/LocalLink';
 
@@ -98,9 +98,10 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
               onClick={() => book()}
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition-colors"
             >
-              <Phone className="w-4 h-4" />
-              Call {SITE_PHONE_DISPLAY} to book
+              <CalendarCheck className="w-4 h-4" />
+              Book online
             </button>
+            <CallLink source="service_city_hero" />
           </div>
           <p className="text-xs text-slate-500">{travelLabel(city)}</p>
         </header>
@@ -189,7 +190,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
             Ready for {service.shortName.toLowerCase()} in {city.city}?
           </h2>
           <p className="text-sm text-slate-700 max-w-lg mx-auto">
-            Call to book the $150 diagnostic visit and we&rsquo;ll be in your driveway in about {city.driveMinutes} minutes
+            Book the $150 diagnostic visit online and we&rsquo;ll be in your driveway in about {city.driveMinutes} minutes
             of drive time. The diagnostic comes straight off the repair.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -198,9 +199,10 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
               onClick={() => book('service_city_footer')}
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition-colors"
             >
-              <Phone className="w-4 h-4" />
-              Call {SITE_PHONE_DISPLAY} to book
+              <CalendarCheck className="w-4 h-4" />
+              Book online
             </button>
+            <CallLink source="service_city_footer" />
           </div>
         </div>
 

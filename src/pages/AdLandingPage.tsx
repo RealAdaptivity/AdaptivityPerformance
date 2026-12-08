@@ -1,5 +1,6 @@
 import React from 'react';
-import { CheckCircle2, Phone, ShieldCheck, Star, Truck } from 'lucide-react';
+import { CalendarCheck, CheckCircle2, Phone, ShieldCheck, Star, Truck } from 'lucide-react';
+import { CallLink } from '../components/CallLink';
 import { BrandLogo } from '../components/BrandLogo';
 import { LOCAL_HUB } from '../site/localSeo';
 import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
@@ -60,9 +61,10 @@ export const AdLandingPage: React.FC<Props> = ({ landing, onOpenBooking }) => {
               onClick={() => book('ad_hero')}
               className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/25 transition-colors"
             >
-              <Phone className="w-4 h-4" />
-              Call {SITE_PHONE_DISPLAY} to book
+              <CalendarCheck className="w-4 h-4" />
+              Book online
             </button>
+            <CallLink source="ad_hero" />
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -115,9 +117,10 @@ export const AdLandingPage: React.FC<Props> = ({ landing, onOpenBooking }) => {
               onClick={() => book('ad_footer')}
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/25 transition-colors"
             >
-              <Phone className="w-4 h-4" />
-              Call {SITE_PHONE_DISPLAY} to book
+              <CalendarCheck className="w-4 h-4" />
+              Book online
             </button>
+            <CallLink source="ad_footer" />
           </div>
         </section>
 
