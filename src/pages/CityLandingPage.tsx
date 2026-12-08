@@ -74,7 +74,7 @@ export const CityLandingPage: React.FC<Props> = ({ city, onOpenBooking }) => {
             </div>
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
               <dt className="text-slate-600">Diagnostic</dt>
-              <dd className="font-heading text-lg font-bold text-slate-900 mt-0.5">$150</dd>
+              <dd className="font-heading text-lg font-bold text-slate-900 mt-0.5">$100</dd>
             </div>
           </dl>
 
@@ -100,7 +100,7 @@ export const CityLandingPage: React.FC<Props> = ({ city, onOpenBooking }) => {
           {[
             [ShieldCheck, '12 mo / 12k warranty', 'Parts and labor, in writing'],
             [Truck, 'Driveway dispatch', `We come to ${city.city} — no drop-off`],
-            [CheckCircle2, 'Priced before we start', 'The $150 diagnostic comes off the repair'],
+            [CheckCircle2, 'Priced before we start', 'The $100 diagnostic comes off the repair'],
           ].map(([Icon, title, sub]) => {
             const I = Icon as typeof ShieldCheck;
             return (
@@ -162,7 +162,7 @@ export const CityLandingPage: React.FC<Props> = ({ city, onOpenBooking }) => {
           </h2>
           <p className="text-sm text-slate-700 max-w-lg mx-auto">
             {city.city} is {city.distanceMiles} miles from the Justin hub — roughly {city.driveMinutes} minutes.
-            Book the $150 diagnostic visit online and it comes straight off the repair.
+            Book the $100 diagnostic visit online and it comes straight off the repair.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
@@ -182,7 +182,7 @@ export const CityLandingPage: React.FC<Props> = ({ city, onOpenBooking }) => {
                 trackEvent(CONVERSION_EVENTS.referralShared, { source: 'city_page', city: city.slug });
                 void shareAdaptivity({
                   title: `Mobile mechanic ${city.city} TX`,
-                  text: `Adaptivity Performance — mobile mechanic in ${city.city}, TX. $150 diagnostic, and they come to your driveway.`,
+                  text: `Adaptivity Performance — mobile mechanic in ${city.city}, TX. $100 diagnostic, and they come to your driveway.`,
                   url: `https://adaptivityperformance.com${cityPathOf(city.slug)}`,
                 }).then((r) => setShareState(r === 'shared' ? 'shared' : r === 'copied' ? 'copied' : 'idle'));
               }}
