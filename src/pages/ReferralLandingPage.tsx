@@ -65,7 +65,7 @@ export const ReferralLandingPage: React.FC<Props> = ({ onOpenBooking }) => {
         <p className="text-slate-600 text-sm leading-relaxed">
           Book a mobile visit and put this code in the appointment note, and you both earn <strong className="text-slate-900">$25 credit</strong>{' '}
           when your first job is done.
-          $150 diagnostic · labor + parts priced on site.
+          $100 diagnostic · labor + parts priced on site.
         </p>
         {valid === false && code && (
           <p className="text-xs text-amber-700">

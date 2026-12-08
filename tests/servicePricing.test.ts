@@ -5,16 +5,16 @@ import {
   computeQuoteFromServices,
 } from '../supabase/functions/_shared/servicePricing.ts';
 
-test('the diagnostic fee is $150', () => {
+test('the diagnostic fee is $100', () => {
   // The number the whole business runs on. verify-production-ops.mjs guards the
   // copies of it scattered through the site copy; this guards the source.
-  assert.equal(DIAGNOSTIC_FEE_DOLLARS, 150);
+  assert.equal(DIAGNOSTIC_FEE_DOLLARS, 100);
 });
 
 test('an empty or junk service list still quotes a diagnostic visit', () => {
   for (const input of [[], null, undefined, 'brakes', 42, [''], ['   ']]) {
     const quote = computeQuoteFromServices(input);
-    assert.equal(quote.quotedDollars, 150, `input ${JSON.stringify(input)}`);
+    assert.equal(quote.quotedDollars, 100, `input ${JSON.stringify(input)}`);
     assert.equal(quote.mode, 'diagnostic');
     assert.ok(quote.serviceTitles.length > 0, 'a booking always names something');
   }
@@ -25,7 +25,7 @@ test('an unrecognised service is carried through, not dropped', () => {
   // leave the tech arriving with no idea what was asked for.
   const quote = computeQuoteFromServices(['Rebuild the flux capacitor']);
   assert.deepEqual(quote.serviceTitles, ['Rebuild the flux capacitor']);
-  assert.equal(quote.quotedDollars, 150);
+  assert.equal(quote.quotedDollars, 100);
   assert.equal(quote.mode, 'diagnostic');
 });
 
@@ -44,7 +44,7 @@ test('every booking currently routes through the diagnostic', () => {
   for (const services of samples) {
     const quote = computeQuoteFromServices(services);
     assert.equal(quote.mode, 'diagnostic', services.join(' + '));
-    assert.equal(quote.quotedDollars, 150, services.join(' + '));
+    assert.equal(quote.quotedDollars, 100, services.join(' + '));
   }
 });
 

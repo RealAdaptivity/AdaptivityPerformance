@@ -41,7 +41,7 @@ export type CatalogService = {
   duration: string;
   icon: string;
   kind: ServiceKind;
-  /** Always false — all bookings quote the $150 diagnostic; tech sets price on site. */
+  /** Always false — all bookings quote the $100 diagnostic; tech sets price on site. */
   directBook: boolean;
   /** Illustrative labor+parts ballpark (not a final bill). */
   typicalMinDollars?: number;
@@ -52,7 +52,7 @@ export type CatalogService = {
 export const DIRECT_BOOK_KINDS: ServiceKind[] = [];
 
 // Standard diagnostic fee, collected in person.
-export const DIAGNOSTIC_FEE_DOLLARS = 150;
+export const DIAGNOSTIC_FEE_DOLLARS = 100;
 
 /** Flat travel fee on every mobile visit, collected in person with the
  *  diagnostic. The same everywhere inside the dispatch radius; a drop-off at a
@@ -106,7 +106,7 @@ function consult(
   return {
     id,
     title,
-    description: description.replace('$150', `$${DIAGNOSTIC_FEE_DOLLARS}`),
+    description: description.replace('$100', `$${DIAGNOSTIC_FEE_DOLLARS}`),
     price: DIAGNOSTIC_FEE_DOLLARS,
     duration,
     icon,
@@ -190,7 +190,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'battery',
     'Battery / Charging System',
-    '$150 on-site test. Mechanical tech diagnoses battery, alternator, or starter issues and quotes before parts/install.',
+    '$100 on-site test. Mechanical tech diagnoses battery, alternator, or starter issues and quotes before parts/install.',
     '🔋',
     'battery',
     '30–45 mins',
@@ -200,7 +200,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'ac_service',
     'A/C & Climate Service',
-    '$150 on-site A/C assessment. Diagnose cooling, recharge needs, or HVAC issues before repair charge.',
+    '$100 on-site A/C assessment. Diagnose cooling, recharge needs, or HVAC issues before repair charge.',
     '❄️',
     'ac_service',
     '45–60 mins consult',
@@ -210,7 +210,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'suspension',
     'Suspension & Ride Control',
-    '$150 on-site inspection. Shocks, struts, bushings, or alignment concerns quoted after assessment.',
+    '$100 on-site inspection. Shocks, struts, bushings, or alignment concerns quoted after assessment.',
     '🛣️',
     'suspension',
     '45–60 mins consult',
@@ -220,7 +220,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'exhaust_repair',
     'Exhaust Repair',
-    '$150 on-site inspection. Mufflers, pipes, catalytic issues, and leaks assessed before repair quote.',
+    '$100 on-site inspection. Mufflers, pipes, catalytic issues, and leaks assessed before repair quote.',
     '💨',
     'exhaust_repair',
     '45–60 mins consult',
@@ -230,7 +230,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'cooling_system',
     'Cooling System / Overheating',
-    '$150 on-site cooling check. Radiator, thermostat, water pump, and leak concerns quoted after inspection.',
+    '$100 on-site cooling check. Radiator, thermostat, water pump, and leak concerns quoted after inspection.',
     '🌡️',
     'cooling_system',
     '45–60 mins consult',
@@ -240,7 +240,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'belts_hoses',
     'Belts & Hoses',
-    '$150 on-site inspection. Serpentine belts, tensioners, and hose replacements quoted before work.',
+    '$100 on-site inspection. Serpentine belts, tensioners, and hose replacements quoted before work.',
     '🔗',
     'belts_hoses',
     '30–45 mins',
@@ -250,7 +250,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'ignition',
     'Ignition / Spark Plugs',
-    '$150 on-site assessment. Misfires, plugs, coils, and ignition issues quoted before repair.',
+    '$100 on-site assessment. Misfires, plugs, coils, and ignition issues quoted before repair.',
     '⚡',
     'ignition',
     '45–60 mins consult',
@@ -260,7 +260,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'fuel_system',
     'Fuel System Service',
-    '$150 on-site assessment. Fuel filters, injectors, pumps, and related concerns quoted after inspection.',
+    '$100 on-site assessment. Fuel filters, injectors, pumps, and related concerns quoted after inspection.',
     '⛽',
     'fuel_system',
     '45–60 mins consult',
@@ -270,7 +270,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'tires',
     'Tires — Mount / Balance / Flat',
-    '$150 on-site tire service consult. Mount, balance, rotation, puncture repair, or TPMS quoted before work.',
+    '$100 on-site tire service consult. Mount, balance, rotation, puncture repair, or TPMS quoted before work.',
     '🛞',
     'tires',
     '30–60 mins',
@@ -280,7 +280,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'wheel_service',
     'Wheels & Alignment Concern',
-    '$150 on-site wheel/alignment assessment. Vibration, curb rash, or alignment needs quoted before service.',
+    '$100 on-site wheel/alignment assessment. Vibration, curb rash, or alignment needs quoted before service.',
     '⭕',
     'wheel_service',
     '45–60 mins consult',
@@ -290,7 +290,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'auto_glass',
     'Auto Glass / Windshield',
-    '$150 on-site glass assessment. Chip repair or windshield / side glass replacement quoted before work.',
+    '$100 on-site glass assessment. Chip repair or windshield / side glass replacement quoted before work.',
     '🪟',
     'auto_glass',
     '30–45 mins',
@@ -300,7 +300,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'car_audio',
     'Car Audio Install / Upgrade',
-    '$150 on-site consult. Speakers, head unit, amp, or full system quoted before install.',
+    '$100 on-site consult. Speakers, head unit, amp, or full system quoted before install.',
     '🔊',
     'car_audio',
     '45–90 mins consult',
@@ -310,7 +310,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'window_tint',
     'Window Tint',
-    '$150 on-site measure. Tint film options quoted and installed after you approve.',
+    '$100 on-site measure. Tint film options quoted and installed after you approve.',
     '🕶️',
     'window_tint',
     '30–45 mins measure'
@@ -318,28 +318,28 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'vehicle_wrap',
     'Vehicle Wrap',
-    '$150 on-site consult. Full or partial vinyl wrap options quoted before film work.',
+    '$100 on-site consult. Full or partial vinyl wrap options quoted before film work.',
     '🎨',
     'vehicle_wrap'
   ),
   consult(
     'ppf',
     'Paint Protection Film (PPF)',
-    '$150 on-site consult. Clear bra / PPF coverage areas quoted before install.',
+    '$100 on-site consult. Clear bra / PPF coverage areas quoted before install.',
     '🛡️',
     'ppf'
   ),
   consult(
     'body_work',
     'Body Work / Dent Repair',
-    '$150 on-site assessment. Dents, panels, or cosmetic damage quoted before body work charge.',
+    '$100 on-site assessment. Dents, panels, or cosmetic damage quoted before body work charge.',
     '🚗',
     'body_work'
   ),
   consult(
     'interior_lighting',
     'Interior Lighting Upgrade',
-    '$150 on-site consult. Ambient LED, footwell, dome, or custom interior lighting quoted before install.',
+    '$100 on-site consult. Ambient LED, footwell, dome, or custom interior lighting quoted before install.',
     '💡',
     'interior_lighting',
     '30–60 mins consult'
@@ -347,21 +347,21 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'interior_color',
     'Interior Color Change',
-    '$150 on-site consult. Dash, trim, or cabin color refresh options quoted before work.',
+    '$100 on-site consult. Dash, trim, or cabin color refresh options quoted before work.',
     '✨',
     'interior_color'
   ),
   consult(
     'accessories',
     'Accessories & Custom Install',
-    '$150 on-site consult. Running boards, racks, cameras, remote start, or other accessories quoted before install.',
+    '$100 on-site consult. Running boards, racks, cameras, remote start, or other accessories quoted before install.',
     '🧰',
     'accessories'
   ),
   consult(
     'mobile_detailing',
     'Mobile Detailing',
-    '$150 on-site consult. Interior, exterior, or full mobile detail packages quoted before service.',
+    '$100 on-site consult. Interior, exterior, or full mobile detail packages quoted before service.',
     '🧽',
     'mobile_detailing',
     '30–45 mins consult'
@@ -369,21 +369,21 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'ceramic_coating',
     'Ceramic Coating',
-    '$150 on-site paint assessment. Ceramic coating packages quoted before application.',
+    '$100 on-site paint assessment. Ceramic coating packages quoted before application.',
     '💎',
     'ceramic_coating'
   ),
   consult(
     'paint_correction',
     'Paint Correction',
-    '$150 on-site paint inspection. Swirl / scratch correction scope quoted before polish work.',
+    '$100 on-site paint inspection. Swirl / scratch correction scope quoted before polish work.',
     '✨',
     'paint_correction'
   ),
   consult(
     'headlight_restore',
     'Headlight Restoration',
-    '$150 on-site check. Cloudy / yellowed headlight restore quoted before service.',
+    '$100 on-site check. Cloudy / yellowed headlight restore quoted before service.',
     '💡',
     'headlight_restore',
     '30–45 mins'
@@ -391,14 +391,14 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'performance_tune',
     'Performance Tune / Calibration',
-    '$150 on-site consult. ECU tune, calibration, or performance programming quoted before work.',
+    '$100 on-site consult. ECU tune, calibration, or performance programming quoted before work.',
     '🏎️',
     'performance_tune'
   ),
   consult(
     'intake_exhaust_upgrade',
     'Intake / Exhaust Upgrade',
-    '$150 on-site consult. Performance intake or exhaust upgrades quoted before install.',
+    '$100 on-site consult. Performance intake or exhaust upgrades quoted before install.',
     '🔥',
     'intake_exhaust_upgrade'
   ),
