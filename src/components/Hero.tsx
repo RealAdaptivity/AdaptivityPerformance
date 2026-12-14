@@ -63,6 +63,22 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
               {LOCAL_HUB.city}. Diagnostics, brakes, fluids and maintenance — fixed where the
               vehicle already sits, with <strong className="font-semibold text-slate-900">no towing</strong>.
             </p>
+            {/* Official ASE logo from ase.com/about/toolkit, used unaltered (ASE asks
+                that it not be changed). The business employs ASE-certified techs. */}
+            <div className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-sm">
+              <img
+                src={`${(import.meta.env.BASE_URL || '/').replace(/\/?$/, '/')}ase-logo.png`}
+                alt="ASE Certified"
+                width={48}
+                height={48}
+                className="h-12 w-12 flex-shrink-0"
+                decoding="async"
+              />
+              <span className="leading-tight">
+                <span className="block font-heading text-[15px] font-bold text-slate-900">ASE Certified Technicians</span>
+                <span className="block text-xs text-slate-500">Tested and certified by ASE</span>
+              </span>
+            </div>
           </div>
 
           <div id="book" className="lg:col-start-2 lg:row-start-1 lg:row-span-2 scroll-mt-24">
