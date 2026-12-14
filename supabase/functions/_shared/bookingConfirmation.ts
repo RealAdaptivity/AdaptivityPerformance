@@ -13,7 +13,7 @@ export type BookingConfirmationInput = {
   services: string[];
   quotedDollars: number;
   quoteMode: 'diagnostic' | 'direct';
-  /** Flat travel fee on a mobile visit; 0 or absent for a shop drop-off. */
+  /** Flat service fee on a mobile visit; 0 or absent for a shop drop-off. */
   travelDollars?: number;
   vehicleDescription?: string | null;
   /** 'YYYY-MM-DD', as stored in bookings.preferred_date. */

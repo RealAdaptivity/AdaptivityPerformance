@@ -1,4 +1,5 @@
 import React from 'react';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS, TRAVEL_FEE_DOLLARS } from '../services/serviceCatalog';
 import { LOCAL_HUB } from '../site/localSeo';
 import { Phone, MapPin, ShieldCheck, Mail, Smartphone, Star } from 'lucide-react';
 import { StoreBadgeLinks } from './StoreBadgeLinks';
@@ -36,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           </div>
 
           <p className="text-slate-600 leading-relaxed">
-            Mobile performance tuning and auto repair from Justin, TX. ASE-certified technicians come to your driveway or workplace anywhere within {LOCAL_HUB.radiusMiles} miles — a $150 diagnostic, a price you approve before any work, and a 12-month / 12,000-mile warranty.
+            Mobile performance tuning and auto repair from Justin, TX. ASE-certified technicians come to your driveway or workplace anywhere within {LOCAL_HUB.radiusMiles} miles — a ${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit (includes the ${TRAVEL_FEE_DOLLARS} service fee), a price you approve before any work, and a 12-month / 12,000-mile warranty.
           </p>
 
           <div className="flex items-center space-x-3 text-slate-900 font-semibold pt-1">

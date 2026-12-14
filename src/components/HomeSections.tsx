@@ -12,7 +12,7 @@ import { GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_E164, 
 import { SiteLink } from '../site/SiteLink';
 import {
   BOOKABLE_SERVICE_CATALOG,
-  DIAGNOSTIC_FEE_DOLLARS,
+  DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
   TRAVEL_FEE_DOLLARS,
   WEATHER_FEE_NOTE,
   FIRST_RESPONDER_DISCOUNT_NOTE,
@@ -35,9 +35,9 @@ type OnBook = (prefill: BookingPrefill, source: string) => void;
    data — so the page cannot drift from what the booking form charges or the
    dispatcher accepts. verify-production-ops fails the build if a literal
    sneaks back in. */
-const FEE = `$${DIAGNOSTIC_FEE_DOLLARS}`;
+const FEE = `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS}`;
 const RADIUS = LOCAL_HUB.radiusMiles;
-/** One flat travel fee on every mobile visit, wherever it is in the radius. */
+/** One flat service fee on every mobile visit, wherever it is in the radius. */
 const TRAVEL = `$${TRAVEL_FEE_DOLLARS}`;
 
 const sectionHeading = 'font-heading font-bold text-slate-900 tracking-[-0.03em]';
@@ -53,11 +53,11 @@ export const PriceBand: React.FC = () => (
         <p className="font-heading text-4xl font-bold tracking-[-0.04em] text-brand">{FEE}</p>
         <h3 className="mt-2.5 text-[17px] font-bold text-slate-900">diagnostic visit</h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Plus a flat {TRAVEL} travel fee anywhere within {RADIUS} miles of{' '}
-          {LOCAL_HUB.city}. Both paid in person — no card to book.
+          Includes the flat {TRAVEL} service fee, anywhere within {RADIUS} miles of{' '}
+          {LOCAL_HUB.city}. Paid in person — no card to book.
         </p>
         <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
-          {WEATHER_FEE_NOTE} Members pay no travel or weather fee.
+          {WEATHER_FEE_NOTE}
         </p>
         <p className="mt-2 text-[13px] leading-relaxed text-emerald-700">
           {FIRST_RESPONDER_DISCOUNT_NOTE}
@@ -113,7 +113,7 @@ export const ServicesGrid: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
             <span className="mt-4 text-base font-bold leading-snug text-slate-900">{service.title}</span>
             <span className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-600">{service.description}</span>
             <span className="mt-4 flex items-center justify-between gap-2">
-              <span className="text-[13px] font-bold text-blue-600">{servicePriceLabel(service)}</span>
+              <span className="text-[13px] font-bold text-blue-600">{servicePriceLabel({ ...service, price: service.price + TRAVEL_FEE_DOLLARS })}</span>
               <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-slate-600 group-hover:text-slate-900">
                 Book now <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
@@ -258,7 +258,7 @@ export const CoverageSection: React.FC = () => {
             <br className="hidden lg:block" /> around {LOCAL_HUB.city}
           </h2>
           <p className="mt-3.5 text-[15px] leading-relaxed text-slate-600">
-            Travel is a flat {TRAVEL} everywhere on this list — the same whether you’re next door or at the
+            The service fee is a flat {TRAVEL} everywhere on this list — the same whether you’re next door or at the
             edge of the radius.
           </p>
           <a href="#book" className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-slate-900">
@@ -331,16 +331,13 @@ export const TrustBand: React.FC = () => (
   </section>
 );
 
-/** A second way into the pages the old homepage promoted. Membership matters
- *  most: the footer does not link it, so without this row it would have no
- *  way in from the homepage at all. */
+/** A second way into the pages the old homepage promoted. */
 export const MoreLinks: React.FC = () => (
   <section aria-label="More from Adaptivity" className="container mx-auto max-w-7xl px-4 sm:px-6 pt-12 lg:pt-14">
     <div className="flex flex-col gap-6 rounded-[18px] border border-slate-200 bg-slate-100 p-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
       <div>
         <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">Also from Adaptivity</p>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
-          <li><SiteLink to="membership" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-blue-600">VIP membership</SiteLink></li>
           <li><SiteLink to="partners" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-blue-600">Partner shops</SiteLink></li>
           <li><SiteLink to="performance" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-blue-600">Performance tuning</SiteLink></li>
           <li><SiteLink to="join" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-blue-600">Join as a tech</SiteLink></li>

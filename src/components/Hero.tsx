@@ -3,7 +3,7 @@ import { ArrowRight, CalendarCheck, CheckCircle2, MapPin, Phone, ShieldCheck, St
 import { LOCAL_CITIES, LOCAL_HUB } from '../site/localSeo';
 import { GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
 import { lookupServiceZip } from '../services/serviceArea';
-import { DIAGNOSTIC_FEE_DOLLARS, TRAVEL_FEE_DOLLARS } from '../services/serviceCatalog';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS, TRAVEL_FEE_DOLLARS } from '../services/serviceCatalog';
 import {
   checkHeroCoverage,
   type BookingPrefill,
@@ -136,7 +136,7 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
                       {result.distanceMiles === 0
                         ? 'That’s our home town'
                         : `${result.distanceMiles} mi from ${LOCAL_HUB.city}`}
-                      {` — flat $${TRAVEL_FEE_DOLLARS} travel, same as everywhere we go.`}
+                      {` — flat $${TRAVEL_FEE_DOLLARS} service fee, same as everywhere we go.`}
                     </p>
                   </div>
                 )}
@@ -173,8 +173,8 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
               </button>
 
               <p className="mt-4 text-center text-[13px] leading-relaxed text-slate-600">
-                <strong className="font-bold text-blue-600">${DIAGNOSTIC_FEE_DOLLARS}</strong> brings a tech
-                out and tells you exactly what’s wrong. The repair price is agreed with you before any
+                <strong className="font-bold text-blue-600">${DIAGNOSTIC_VISIT_TOTAL_DOLLARS}</strong> brings a tech
+                out and tells you exactly what’s wrong (includes the ${TRAVEL_FEE_DOLLARS} service fee). The repair price is agreed with you before any
                 work starts.
               </p>
             </form>

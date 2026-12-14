@@ -8,7 +8,6 @@ export type SitePage =
   | 'about'
   | 'services'
   | 'contact'
-  | 'membership'
   | 'diagnostics'
   | 'join'
   | 'wantToTeach'
@@ -35,7 +34,6 @@ const PAGE_SEGMENTS: Record<DynamicFreePage, string> = {
   about: 'about',
   services: 'services',
   contact: 'contact',
-  membership: 'membership',
   diagnostics: 'diagnostics',
   join: 'join',
   wantToTeach: 'want-to-teach',
@@ -69,6 +67,8 @@ export function pageFromSegmentOrNotFound(segment: string): SitePage {
  */
 export const LEGACY_PATH_REDIRECTS: Record<string, string> = {
   '/quotes': '/services',
+  /* Memberships were retired in Dec 2026; the old page sends visitors home. */
+  '/membership': '/',
   /* The blog is retired. These three URLs were live and may be indexed, so each
      one points at the page that now answers the same question rather than
      404ing and dropping whatever value it had. */
@@ -84,7 +84,6 @@ const HASH_TO_PAGE: Record<string, SitePage> = {
   future: 'about',
   services: 'services',
   estimator: 'services',
-  membership: 'membership',
   diagnostics: 'diagnostics',
   partners: 'partners',
   area: 'coverage',

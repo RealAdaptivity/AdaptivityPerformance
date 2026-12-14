@@ -16,7 +16,7 @@ import {
 import { SiteLink } from '../site/SiteLink';
 import { BUSINESS_HOURS, GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
 import {
-  DIAGNOSTIC_FEE_DOLLARS,
+  DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
   FIRST_RESPONDER_DISCOUNT_NOTE,
   LABOR_RATE_PER_HOUR_DOLLARS,
   PARTS_PICKUP_NOTE,
@@ -76,8 +76,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
   ];
 
   const prices = [
-    { label: 'Diagnostic visit', value: `$${DIAGNOSTIC_FEE_DOLLARS}` },
-    { label: `Travel, anywhere within ${radius} miles`, value: `$${TRAVEL_FEE_DOLLARS} flat` },
+    { label: `Diagnostic visit, anywhere within ${radius} miles (includes $${TRAVEL_FEE_DOLLARS} service fee)`, value: `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS}` },
     { label: 'Labor', value: `$${LABOR_RATE_PER_HOUR_DOLLARS}/hr` },
     { label: 'Labor on European vehicles', value: `$${EUROPEAN_LABOR_RATE_PER_HOUR_DOLLARS}/hr` },
     { label: 'Labor on diesels and 18\u2011wheelers', value: `$${DIESEL_LABOR_RATE_PER_HOUR_DOLLARS}/hr` },

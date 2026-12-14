@@ -626,7 +626,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           : 'Continue';
   const footNote =
     step === 0
-      ? `${money(charges.diagnostic)} diagnostic${charges.travel ? ` + ${money(charges.travel)} travel` : ''} · paid in person · no card needed`
+      ? `${money(charges.diagnostic)} diagnostic${charges.travel ? ` + ${money(charges.travel)} service fee` : ''} · paid in person · no card needed`
       : step === REVIEW_STEP
         ? 'Nothing is charged today.'
         : null;
@@ -655,7 +655,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       <p className="text-[13px] leading-relaxed text-slate-600">
         No card needed. Pay your tech in person when the job is done. Any repair is quoted before it starts; the
         diagnostic is its own charge and is not applied toward the repair.
-        {charges.travel ? ` ${WEATHER_FEE_NOTE} Members pay no travel or weather fee.` : ''}
+        {charges.travel ? ` ${WEATHER_FEE_NOTE}` : ''}
         {` ${PARTS_PICKUP_NOTE}`}
         {` ${FIRST_RESPONDER_DISCOUNT_NOTE}`}
       </p>
@@ -1267,7 +1267,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   >
                     <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
                     <span>
-                      <strong>{coverage.city} is in our area.</strong> Flat {money(TRAVEL_FEE_DOLLARS)} travel fee, paid
+                      <strong>{coverage.city} is in our area.</strong> Flat {money(TRAVEL_FEE_DOLLARS)} service fee, paid
                       at the visit.
                     </span>
                   </p>
@@ -1303,7 +1303,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     // Drop-off only ever means a partner's garage: Adaptivity itself is mobile only.
                     <p>Partner garage — we’ll text you the address to confirm.</p>
                   )}
-                  <p className="pt-2 text-slate-600">You bring the car in, so travel doesn’t apply.</p>
+                  <p className="pt-2 text-slate-600">You bring the car in, so the service fee doesn’t apply.</p>
                 </div>
                 <div>
                   <label htmlFor="bk-notes" className={labelClass}>
@@ -1443,7 +1443,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           Terms of Service
                         </a>{' '}
                         summary (the {money(charges.diagnostic)} diagnostic is its own charge and is not applied toward
-                        the repair{charges.travel ? `, ${money(charges.travel)} travel fee` : ''}, sales tax, the 12-month
+                        the repair{charges.travel ? `, ${money(charges.travel)} service fee` : ''}, sales tax, the 12-month
                         warranty on parts we supply) and they agreed, including texts about this visit. They can reply
                         STOP to opt out.
                       </span>

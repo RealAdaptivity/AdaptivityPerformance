@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS } from '../services/serviceCatalog';
 import {
   CheckCircle2,
   Copy,
@@ -281,7 +282,7 @@ export const GrowthAdmin: React.FC = () => {
             <div className="space-y-1">
               <p className="text-sm font-bold text-white">Weekly GBP ideas</p>
               <p className="text-xs text-slate-400">
-                Photo + city keyword ({CITY_KEYWORDS}). Tip: “What a $150 diagnostic covers.”
+                Photo + city keyword ({CITY_KEYWORDS}). Tip: “What a ${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit covers.”
               </p>
             </div>
           </div>

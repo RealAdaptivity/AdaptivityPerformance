@@ -1,6 +1,7 @@
 import {
   DIAGNOSTIC_FEE_DOLLARS,
   SERVICE_CATALOG,
+  TRAVEL_FEE_DOLLARS,
   getCatalogById,
   matchCatalogFromLabel,
   type CatalogService,
@@ -16,7 +17,7 @@ export type HoldQuote = {
 };
 
 /**
- * All bookings quote a $150 diagnostic, collected in person.
+ * All bookings quote the diagnostic (DIAGNOSTIC_FEE_DOLLARS), collected in person.
  * The assigned tech sets labor + parts on site and charges through Adaptivity (70/30).
  */
 export function computeServiceQuote(selectedIdsOrTitles: string[]): HoldQuote {
@@ -25,7 +26,7 @@ export function computeServiceQuote(selectedIdsOrTitles: string[]): HoldQuote {
     quotedDollars: DIAGNOSTIC_FEE_DOLLARS,
     mode: 'diagnostic',
     explanation:
-      `$${DIAGNOSTIC_FEE_DOLLARS} diagnostic, paid in person. Your tech inspects on site and sets labor + parts pricing before any repair work.`,
+      `$${DIAGNOSTIC_FEE_DOLLARS} diagnostic + $${TRAVEL_FEE_DOLLARS} service fee ($${DIAGNOSTIC_FEE_DOLLARS + TRAVEL_FEE_DOLLARS} total), paid in person. Your tech inspects on site and sets labor + parts pricing before any repair work.`,
     services,
     catalogSubtotal: DIAGNOSTIC_FEE_DOLLARS,
   };

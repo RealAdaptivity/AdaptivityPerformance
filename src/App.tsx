@@ -17,7 +17,6 @@ const PortalApp = lazy(() => import('./portal/PortalApp').then((m) => ({ default
 // mounts only while open, so the chunk is fetched on the click that needs it.
 const TechRecruitmentModal = lazy(() => import('./components/TechRecruitmentModal').then((m) => ({ default: m.TechRecruitmentModal })));
 const PartnerApplyModal = lazy(() => import('./components/PartnerApplyModal').then((m) => ({ default: m.PartnerApplyModal })));
-const MembershipModal = lazy(() => import('./components/MembershipModal').then((m) => ({ default: m.MembershipModal })));
 const WarrantyModal = lazy(() => import('./components/WarrantyModal').then((m) => ({ default: m.WarrantyModal })));
 const ReferralModal = lazy(() => import('./components/ReferralModal').then((m) => ({ default: m.ReferralModal })));
 const MarketingPage = lazy(() => import('./pages/MarketingPages').then((m) => ({ default: m.MarketingPage })));
@@ -87,10 +86,8 @@ function MainAppContent() {
   const [referralDialog, setReferralDialog] = useState<string | null>(null);
   const [isRecruitmentOpen, setIsRecruitmentOpen] = useState(false);
   const [isPartnerApplyOpen, setIsPartnerApplyOpen] = useState(false);
-  const [isMembershipOpen, setIsMembershipOpen] = useState(false);
   const [isWarrantyOpen, setIsWarrantyOpen] = useState(false);
   const [isReferralOpen, setIsReferralOpen] = useState(false);
-  const [selectedMembershipPlan, setSelectedMembershipPlan] = useState<'basic' | 'vip' | 'fleet'>('vip');
   /* Nothing sets this: the homepage hero took a mobile/shop callback but never
      called it, so it has always been 'mobile'. Kept as state for the pages that
      read it. */
@@ -111,7 +108,6 @@ function MainAppContent() {
       services: 'services',
       contact: 'contact',
       estimator: 'services',
-      membership: 'membership',
       diagnostics: 'diagnostics',
       partners: 'partners',
       area: 'coverage',
@@ -182,16 +178,10 @@ function MainAppContent() {
     bookNow(source);
   };
 
-  const handleOpenMembershipModal = (planId?: 'basic' | 'vip' | 'fleet') => {
-    if (planId) setSelectedMembershipPlan(planId);
-    setIsMembershipOpen(true);
-  };
-
   const pageActions = {
     onOpenBooking: openBooking,
     onOpenRecruitment: () => setIsRecruitmentOpen(true),
     onOpenPartnerApply: () => setIsPartnerApplyOpen(true),
-    onOpenMembership: handleOpenMembershipModal,
     onBookWithEstimate: () => bookNow('estimate'),
     onSelectRecommendedService: () => bookNow('symptom_checker'),
     onBookService: (serviceId: string) => bookNow('service_card', { attribution: { service: serviceId } }),
@@ -208,10 +198,6 @@ function MainAppContent() {
         onOpenBooking={() => openBooking({ source: 'navbar' })}
         onOpenRecruitment={() => setIsRecruitmentOpen(true)}
         onOpenPartnerApply={() => setIsPartnerApplyOpen(true)}
-        onOpenMembership={() => {
-          navigateSite('membership');
-          handleOpenMembershipModal('vip');
-        }}
       />
       )}
 
@@ -283,14 +269,6 @@ function MainAppContent() {
         <PartnerApplyModal
           isOpen={isPartnerApplyOpen}
           onClose={() => setIsPartnerApplyOpen(false)}
-        />
-        )}
-
-        {isMembershipOpen && (
-        <MembershipModal
-          isOpen={isMembershipOpen}
-          onClose={() => setIsMembershipOpen(false)}
-          initialPlanId={selectedMembershipPlan}
         />
         )}
 

@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   CalendarCheck,
   Phone,
-  ShieldCheck,
   UserPlus,
   Building2,
   Menu,
@@ -21,7 +20,6 @@ interface NavbarProps {
   onOpenBooking: () => void;
   onOpenRecruitment: () => void;
   onOpenPartnerApply: () => void;
-  onOpenMembership: () => void;
 }
 
 function MenuSection({ label, children }: { label: string; children: React.ReactNode }) {
@@ -37,7 +35,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenBooking,
   onOpenRecruitment,
   onOpenPartnerApply,
-  onOpenMembership,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -209,16 +206,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                 {moreOpen && (
                   <div className="flex flex-col pb-1">
-                    <SiteLink
-                      to="membership"
-                      onNavigate={() => {
-                        close();
-                        onOpenMembership();
-                      }}
-                      className={`${itemClass} text-blue-300`}
-                    >
-                      <ShieldCheck className="w-4 h-4 text-blue-400" /> VIP Shield
-                    </SiteLink>
                     <SiteLink to="diagnostics" onNavigate={close} className={itemClass}>
                       Symptom Checker
                     </SiteLink>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS } from '../services/serviceCatalog';
 import { Stethoscope, AlertTriangle, Wrench, ArrowRight } from 'lucide-react';
 
 interface DiagnosticAssistantProps {
@@ -45,7 +46,7 @@ const SYMPTOMS: DiagnosticScenario[] = [
     urgency: 'Medium',
     potentialCauses: ['Failing spark plug or ignition coil misfire', 'Dirty mass airflow sensor', 'Vacuum leak or O2 sensor error'],
     recommendedFix: 'Full Computer Diagnostic & Spark Plug / Coil Replacement',
-    estimatedPriceRange: '$150 (Diag) / $180 (Tune-up)',
+    estimatedPriceRange: `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} (Diag) / $180 (Tune-up)`,
   },
   {
     id: 'symph-4',

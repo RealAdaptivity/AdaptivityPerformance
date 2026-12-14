@@ -28,7 +28,7 @@ export const ServiceAreaChecker: React.FC<ServiceAreaCheckerProps> = ({ onBookMo
 
   /* Travel is one flat fee everywhere inside the radius, so every in-area ZIP
      gets the same answer. */
-  const travelFeeLabel = `$${TRAVEL_FEE_DOLLARS} flat travel`;
+  const travelFeeLabel = `$${TRAVEL_FEE_DOLLARS} flat service fee`;
 
   return (
     <section id="area" className="py-20 bg-slate-100 border-t border-slate-200 relative">
@@ -55,13 +55,13 @@ export const ServiceAreaChecker: React.FC<ServiceAreaCheckerProps> = ({ onBookMo
                 <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-blue-500/20 text-blue-700">
                   0 – {SERVICE_RADIUS_MILES} MILES
                 </span>
-                <div className="font-bold text-base text-slate-900 mt-1">One flat travel fee, whole radius</div>
+                <div className="font-bold text-base text-slate-900 mt-1">One flat service fee, whole radius</div>
                 <div className="text-xs text-slate-600">Justin, Northlake, Argyle, Roanoke, Denton, Haslet, Keller, Fort Worth, Grapevine, Southlake, Lewisville, Decatur, Azle and everywhere between</div>
               </div>
               <span className="text-xl font-extrabold text-blue-600 font-heading shrink-0">${TRAVEL_FEE_DOLLARS}</span>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-slate-600">
-              {WEATHER_FEE_NOTE} Members pay no travel or weather fee.
+              {WEATHER_FEE_NOTE}
             </p>
           </div>
 

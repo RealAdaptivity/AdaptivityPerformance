@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BUSINESS_HOURS, SITE_PHONE_DISPLAY, SITE_PHONE_E164, SITE_PHONE_TEL } from '../../site/seo';
-import { DIAGNOSTIC_FEE_DOLLARS } from '../../services/serviceCatalog';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS, TRAVEL_FEE_DOLLARS } from '../../services/serviceCatalog';
 import { CUSTOMER_TECH_LIABILITY_NOTICE } from '../../content/contractorLiability';
 import { fetchGarageVehicles, vehicleLabel } from './garageStorage';
 import type { RebookPrefill } from './CustomerHistoryTab';
@@ -76,7 +76,7 @@ export const CustomerCallToBook: React.FC<Props> = ({ customerId, vehicleId, pre
       <div className="rounded-xl border border-blue-500/30 bg-blue-500/5 px-3 py-2.5 space-y-2">
         <p className="text-[11px] text-blue-200/95 leading-relaxed">
           <strong>How quoting works:</strong> most visits start with a{' '}
-          <strong>${DIAGNOSTIC_FEE_DOLLARS} diagnostic, paid in person</strong>. Your tech inspects on site,
+          <strong>${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit (includes the ${TRAVEL_FEE_DOLLARS} service fee), paid in person</strong>. Your tech inspects on site,
           agrees labor + parts pricing with you, then takes payment in person when the work is done.
         </p>
         <p className="text-[11px] text-slate-400 leading-relaxed">{CUSTOMER_TECH_LIABILITY_NOTICE}</p>

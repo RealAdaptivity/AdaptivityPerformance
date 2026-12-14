@@ -93,7 +93,7 @@ export type VisitCharges = {
   dueAtVisit: number;
 };
 
-/** A mobile visit pays the diagnostic plus the flat travel fee; a drop-off at a
+/** A mobile visit pays the diagnostic plus the flat service fee; a drop-off at a
  *  partner shop has no travel. */
 export function visitCharges(
   locationType: 'mobile' | 'shop',

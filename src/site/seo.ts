@@ -1,6 +1,8 @@
 /** Site SEO helpers — document title, meta, city landings. */
 import { LOCAL_CITIES, LOCAL_HUB, cityPathOf, type LocalCity } from './localSeo';
 import {
+  DIAGNOSTIC_FEE_DOLLARS,
+  DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
   FIRST_RESPONDER_DISCOUNT_NOTE,
   LABOR_RATE_PER_HOUR_DOLLARS,
   PARTS_PICKUP_NOTE,
@@ -135,7 +137,7 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
   faq: {
     title: 'FAQ | Mobile Mechanic Justin & Northlake TX — Adaptivity',
     description:
-      'Travel fees, labor rates, warranty and how mobile repair works — answers for Justin, Northlake, Argyle and Denton customers.',
+      'Service fees, labor rates, warranty and how mobile repair works — answers for Justin, Northlake, Argyle and Denton customers.',
     path: '/faq',
   },
   partners: {
@@ -152,11 +154,6 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
     title: 'Careers | Adaptivity Performance',
     description: 'Technician and partner opportunities with Adaptivity Performance in North Texas.',
     path: '/careers',
-  },
-  membership: {
-    title: 'Membership Plans | Adaptivity Performance',
-    description: 'Priority dispatch and member perks for drivers inside our Justin service radius.',
-    path: '/membership',
   },
   diagnostics: {
     title: 'Diagnostic Assistant | Adaptivity Performance',
@@ -190,7 +187,7 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
   },
   refunds: {
     title: 'Refund & Cancellation Policy | Adaptivity Performance',
-    description: 'Clear refund terms for the $150 diagnostic, 12-month warranties, and customer cancellations.',
+    description: `Clear refund terms for the $${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit, 12-month warranties, and customer cancellations.`,
     path: '/refund-policy',
   },
 };
@@ -226,8 +223,8 @@ export const SITE_FAQS = [
     a: 'Our certified mobile technicians drive directly to your driveway, office parking lot, or roadside location in Justin (76247) and Northlake (76226 / 76262). We bring professional lift jacks, OEM parts, and diagnostic equipment to perform brakes, oil changes, batteries, starters, and diagnostics on-site.',
   },
   {
-    q: 'Are there travel fees for mobile service in Justin or Northlake?',
-    a: `Every mobile visit has one flat $${TRAVEL_FEE_DOLLARS} travel fee — the same in Justin and Northlake (Harvest, Canyon Falls, Pecan Square) as anywhere else inside our ${LOCAL_HUB.radiusMiles}-mile radius. There is no per-mile charge. It is shown when you book and paid in person with the visit. If your tech has to work in rain or severe weather, a $${WEATHER_FEE_DOLLARS} severe weather fee is added, and they tell you before starting. Members pay no travel or weather fee.`,
+    q: 'Are there service fees for mobile service in Justin or Northlake?',
+    a: `Every mobile visit has one flat $${TRAVEL_FEE_DOLLARS} service fee — the same in Justin and Northlake (Harvest, Canyon Falls, Pecan Square) as anywhere else inside our ${LOCAL_HUB.radiusMiles}-mile radius. There is no per-mile charge. It is shown when you book and paid in person with the visit. If your tech has to work in rain or severe weather, a $${WEATHER_FEE_DOLLARS} severe weather fee is added, and they tell you before starting.`,
   },
   {
     q: 'Do you have a first responder or veteran discount?',
@@ -243,7 +240,7 @@ export const SITE_FAQS = [
   },
   {
     q: 'Do you charge a diagnostic fee?',
-    a: 'Yes. A $150 diagnostic fee applies to all vehicle inspections and check engine light scans. It pays for the technician\'s time, testing and equipment, and it is separate from the repair: it is not credited toward the repair, whether or not you go ahead with the work.',
+    a: `Yes. A $${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit (including the $${TRAVEL_FEE_DOLLARS} service fee) applies to all vehicle inspections and check engine light scans. It pays for the technician's time, testing and equipment, and it is separate from the repair: it is not credited toward the repair, whether or not you go ahead with the work.`,
   },
   {
     q: 'Do you offer financing or payment plans?',
@@ -255,11 +252,11 @@ export const SITE_FAQS = [
   },
   {
     q: 'Do I need to pay anything to book an appointment?',
-    a: 'No. Booking takes no card and charges nothing. You pay your technician in person when the work is done, by card, tap or chip on their reader. The $150 diagnostic is paid at the visit and is separate from any repair you approve.',
+    a: `No. Booking takes no card and charges nothing. You pay your technician in person when the work is done, by card, tap or chip on their reader. The $${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit is paid at the visit and is separate from any repair you approve.`,
   },
   {
     q: 'What happens if I need to cancel or reschedule my appointment?',
-    a: 'Nothing is charged when you book, so canceling or rescheduling more than 2 hours before your appointment window costs nothing. Cancellations within 2 hours of the appointment are billed the $150 diagnostic as a late cancellation fee, and so are no-shows without notice.',
+    a: `Nothing is charged when you book, so canceling or rescheduling more than 2 hours before your appointment window costs nothing. Cancellations within 2 hours of the appointment are billed the $${DIAGNOSTIC_FEE_DOLLARS} diagnostic as a late cancellation fee, and so are no-shows without notice.`,
   },
 
   // SERVICES
@@ -389,7 +386,7 @@ export async function shareAdaptivity(opts?: { title?: string; text?: string; ur
   const title = opts?.title || 'Adaptivity Performance';
   const text =
     opts?.text ||
-    `Mobile mechanic for Justin, Northlake & ${LOCAL_HUB.radiusMiles} miles around — book a $150 diagnostic visit. ${SITE_PHONE_DISPLAY}`;
+    `Mobile mechanic for Justin, Northlake & ${LOCAL_HUB.radiusMiles} miles around — book a $${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit. ${SITE_PHONE_DISPLAY}`;
   const url = opts?.url || SITE_ORIGIN;
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {

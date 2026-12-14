@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS } from '../services/serviceCatalog';
 import { navigateSite } from '../site/siteRoute';
 import { applyDocumentSeo, SITE_PHONE_DISPLAY } from '../site/seo';
 import { LOCAL_HUB } from '../site/localSeo';
@@ -65,7 +66,7 @@ export const ReferralLandingPage: React.FC<Props> = ({ onOpenBooking }) => {
         <p className="text-slate-600 text-sm leading-relaxed">
           Book a mobile visit and put this code in the appointment note, and you both earn <strong className="text-slate-900">$25 credit</strong>{' '}
           when your first job is done.
-          $150 diagnostic · labor + parts priced on site.
+          ${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit · labor + parts priced on site.
         </p>
         {valid === false && code && (
           <p className="text-xs text-amber-700">

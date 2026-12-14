@@ -41,7 +41,7 @@ export type CatalogService = {
   duration: string;
   icon: string;
   kind: ServiceKind;
-  /** Always false — all bookings quote the $150 diagnostic; tech sets price on site. */
+  /** Always false — all bookings quote the diagnostic; tech sets price on site. */
   directBook: boolean;
   /** Illustrative labor+parts ballpark (not a final bill). */
   typicalMinDollars?: number;
@@ -51,13 +51,21 @@ export type CatalogService = {
 /** Legacy list (empty): all services use the diagnostic + tech-set pricing. */
 export const DIRECT_BOOK_KINDS: ServiceKind[] = [];
 
-// Standard diagnostic fee, collected in person.
-export const DIAGNOSTIC_FEE_DOLLARS = 150;
+// Standard diagnostic fee, collected in person. With the service fee a
+// mobile diagnostic visit comes to 100 dollars all-in (Dec 2026).
+export const DIAGNOSTIC_FEE_DOLLARS = 80;
 
-/** Flat travel fee on every mobile visit, collected in person with the
- *  diagnostic. The same everywhere inside the dispatch radius; a drop-off at a
- *  partner shop has no travel. */
+/** Flat service fee (the trip out) on every mobile visit, collected in person
+ *  with the diagnostic. The same everywhere inside the dispatch radius; a
+ *  drop-off at a partner shop has none. Named TRAVEL_* in code. */
 export const TRAVEL_FEE_DOLLARS = 20;
+
+/** What a mobile diagnostic visit costs all-in: diagnostic + service fee.
+ *  This is the number the site advertises. */
+export const DIAGNOSTIC_VISIT_TOTAL_DOLLARS = DIAGNOSTIC_FEE_DOLLARS + TRAVEL_FEE_DOLLARS;
+
+/** The all-in diagnostic price as a customer reads it. */
+export const DIAGNOSTIC_VISIT_NOTE = `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit, including the $${TRAVEL_FEE_DOLLARS} service fee`;
 
 /** Severe weather fee: the tech adds it at close-out when the work was done in
  *  rain or severe weather, and tells the customer before starting. Mobile
@@ -91,7 +99,7 @@ export const PARTS_PICKUP_FEE_PERCENT = 10;
 export const PARTS_PICKUP_NOTE = `When your repair needs parts we supply, a parts pickup fee of ${PARTS_PICKUP_FEE_PERCENT}% of the parts cost covers the trip to get them. It is included in your repair quote before any work starts.`;
 
 /** The first responder discount as a customer reads it. */
-export const FIRST_RESPONDER_DISCOUNT_NOTE = `Veterans, police, firefighters, EMTs and paramedics get ${FIRST_RESPONDER_DISCOUNT_PERCENT}% off labor — show your ID to the tech. One discount per visit; not combined with a membership.`;
+export const FIRST_RESPONDER_DISCOUNT_NOTE = `Veterans, police, firefighters, EMTs and paramedics get ${FIRST_RESPONDER_DISCOUNT_PERCENT}% off labor — show your ID to the tech. One discount per visit.`;
 
 function consult(
   id: string,
@@ -106,7 +114,7 @@ function consult(
   return {
     id,
     title,
-    description: description.replace('$150', `$${DIAGNOSTIC_FEE_DOLLARS}`),
+    description: description.replace('$150', `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS}`),
     price: DIAGNOSTIC_FEE_DOLLARS,
     duration,
     icon,
@@ -128,14 +136,15 @@ export const SERVICE_CATALOG: CatalogService[] = [
     id: 'diagnostic',
     title: 'Mobile Diagnostic Visit',
     description:
-      `$${DIAGNOSTIC_FEE_DOLLARS} diagnostic, paid in person. Tech inspects on site and sets labor + parts pricing before any repair work.`,
+      `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit (includes the $${TRAVEL_FEE_DOLLARS} service fee), paid in person. Tech inspects on site and sets labor + parts pricing before any repair work.`,
     price: DIAGNOSTIC_FEE_DOLLARS,
     duration: '45–60 mins',
     icon: '🔍',
     kind: 'diagnostic',
     directBook: false,
-    typicalMinDollars: DIAGNOSTIC_FEE_DOLLARS,
-    typicalMaxDollars: DIAGNOSTIC_FEE_DOLLARS,
+    // Shown to customers all-in: diagnostic + service fee.
+    typicalMinDollars: DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
+    typicalMaxDollars: DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
   },
   {
     id: 'oil_change',

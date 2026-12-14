@@ -153,7 +153,7 @@ export const CareersPage: React.FC<Props> = ({ onOpenRecruitment, onOpenPartnerA
                 Customer support
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Help drivers with bookings, quotes, Pay in 4 / 8 questions, memberships, and job status.
+                Help drivers with bookings, quotes, Pay in 4 / 8 questions, and job status.
                 You’ll be the calm voice when someone’s car won’t start and they need clear next steps.
               </p>
               <ul className="text-xs text-slate-700 space-y-1.5 pt-1">

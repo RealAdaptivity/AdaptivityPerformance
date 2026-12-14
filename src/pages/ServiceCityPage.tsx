@@ -1,4 +1,5 @@
 import React from 'react';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS } from '../services/serviceCatalog';
 import {
   CheckCircle2,
   Clock,
@@ -190,7 +191,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
             Ready for {service.shortName.toLowerCase()} in {city.city}?
           </h2>
           <p className="text-sm text-slate-700 max-w-lg mx-auto">
-            Book the $150 diagnostic visit online and we&rsquo;ll be in your driveway in about {city.driveMinutes} minutes
+            Book the ${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit online and we&rsquo;ll be in your driveway in about {city.driveMinutes} minutes
             of drive time. The diagnostic comes straight off the repair.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">

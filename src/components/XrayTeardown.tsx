@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { CalendarCheck } from 'lucide-react';
-import { BOOKABLE_SERVICE_CATALOG, DIAGNOSTIC_FEE_DOLLARS } from '../services/serviceCatalog';
+import { BOOKABLE_SERVICE_CATALOG, DIAGNOSTIC_VISIT_TOTAL_DOLLARS } from '../services/serviceCatalog';
 import type { BookingPrefill } from '../site/homeContent';
 
 type Props = {
@@ -43,7 +43,7 @@ const PARTS: Part[] = [
 ];
 
 function priceFor(serviceId: string): string {
-  if (serviceId === 'diagnostic') return `$${DIAGNOSTIC_FEE_DOLLARS}`;
+  if (serviceId === 'diagnostic') return `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS}`;
   const s = BOOKABLE_SERVICE_CATALOG.find((x) => x.id === serviceId);
   if (s?.typicalMinDollars != null) return `From $${s.typicalMinDollars}`;
   return 'Priced on site';
@@ -140,7 +140,7 @@ export const XrayTeardown: React.FC<Props> = ({ onBook }) => {
               onClick={() => onBook({}, 'xray_teardown')}
               className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl bg-brand px-7 text-base font-bold text-white hover:brightness-110"
             >
-              <CalendarCheck className="h-5 w-5" aria-hidden="true" /> Book now · Diagnostics ${DIAGNOSTIC_FEE_DOLLARS}
+              <CalendarCheck className="h-5 w-5" aria-hidden="true" /> Book now · Diagnostics ${DIAGNOSTIC_VISIT_TOTAL_DOLLARS}
             </button>
           </div>
         </div>

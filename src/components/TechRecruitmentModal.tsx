@@ -575,7 +575,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     <p className="text-[11px] text-slate-700">
                       Customers pay at the vehicle when the job is done (card or tap on Square, cash, or Zelle), and every payment is
                       reported to dispatch when the job is done. You keep {TECH_LABOR_SHARE_PERCENT}% of the diagnostic and
-                      labor, plus the travel fee, the parts pickup fee and any parts you bought, in full. Tips are yours. No side deals
+                      labor, plus the service fee, the parts pickup fee and any parts you bought, in full. Tips are yours. No side deals
                       with Adaptivity customers.
                     </p>
                   </div>

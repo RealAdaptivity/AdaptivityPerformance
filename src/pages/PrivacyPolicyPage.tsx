@@ -48,7 +48,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                 <li>Vehicle VIN, year, make, model, and mileage</li>
                 <li>Service address (home / workplace driveway)</li>
                 <li>Payment is taken in person on a card reader — card details never reach our website or servers</li>
-                <li>Referral codes and membership plan selections</li>
+                <li>Referral codes</li>
                 <li>Notes or messages submitted through booking forms</li>
               </ul>
             </div>
