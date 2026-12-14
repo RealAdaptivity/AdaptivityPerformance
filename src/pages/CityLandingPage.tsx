@@ -100,7 +100,7 @@ export const CityLandingPage: React.FC<Props> = ({ city, onOpenBooking }) => {
           {[
             [ShieldCheck, '12 mo / 12k warranty', 'Parts and labor, in writing'],
             [Truck, 'Driveway dispatch', `We come to ${city.city} — no drop-off`],
-            [CheckCircle2, 'Priced before we start', `The $${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit comes off the repair`],
+            [CheckCircle2, 'Priced before we start', `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit, then you approve the repair price`],
           ].map(([Icon, title, sub]) => {
             const I = Icon as typeof ShieldCheck;
             return (
@@ -162,7 +162,7 @@ export const CityLandingPage: React.FC<Props> = ({ city, onOpenBooking }) => {
           </h2>
           <p className="text-sm text-slate-700 max-w-lg mx-auto">
             {city.city} is {city.distanceMiles} miles from the Justin hub — roughly {city.driveMinutes} minutes.
-            Book the ${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit online and it comes straight off the repair.
+            Book the ${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit online, and any repair is priced before we start.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button

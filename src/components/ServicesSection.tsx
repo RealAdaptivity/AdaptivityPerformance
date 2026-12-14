@@ -55,7 +55,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenBooking,
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
             Select a service below to view transparent pricing and schedule your mobile mechanic. 
-            All jobs are backed by our 12-month nationwide warranty.
+            All jobs are backed by our 12-month / 12,000-mile warranty.
           </p>
           <button
             type="button"

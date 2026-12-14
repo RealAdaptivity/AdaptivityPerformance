@@ -54,7 +54,7 @@ export const RefundPolicyPage: React.FC = () => {
             </div>
             <h3 className="font-bold text-slate-900 text-base">12-Mo / 12k-Mi Warranty</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              All qualifying parts and labor are backed by our 12-Month / 12,000-Mile Nationwide Peace-of-Mind Warranty.
+              All qualifying parts and labor are backed by our 12-Month / 12,000-Mile Warranty.
             </p>
           </div>
 

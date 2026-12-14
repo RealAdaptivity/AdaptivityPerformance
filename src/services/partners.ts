@@ -53,7 +53,9 @@ export async function fetchApprovedPartners(): Promise<PartnerLocation[]> {
     )
     .eq('status', 'approved')
     .eq('host_jobs', true)
-    .order('is_adaptivity_owned', { ascending: false })
+    // Adaptivity is mobile only (Dec 2026): its own garage is not offered as a
+    // drop-off location, so only third-party partner shops are listed.
+    .eq('is_adaptivity_owned', false)
     .order('business_name', { ascending: true });
 
   if (error) throw error;

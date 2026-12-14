@@ -122,7 +122,9 @@ function consult(
   return {
     id,
     title,
-    description: description.replace('$150', `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS}`),
+    // The price is shown on every card, so the old "$150 on-site inspection."
+    // lead sentence is dropped rather than repeated on every service.
+    description: description.replace(/^\$150 [^.]*\.\s*/, ''),
     price: DIAGNOSTIC_FEE_DOLLARS,
     duration,
     icon,

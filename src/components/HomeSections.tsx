@@ -19,7 +19,6 @@ import {
 } from '../services/serviceCatalog';
 import {
   featuredServices,
-  servicePriceLabel,
   townsForDisplay,
   type BookingPrefill,
 } from '../site/homeContent';
@@ -75,7 +74,7 @@ export const PriceBand: React.FC = () => (
         <p className="font-heading text-4xl font-bold tracking-[-0.04em] text-slate-900">You</p>
         <h3 className="mt-2.5 text-[17px] font-bold text-slate-900">decide before we start</h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Nothing is done to the vehicle without your say-so, and you get an itemised invoice for
+          Nothing is done to the vehicle without your say-so, and you get an itemized invoice for
           what was.
         </p>
       </div>
@@ -113,7 +112,7 @@ export const ServicesGrid: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
             <span className="mt-4 text-base font-bold leading-snug text-slate-900">{service.title}</span>
             <span className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-600">{service.description}</span>
             <span className="mt-4 flex items-center justify-between gap-2">
-              <span className="text-[13px] font-bold text-blue-600">{servicePriceLabel({ ...service, price: service.price + TRAVEL_FEE_DOLLARS })}</span>
+              <span className="text-[13px] font-bold text-blue-600">{service.kind === 'diagnostic' ? FEE : service.typicalMinDollars != null ? `From $${service.typicalMinDollars}` : 'Priced on site'}</span>
               <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-slate-600 group-hover:text-slate-900">
                 Book now <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
@@ -206,7 +205,7 @@ export const HowItWorks: React.FC = () => (
           <span className="font-heading text-[13px] font-bold tracking-[0.1em] text-slate-600">STEP 03</span>
           <h3 className="mt-3 text-xl font-bold text-slate-900">Fixed where it sits</h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            You approve the price before a single bolt is turned, and get an itemised invoice when
+            You approve the price before a single bolt is turned, and get an itemized invoice when
             it’s done.
           </p>
         </li>

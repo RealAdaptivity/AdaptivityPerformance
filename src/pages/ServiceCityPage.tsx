@@ -192,7 +192,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
           </h2>
           <p className="text-sm text-slate-700 max-w-lg mx-auto">
             Book the ${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit online and we&rsquo;ll be in your driveway in about {city.driveMinutes} minutes
-            of drive time. The diagnostic comes straight off the repair.
+            of drive time. Any repair is priced before we start, and you decide whether to go ahead.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button

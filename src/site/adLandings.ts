@@ -54,7 +54,7 @@ export const AD_LANDINGS: AdLanding[] = [
     headline: 'Check engine light, actually diagnosed',
     subhead:
       'Not a free parts-store code read. We pull live data and run the manufacturer test procedure for the stored code, so you replace the part that failed instead of guessing.',
-    offer: `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic — applied in full to the repair`,
+    offer: `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic — any repair priced before we start`,
     bullets: [
       'Full OBD-II scan with freeze-frame and live sensor data',
       'Manufacturer test procedure for your specific code',
