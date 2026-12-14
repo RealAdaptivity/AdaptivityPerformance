@@ -311,19 +311,19 @@ html {
   --dy: 22;
 }
 .xp-trans {
-  --dx: -22;
+  --dx: 22;
   --dy: -30;
 }
 .xp-pan {
-  --dx: 30;
+  --dx: -30;
   --dy: 32;
 }
 .xp-engine {
-  --dx: 38;
+  --dx: -38;
   --dy: -58;
 }
 .xp-intake {
-  --dx: 22;
+  --dx: -22;
   --dy: -92;
 }
 .xp-ecu {
@@ -331,7 +331,7 @@ html {
   --dy: -70;
 }
 .xp-battery {
-  --dx: -6;
+  --dx: 10;
   --dy: -100;
 }
 .xp-coil {
