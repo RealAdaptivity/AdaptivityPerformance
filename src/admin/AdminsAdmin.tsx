@@ -96,12 +96,12 @@ export const AdminsAdmin: React.FC<{ currentAdminId: string }> = ({ currentAdmin
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="their@email.com"
-            className="min-h-[44px] flex-1 rounded-xl border border-white/10 bg-[#0b0c10] px-3.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50"
+            className="min-h-[44px] flex-1 rounded-xl border border-white/10 bg-[#0b0c10] px-3.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
           />
           <button
             type="submit"
             disabled={!email.trim() || busy !== null}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 text-sm font-bold text-white hover:bg-orange-600 disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-blue-500 px-5 text-sm font-bold text-white hover:bg-blue-600 disabled:opacity-50"
           >
             {busy === 'add' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Shield className="h-4 w-4" aria-hidden="true" />}
             Make admin

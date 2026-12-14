@@ -138,7 +138,7 @@ export const PnLDashboard: React.FC = () => {
           { label: 'Money in', value: money(money30.totalInCents), tone: 'text-emerald-400' },
           { label: 'Walk-in & quote receipts', value: money(money30.receiptsCents), tone: 'text-emerald-300' },
           { label: 'Paid to techs', value: money(money30.techPayoutCents), tone: 'text-sky-300' },
-          { label: 'Kept, before expenses', value: money(money30.keptCents), tone: 'text-orange-400' },
+          { label: 'Kept, before expenses', value: money(money30.keptCents), tone: 'text-blue-400' },
         ].map((card) => (
           <div key={card.label} className="rounded-2xl border border-white/10 bg-[#12141c] p-4 space-y-1">
             <p className="text-[10px] uppercase font-bold text-slate-500">{card.label}</p>
@@ -233,7 +233,7 @@ export const PnLDashboard: React.FC = () => {
                 className="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-white/10 bg-[#0b0c10] text-slate-300"
               >
                 {status.replace('_', ' ')}{' '}
-                <span className="text-orange-400">{n}</span>
+                <span className="text-blue-400">{n}</span>
               </span>
             ))}
           </div>

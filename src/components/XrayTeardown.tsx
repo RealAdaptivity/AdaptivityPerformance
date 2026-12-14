@@ -138,7 +138,7 @@ export const XrayTeardown: React.FC<Props> = ({ onBook }) => {
             <button
               type="button"
               onClick={() => onBook({}, 'xray_teardown')}
-              className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl bg-brand px-7 text-base font-bold text-[#0b0c10] hover:brightness-110"
+              className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl bg-brand px-7 text-base font-bold text-white hover:brightness-110"
             >
               <CalendarCheck className="h-5 w-5" aria-hidden="true" /> Book now · Diagnostics ${DIAGNOSTIC_FEE_DOLLARS}
             </button>
@@ -177,7 +177,7 @@ export const XrayTeardown: React.FC<Props> = ({ onBook }) => {
 };
 
 /* ---------- Drawing. 640 × 220 car on a 0,-40 → 640,260 canvas. ----------
-   An orange hot-hatch liftback facing right, in the spirit of a Type R
+   A blue hot-hatch liftback facing right, in the spirit of a Type R
    (no maker badges): wheels at x 164 and 486, centred on y 168, 44 units
    across the tyre; the ground is y 212. */
 
@@ -242,11 +242,11 @@ const PaintedCar: React.FC = () => (
   <>
     <defs>
       <linearGradient id="xr-body" x1="0" y1="48" x2="0" y2="194" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="#ffc08a" />
-        <stop offset="0.25" stopColor="#ff8a2a" />
-        <stop offset="0.5" stopColor="#fd6a02" />
-        <stop offset="0.8" stopColor="#d45200" />
-        <stop offset="1" stopColor="#7a2e00" />
+        <stop offset="0" stopColor="#bcd8ff" />
+        <stop offset="0.25" stopColor="#5c9dff" />
+        <stop offset="0.5" stopColor="#2f7bff" />
+        <stop offset="0.8" stopColor="#1d4ed8" />
+        <stop offset="1" stopColor="#0b2a6e" />
       </linearGradient>
       <linearGradient id="xr-sheen" x1="0" y1="0" x2="1" y2="0">
         <stop offset="0" stopColor="#000" stopOpacity="0.28" />
@@ -282,10 +282,10 @@ const PaintedCar: React.FC = () => (
     <path d={BODY} fill="url(#xr-sheen)" />
     {/* Lower door sculpt. */}
     <path d="M440 168C380 158 300 154 220 160L212 184H440Z" fill="#000" opacity="0.13" />
-    <path d="M440 168C380 158 300 154 220 160" fill="none" stroke="#ffb878" strokeWidth="1.2" opacity="0.45" />
+    <path d="M440 168C380 158 300 154 220 160" fill="none" stroke="#a8c9ff" strokeWidth="1.2" opacity="0.45" />
     {/* Sharp shoulder line and its shadow. */}
-    <path d={SHOULDER} fill="none" stroke="#ffd2a6" strokeWidth="1.6" opacity="0.75" />
-    <path d={SHOULDER} transform="translate(0 3)" fill="none" stroke="#8a3400" strokeWidth="1.6" opacity="0.35" />
+    <path d={SHOULDER} fill="none" stroke="#d2e4ff" strokeWidth="1.6" opacity="0.75" />
+    <path d={SHOULDER} transform="translate(0 3)" fill="none" stroke="#0f2f7a" strokeWidth="1.6" opacity="0.35" />
 
     {/* Glass and pillars. */}
     <path d={GREENHOUSE} fill="#0b0c10" />
@@ -296,7 +296,7 @@ const PaintedCar: React.FC = () => (
     <path d="M316 110L300 66H310L328 110Z" fill="#fff" opacity="0.07" />
 
     {/* Doors, handles, mirror, fender vent. */}
-    <path d={SEAMS} fill="none" stroke="#6e2a00" strokeWidth="1.4" opacity="0.6" />
+    <path d={SEAMS} fill="none" stroke="#0c2560" strokeWidth="1.4" opacity="0.6" />
     <rect x="218" y="121" width="26" height="4.5" rx="2.25" fill="#5a2200" />
     <rect x="316" y="121" width="26" height="4.5" rx="2.25" fill="#5a2200" />
     <path d="M400 106C404 97 418 95 428 100L424 110H402Z" fill="url(#xr-body)" stroke="#0b0c10" strokeWidth="1.2" />
@@ -307,8 +307,8 @@ const PaintedCar: React.FC = () => (
     {ARCHES.map((d) => (
       <path key={d} d={d} fill="url(#xr-arch)" />
     ))}
-    <path d={FLARES} fill="none" stroke="#ffb070" strokeWidth="1.6" opacity="0.55" />
-    <path d={FLARES} transform="translate(0 -3)" fill="none" stroke="#8a3400" strokeWidth="1.4" opacity="0.35" />
+    <path d={FLARES} fill="none" stroke="#9cc2ff" strokeWidth="1.6" opacity="0.55" />
+    <path d={FLARES} transform="translate(0 -3)" fill="none" stroke="#0f2f7a" strokeWidth="1.4" opacity="0.35" />
 
     {/* Black side skirt with a red pinstripe, and the name on the doors. */}
     <path d="M206 184H444V194H206Z" fill="#0b0c10" />

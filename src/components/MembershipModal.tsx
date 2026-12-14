@@ -132,7 +132,7 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
               <div className="pt-4">
                 <button
                   onClick={onClose}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 text-white font-bold text-xs shadow-lg shadow-orange-500/20"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-500 to-blue-700 text-white font-bold text-xs shadow-lg shadow-blue-500/20"
                 >
                   Back to the site
                 </button>
@@ -149,7 +149,7 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
                       type="button"
                       onClick={() => setBillingCycle('monthly')}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                        billingCycle === 'monthly' ? 'bg-orange-500 text-white shadow' : 'text-slate-600 hover:text-slate-900'
+                        billingCycle === 'monthly' ? 'bg-blue-500 text-white shadow' : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       Monthly Billing
@@ -158,7 +158,7 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
                       type="button"
                       onClick={() => setBillingCycle('annual')}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
-                        billingCycle === 'annual' ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow' : 'text-slate-600 hover:text-slate-900'
+                        billingCycle === 'annual' ? 'bg-gradient-to-r from-sky-500 to-blue-500 text-white shadow' : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       <span>Annual Billing</span>
@@ -218,7 +218,7 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
                       : 'bg-slate-50 border-slate-200 hover:border-slate-300'
                   }`}
                 >
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-extrabold uppercase px-3 py-0.5 rounded-full shadow">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-sky-500 to-blue-500 text-white text-[10px] font-extrabold uppercase px-3 py-0.5 rounded-full shadow">
                     Most Popular
                   </div>
 
@@ -242,7 +242,7 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
                   </div>
                   <div className="pt-4">
                     <span className={`w-full block text-center text-xs font-bold py-2 rounded-xl ${
-                      selectedPlan === 'vip' ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-lg' : 'border border-slate-200 text-slate-600'
+                      selectedPlan === 'vip' ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg' : 'border border-slate-200 text-slate-600'
                     }`}>
                       {selectedPlan === 'vip' ? '✓ Selected VIP Plan' : 'Choose Performance VIP'}
                     </span>
@@ -288,7 +288,7 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <h4 className="font-heading font-extrabold text-sm text-slate-900 flex items-center gap-2">
-                      <Sliders className="w-4 h-4 text-orange-600" />
+                      <Sliders className="w-4 h-4 text-blue-600" />
                       Interactive Member Savings Calculator
                     </h4>
                     <p className="text-xs text-slate-600">Estimate how much Adaptivity Shield saves you each year based on your service frequency.</p>
@@ -311,7 +311,7 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
                     max={6}
                     value={annualVisits}
                     onChange={e => setAnnualVisits(parseInt(e.target.value))}
-                    className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-orange-500"
+                    className="w-full h-2 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-blue-500"
                   />
                   <div className="flex justify-between text-[10px] text-slate-500">
                     <span>1 visit (Minimal)</span>
@@ -391,7 +391,7 @@ export const MembershipModal: React.FC<MembershipModalProps> = ({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="disabled:opacity-60 px-7 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-black text-xs shadow-lg shadow-amber-500/25 flex items-center space-x-2"
+                    className="disabled:opacity-60 px-7 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-amber-600 hover:to-blue-700 text-white font-black text-xs shadow-lg shadow-amber-500/25 flex items-center space-x-2"
                   >
                     <Zap className="w-4 h-4 fill-white" />
                     <span>{submitting ? 'Sending…' : 'Request Adaptivity Shield enrollment'}</span>

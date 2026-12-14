@@ -78,7 +78,7 @@ export function buildWeeklyEarningsHtml(rows: WeeklyPayoutLine[]): string {
     <tbody>${bodyRows}</tbody>
   </table>
   <p class="total">Total tech share: $${total.toFixed(2)}</p>
-  <p style="text-align:center;margin:18px 0 28px" class="no-print"><button type="button" onclick="window.print()" style="appearance:none;border:0;cursor:pointer;font:inherit;background:#ea580c;color:#fff;font-weight:700;font-size:13px;padding:11px 22px;border-radius:10px">Print / Save as PDF</button><br/><span style="color:#94a3b8;font-size:11px">If the print dialog did not open automatically, tap the button above.</span></p>
+  <p style="text-align:center;margin:18px 0 28px" class="no-print"><button type="button" onclick="window.print()" style="appearance:none;border:0;cursor:pointer;font:inherit;background:#2563eb;color:#fff;font-weight:700;font-size:13px;padding:11px 22px;border-radius:10px">Print / Save as PDF</button><br/><span style="color:#94a3b8;font-size:11px">If the print dialog did not open automatically, tap the button above.</span></p>
 </body></html>`;
 }
 

@@ -140,7 +140,7 @@ export const CustomerSettingsTab: React.FC<Props> = ({ profile, onSignOut }) => 
         <button
           type="button"
           onClick={() => void saveProfile()}
-          className="w-full py-3 bg-orange-500 rounded-xl text-xs font-bold text-white"
+          className="w-full py-3 bg-blue-500 rounded-xl text-xs font-bold text-white"
         >
           {saved ? 'Saved ✓' : 'Save profile'}
         </button>
@@ -153,7 +153,7 @@ export const CustomerSettingsTab: React.FC<Props> = ({ profile, onSignOut }) => 
         </p>
         {referralCode ? (
           <>
-            <p className="font-mono text-lg text-orange-400 font-bold tracking-wider">{referralCode}</p>
+            <p className="font-mono text-lg text-blue-400 font-bold tracking-wider">{referralCode}</p>
             <p className="text-xs text-emerald-400">
               Credit balance: ${(creditCents / 100).toFixed(2)}
             </p>
@@ -168,7 +168,7 @@ export const CustomerSettingsTab: React.FC<Props> = ({ profile, onSignOut }) => 
               <button
                 type="button"
                 onClick={() => void shareReferral()}
-                className="flex-1 py-2.5 bg-orange-500/20 border border-orange-500/40 text-orange-300 rounded-xl text-xs font-bold"
+                className="flex-1 py-2.5 bg-blue-500/20 border border-blue-500/40 text-blue-300 rounded-xl text-xs font-bold"
               >
                 Share
               </button>
@@ -212,7 +212,7 @@ export const CustomerSettingsTab: React.FC<Props> = ({ profile, onSignOut }) => 
           type="button"
           disabled={pwBusy}
           onClick={() => void changePassword()}
-          className="w-full py-3 border border-orange-500/40 text-orange-300 rounded-xl text-xs font-bold disabled:opacity-60"
+          className="w-full py-3 border border-blue-500/40 text-blue-300 rounded-xl text-xs font-bold disabled:opacity-60"
         >
           {pwBusy ? 'Updating…' : 'Update password'}
         </button>

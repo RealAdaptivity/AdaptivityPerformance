@@ -37,7 +37,7 @@ export const AdLandingPage: React.FC<Props> = ({ landing, onOpenBooking }) => {
           <a
             href={SITE_PHONE_TEL}
             onClick={() => call('ad_header')}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-orange-400 hover:text-orange-300"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-400 hover:text-blue-300"
           >
             <Phone className="w-4 h-4" />
             {SITE_PHONE_DISPLAY}
@@ -50,8 +50,8 @@ export const AdLandingPage: React.FC<Props> = ({ landing, onOpenBooking }) => {
           <h1 className="font-heading text-3xl sm:text-4xl font-black leading-tight">{landing.headline}</h1>
           <p className="text-slate-700 text-sm sm:text-base leading-relaxed">{landing.subhead}</p>
 
-          <div className="rounded-2xl border border-orange-500/30 bg-orange-500/10 px-5 py-4">
-            <p className="text-xs uppercase tracking-wider font-bold text-orange-600">Your price</p>
+          <div className="rounded-2xl border border-blue-500/30 bg-blue-500/10 px-5 py-4">
+            <p className="text-xs uppercase tracking-wider font-bold text-blue-600">Your price</p>
             <p className="font-heading text-xl font-black text-slate-900 mt-1">{landing.offer}</p>
           </div>
 
@@ -59,7 +59,7 @@ export const AdLandingPage: React.FC<Props> = ({ landing, onOpenBooking }) => {
             <button
               type="button"
               onClick={() => book('ad_hero')}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/25 transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-sm font-bold shadow-lg shadow-blue-500/25 transition-colors"
             >
               <CalendarCheck className="w-4 h-4" />
               Book online
@@ -84,7 +84,7 @@ export const AdLandingPage: React.FC<Props> = ({ landing, onOpenBooking }) => {
           <ul className="space-y-2.5">
             {landing.bullets.map((b) => (
               <li key={b} className="flex items-start gap-2.5 text-sm text-slate-700">
-                <CheckCircle2 className="w-4 h-4 text-orange-600 mt-0.5 flex-shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
                 {b}
               </li>
             ))}
@@ -100,7 +100,7 @@ export const AdLandingPage: React.FC<Props> = ({ landing, onOpenBooking }) => {
             const I = Icon as typeof ShieldCheck;
             return (
               <div key={title as string} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                <I className="w-4 h-4 text-orange-600" />
+                <I className="w-4 h-4 text-blue-600" />
                 <p className="font-bold text-slate-900">{title as string}</p>
                 <p className="text-slate-600">{sub as string}</p>
               </div>
@@ -108,14 +108,14 @@ export const AdLandingPage: React.FC<Props> = ({ landing, onOpenBooking }) => {
           })}
         </section>
 
-        <section className="rounded-3xl border border-orange-500/30 bg-gradient-to-b from-orange-500/10 to-transparent p-6 sm:p-8 text-center space-y-4">
+        <section className="rounded-3xl border border-blue-500/30 bg-gradient-to-b from-blue-500/10 to-transparent p-6 sm:p-8 text-center space-y-4">
           <h2 className="font-heading text-2xl font-black text-slate-900">{landing.ctaLabel}</h2>
           <p className="text-sm text-slate-700">{landing.offer}.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
               type="button"
               onClick={() => book('ad_footer')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/25 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-sm font-bold shadow-lg shadow-blue-500/25 transition-colors"
             >
               <CalendarCheck className="w-4 h-4" />
               Book online

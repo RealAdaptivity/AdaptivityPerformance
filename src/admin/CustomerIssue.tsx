@@ -51,7 +51,7 @@ export const CustomerIssue: React.FC<{ issue?: string | null; mediaPaths?: strin
                   href={m.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-20 w-20 items-center justify-center rounded-lg border border-white/10 text-[11px] font-bold text-orange-300"
+                  className="flex h-20 w-20 items-center justify-center rounded-lg border border-white/10 text-[11px] font-bold text-blue-300"
                 >
                   Video
                 </a>

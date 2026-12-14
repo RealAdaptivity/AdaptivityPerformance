@@ -39,14 +39,14 @@ export const SEOContentBlock: React.FC = () => {
     <section className="py-20 bg-white border-t border-slate-200 relative">
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="bg-slate-50 p-8 rounded-3xl border border-slate-200 mb-16 space-y-6">
-          <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20 w-fit">
+          <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20 w-fit">
             <MapPin className="w-3.5 h-3.5" />
             <span>Mobile Performance Tuning &amp; Auto Repair in Justin &amp; Northlake, TX</span>
           </div>
 
           <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900">
             Justin & Northlake’s Premier{' '}
-            <span className="text-orange-500">Mobile Mechanic & Performance Hub</span>
+            <span className="text-blue-500">Mobile Mechanic & Performance Hub</span>
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-slate-700 leading-relaxed">
@@ -65,22 +65,22 @@ export const SEOContentBlock: React.FC = () => {
               <strong className="text-slate-900">{LABOR_RATE_LABEL} labor rate</strong> (${EUROPEAN_LABOR_RATE_PER_HOUR_DOLLARS}/hr on
               European vehicles, ${DIESEL_LABOR_RATE_PER_HOUR_DOLLARS}/hr on diesels) with zero hidden fees and
               back every job with a 12-month warranty. Call{' '}
-              <strong className="text-orange-600 font-bold">{SITE_PHONE_DISPLAY}</strong> today.
+              <strong className="text-blue-600 font-bold">{SITE_PHONE_DISPLAY}</strong> today.
             </p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200 text-xs text-slate-700 font-semibold">
             <div className="flex items-center space-x-1.5">
-              <CheckCircle2 className="w-4 h-4 text-orange-600" /> <span>Justin 76247</span>
+              <CheckCircle2 className="w-4 h-4 text-blue-600" /> <span>Justin 76247</span>
             </div>
             <div className="flex items-center space-x-1.5">
-              <CheckCircle2 className="w-4 h-4 text-orange-600" /> <span>Northlake 76226</span>
+              <CheckCircle2 className="w-4 h-4 text-blue-600" /> <span>Northlake 76226</span>
             </div>
             <div className="flex items-center space-x-1.5">
-              <CheckCircle2 className="w-4 h-4 text-orange-600" /> <span>Argyle 76227</span>
+              <CheckCircle2 className="w-4 h-4 text-blue-600" /> <span>Argyle 76227</span>
             </div>
             <div className="flex items-center space-x-1.5">
-              <CheckCircle2 className="w-4 h-4 text-orange-600" /> <span>Haslet 76052</span>
+              <CheckCircle2 className="w-4 h-4 text-blue-600" /> <span>Haslet 76052</span>
             </div>
           </div>
         </div>
@@ -104,11 +104,11 @@ export const SEOContentBlock: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between font-bold text-sm text-slate-900 hover:text-orange-600 transition-colors"
+                    className="w-full p-5 text-left flex items-center justify-between font-bold text-sm text-slate-900 hover:text-blue-600 transition-colors"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-orange-600 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                      className={`w-4 h-4 text-blue-600 transition-transform ${isOpen ? 'rotate-180' : ''}`}
                     />
                   </button>
                   {isOpen && (

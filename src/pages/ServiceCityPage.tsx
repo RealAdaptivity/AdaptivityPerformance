@@ -47,11 +47,11 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
       <div className="container mx-auto px-4 max-w-4xl py-14 space-y-12">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex flex-wrap items-center gap-1.5">
-          <LocalLink href="/" className="hover:text-orange-600">
+          <LocalLink href="/" className="hover:text-blue-600">
             Home
           </LocalLink>
           <span aria-hidden>/</span>
-          <LocalLink href={cityPathOf(city.slug)} className="hover:text-orange-600">
+          <LocalLink href={cityPathOf(city.slug)} className="hover:text-blue-600">
             {city.city}
           </LocalLink>
           <span aria-hidden>/</span>
@@ -60,12 +60,12 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
 
         {/* Hero */}
         <header className="space-y-5">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-500/10 border border-orange-500/30 px-3 py-1.5 rounded-full">
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-500/10 border border-blue-500/30 px-3 py-1.5 rounded-full">
             <MapPin className="w-3.5 h-3.5" />
             {city.city}, TX · {city.distanceMiles} mi from the Justin hub
           </span>
           <h1 className="font-heading text-3xl sm:text-4xl font-black text-slate-900 leading-tight">
-            {service.name} in <span className="text-orange-500">{city.city}, TX</span>
+            {service.name} in <span className="text-blue-500">{city.city}, TX</span>
           </h1>
           <p className="text-slate-700 text-sm sm:text-base leading-relaxed">{service.blurb}</p>
 
@@ -80,14 +80,14 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
               <dt className="text-slate-600">Time on site</dt>
               <dd className="font-heading text-lg font-bold text-slate-900 mt-0.5 flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-orange-600" />
+                <Clock className="w-4 h-4 text-blue-600" />
                 {service.durationLabel}
               </dd>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 col-span-2 sm:col-span-1">
               <dt className="text-slate-600">Drive time to you</dt>
               <dd className="font-heading text-lg font-bold text-slate-900 mt-0.5 flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-orange-600" />~{city.driveMinutes} min
+                <Truck className="w-4 h-4 text-blue-600" />~{city.driveMinutes} min
               </dd>
             </div>
           </dl>
@@ -96,7 +96,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
             <button
               type="button"
               onClick={() => book()}
-              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-4 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-sm font-bold shadow-lg shadow-blue-500/20 transition-colors"
             >
               <CalendarCheck className="w-4 h-4" />
               Book online
@@ -116,7 +116,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
             const I = Icon as typeof ShieldCheck;
             return (
               <div key={title as string} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1">
-                <I className="w-4 h-4 text-orange-600" />
+                <I className="w-4 h-4 text-blue-600" />
                 <p className="font-bold text-slate-900">{title as string}</p>
                 <p className="text-slate-600">{sub as string}</p>
               </div>
@@ -135,7 +135,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
                 key={symptom}
                 className="flex items-start gap-2.5 text-sm text-slate-700 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3"
               >
-                <CheckCircle2 className="w-4 h-4 text-orange-600 mt-0.5 flex-shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 flex-shrink-0" />
                 {symptom}
               </li>
             ))}
@@ -155,7 +155,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
               </li>
             ))}
           </ul>
-          <div className="rounded-2xl border border-orange-500/25 bg-orange-500/5 p-5 text-sm text-slate-700 leading-relaxed">
+          <div className="rounded-2xl border border-blue-500/25 bg-blue-500/5 p-5 text-sm text-slate-700 leading-relaxed">
             {city.blurb} We work {city.neighborhoods}, and every {city.zips.length > 1 ? 'zip' : 'address'} in{' '}
             {city.zips.join(', ')} is inside the {LOCAL_HUB.radiusMiles}-mile dispatch ring.
           </div>
@@ -174,7 +174,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
               >
                 <summary className="cursor-pointer list-none font-bold text-sm text-slate-900 flex items-center justify-between gap-3">
                   {faq.q}
-                  <span className="text-orange-600 text-lg leading-none group-open:rotate-45 transition-transform">
+                  <span className="text-blue-600 text-lg leading-none group-open:rotate-45 transition-transform">
                     +
                   </span>
                 </summary>
@@ -185,7 +185,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
         </div>
 
         {/* Closing CTA */}
-        <div className="rounded-3xl border border-orange-500/30 bg-gradient-to-b from-orange-500/10 to-transparent p-6 sm:p-8 text-center space-y-4">
+        <div className="rounded-3xl border border-blue-500/30 bg-gradient-to-b from-blue-500/10 to-transparent p-6 sm:p-8 text-center space-y-4">
           <h2 className="font-heading text-2xl font-black text-slate-900">
             Ready for {service.shortName.toLowerCase()} in {city.city}?
           </h2>
@@ -197,7 +197,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
             <button
               type="button"
               onClick={() => book('service_city_footer')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-sm font-bold shadow-lg shadow-blue-500/20 transition-colors"
             >
               <CalendarCheck className="w-4 h-4" />
               Book online
@@ -217,7 +217,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
                 <LocalLink
                   key={s.slug}
                   href={serviceCityPath(s.slug, city.slug)}
-                  className="text-xs font-bold px-3 py-1.5 rounded-full border border-slate-200 text-slate-700 hover:border-orange-500/40 hover:text-orange-700 transition-colors"
+                  className="text-xs font-bold px-3 py-1.5 rounded-full border border-slate-200 text-slate-700 hover:border-blue-500/40 hover:text-blue-700 transition-colors"
                 >
                   {s.shortName}
                 </LocalLink>
@@ -233,7 +233,7 @@ export const ServiceCityPage: React.FC<Props> = ({ service, city, onOpenBooking 
                 <LocalLink
                   key={c.slug}
                   href={serviceCityPath(service.slug, c.slug)}
-                  className="text-xs font-bold px-3 py-1.5 rounded-full border border-slate-200 text-slate-700 hover:border-orange-500/40 hover:text-orange-700 transition-colors"
+                  className="text-xs font-bold px-3 py-1.5 rounded-full border border-slate-200 text-slate-700 hover:border-blue-500/40 hover:text-blue-700 transition-colors"
                 >
                   {c.city}
                 </LocalLink>

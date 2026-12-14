@@ -295,7 +295,7 @@ export const CustomerHistoryTab: React.FC<Props> = ({ onBookService, customerId 
                       preferredMechanicId: row.mechanic_id || undefined,
                     })
                   }
-                  className="block w-full text-[11px] font-bold text-orange-300 hover:underline"
+                  className="block w-full text-[11px] font-bold text-blue-300 hover:underline"
                 >
                   Rebook →
                 </button>
@@ -330,7 +330,7 @@ export const CustomerHistoryTab: React.FC<Props> = ({ onBookService, customerId 
                       }
                     })();
                   }}
-                  className="block w-full text-[11px] font-bold text-orange-400 hover:underline"
+                  className="block w-full text-[11px] font-bold text-blue-400 hover:underline"
                 >
                   Invoice PDF →
                 </button>
@@ -366,7 +366,7 @@ export const CustomerHistoryTab: React.FC<Props> = ({ onBookService, customerId 
         <button
           type="button"
           onClick={() => onBookService()}
-          className="w-full py-3 bg-orange-500/15 border border-orange-500/40 text-orange-400 text-xs font-bold rounded-xl"
+          className="w-full py-3 bg-blue-500/15 border border-blue-500/40 text-blue-400 text-xs font-bold rounded-xl"
         >
           Schedule another mobile visit →
         </button>

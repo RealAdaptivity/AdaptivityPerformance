@@ -67,7 +67,7 @@ export const PrivacyPolicyPage: React.FC = () => {
 
         {/* 2. How We Use Your Information */}
         <section className="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xl space-y-5">
-          <div className="flex items-center space-x-3 text-orange-600 border-b border-slate-200 pb-4">
+          <div className="flex items-center space-x-3 text-blue-600 border-b border-slate-200 pb-4">
             <Eye className="w-6 h-6" />
             <h2 className="font-heading text-xl font-bold text-slate-900">2. How We Use Your Information</h2>
           </div>
@@ -86,7 +86,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                 <ShieldCheck className="w-4 h-4 text-emerald-700 flex-shrink-0 mt-0.5" />
                 <div>
                   <span className="text-slate-900">{use}</span>
-                  <span className="ml-2 text-[10px] bg-orange-500/10 text-orange-600 border border-orange-500/20 px-1.5 py-0.5 rounded font-mono">{category}</span>
+                  <span className="ml-2 text-[10px] bg-blue-500/10 text-blue-600 border border-blue-500/20 px-1.5 py-0.5 rounded font-mono">{category}</span>
                 </div>
               </div>
             ))}
@@ -99,7 +99,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             non-sharing clause, and the messaging terms and conditions. The
             message types here must match the opt-in on the contact form. */}
         <section className="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xl space-y-5">
-          <div className="flex items-center space-x-3 text-orange-600 border-b border-slate-200 pb-4">
+          <div className="flex items-center space-x-3 text-blue-600 border-b border-slate-200 pb-4">
             <MessageSquare className="w-6 h-6" />
             <h2 className="font-heading text-xl font-bold text-slate-900">3. Text Messages (SMS) — Terms &amp; Privacy</h2>
           </div>
@@ -185,7 +185,7 @@ export const PrivacyPolicyPage: React.FC = () => {
                 ],
               ].map(([term, detail]) => (
                 <div key={term} className="flex items-start space-x-3 bg-white p-3 rounded-xl border border-slate-200">
-                  <MessageSquare className="w-4 h-4 text-orange-600 flex-shrink-0 mt-0.5" />
+                  <MessageSquare className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
                   <div>
                     <span className="text-slate-900">{term}</span>
                     <p className="text-slate-600 mt-0.5 leading-relaxed">{detail}</p>
@@ -264,7 +264,7 @@ export const PrivacyPolicyPage: React.FC = () => {
               ].map(([item, period]) => (
                 <div key={item} className="bg-white p-3 rounded-xl border border-slate-200 flex justify-between items-center gap-2">
                   <span className="text-slate-900">{item}</span>
-                  <span className="text-orange-600 font-mono text-[10px] flex-shrink-0">{period}</span>
+                  <span className="text-blue-600 font-mono text-[10px] flex-shrink-0">{period}</span>
                 </div>
               ))}
             </div>
@@ -344,14 +344,14 @@ export const PrivacyPolicyPage: React.FC = () => {
         {/* Contact */}
         <div className="bg-white p-6 rounded-2xl border border-slate-200 text-center space-y-2">
           <div className="flex items-center justify-center gap-2 text-slate-900 font-bold text-sm">
-            <Phone className="w-4 h-4 text-orange-600" />
+            <Phone className="w-4 h-4 text-blue-600" />
             Privacy Questions or Data Requests
           </div>
           <p className="text-xs text-slate-600">
             {SMS_BRAND} • 410 FM 156, Justin, TX 76247
           </p>
           <p className="text-xs text-slate-600">
-            Phone: <a href={SITE_PHONE_TEL} className="text-orange-600 font-bold hover:underline">{SITE_PHONE_DISPLAY}</a>
+            Phone: <a href={SITE_PHONE_TEL} className="text-blue-600 font-bold hover:underline">{SITE_PHONE_DISPLAY}</a>
           </p>
           <p className="text-xs text-slate-500 mt-2">
             We respond to all privacy requests within 45 days as required by the CCPA and Texas Privacy Protection Act.

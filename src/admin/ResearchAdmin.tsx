@@ -20,7 +20,7 @@ import {
  */
 
 const inputCls =
-  'w-full min-h-[44px] bg-[#0b0c10] border border-white/15 rounded-xl px-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-orange-500/50';
+  'w-full min-h-[44px] bg-[#0b0c10] border border-white/15 rounded-xl px-3 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50';
 
 function shortDate(iso: string | null): string {
   if (!iso) return '';
@@ -149,9 +149,9 @@ export const ResearchAdmin: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true 
         href={AP_DATA_URL}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center gap-3 bg-orange-500/10 border border-orange-500/30 rounded-2xl p-4 hover:bg-orange-500/15"
+        className="flex items-center gap-3 bg-blue-500/10 border border-blue-500/30 rounded-2xl p-4 hover:bg-blue-500/15"
       >
-        <BookOpen className="w-5 h-5 text-orange-400 shrink-0" />
+        <BookOpen className="w-5 h-5 text-blue-400 shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-bold text-white">Open AP Data</span>
           <span className="block text-[11px] text-slate-400">
@@ -181,7 +181,7 @@ export const ResearchAdmin: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true 
               aria-pressed={mode === id}
               onClick={() => setMode(id)}
               className={`text-xs font-bold px-3 py-1.5 rounded-lg ${
-                mode === id ? 'bg-orange-500 text-white' : 'text-slate-400 hover:text-white'
+                mode === id ? 'bg-blue-500 text-white' : 'text-slate-400 hover:text-white'
               }`}
             >
               {label}
@@ -221,7 +221,7 @@ export const ResearchAdmin: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true 
           <button
             type="submit"
             disabled={!ready || busy}
-            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 text-xs font-bold text-white hover:bg-orange-600 disabled:opacity-40 w-full sm:w-auto"
+            className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-500 px-5 text-xs font-bold text-white hover:bg-blue-600 disabled:opacity-40 w-full sm:w-auto"
           >
             {busy ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <Search className="w-4 h-4" aria-hidden="true" />}
             Research
@@ -263,9 +263,9 @@ export const ResearchAdmin: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true 
                   href={l.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block rounded-xl border border-white/10 bg-[#0b0c10] px-3 py-2.5 hover:border-orange-500/50"
+                  className="block rounded-xl border border-white/10 bg-[#0b0c10] px-3 py-2.5 hover:border-blue-500/50"
                 >
-                  <span className="flex items-center gap-1.5 text-xs font-bold text-orange-300">
+                  <span className="flex items-center gap-1.5 text-xs font-bold text-blue-300">
                     {l.label}
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </span>
@@ -318,7 +318,7 @@ export const ResearchAdmin: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true 
                       </div>
                       <p className="text-[12px] leading-relaxed text-slate-300">{r.summary}</p>
                       <details>
-                        <summary className="cursor-pointer text-[11px] font-semibold text-orange-400">Risk and remedy</summary>
+                        <summary className="cursor-pointer text-[11px] font-semibold text-blue-400">Risk and remedy</summary>
                         <p className="mt-1.5 text-[11px] leading-relaxed text-slate-400">
                           <strong className="text-slate-300">Risk:</strong> {r.consequence}
                         </p>
@@ -385,7 +385,7 @@ export const ResearchAdmin: React.FC<{ isAdmin?: boolean }> = ({ isAdmin = true 
                 ))}
               </ul>
               {complaints.recent.length > shownComplaints.length && (
-                <button type="button" onClick={() => setShowAllComplaints(true)} className="text-[11px] font-bold text-orange-400">
+                <button type="button" onClick={() => setShowAllComplaints(true)} className="text-[11px] font-bold text-blue-400">
                   Show {complaints.recent.length - shownComplaints.length} more
                 </button>
               )}

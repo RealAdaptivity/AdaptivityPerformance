@@ -22,7 +22,7 @@ export const RefundPolicyPage: React.FC = () => {
       <div className="container mx-auto px-4 max-w-4xl space-y-12">
         {/* Page Header */}
         <div className="text-center space-y-3 border-b border-slate-200 pb-8">
-          <div className="inline-flex items-center space-x-2 bg-orange-500/10 border border-orange-500/30 text-orange-600 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/30 text-blue-600 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
             <RefreshCw className="w-4 h-4" />
             <span>Customer Protection & Fair Billing Guarantee</span>
           </div>
@@ -48,7 +48,7 @@ export const RefundPolicyPage: React.FC = () => {
           </div>
 
           <div className="bg-slate-100 p-5 rounded-2xl border border-slate-200 space-y-2">
-            <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center font-bold">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <h3 className="font-bold text-slate-900 text-base">12-Mo / 12k-Mi Warranty</h3>
@@ -70,8 +70,8 @@ export const RefundPolicyPage: React.FC = () => {
 
         {/* SECTION 1: The $150 diagnostic, paid in person */}
         <section className="bg-slate-100 p-6 sm:p-8 rounded-3xl border border-slate-200 space-y-6">
-          <div className="flex items-center space-x-3 text-orange-600 border-b border-slate-200 pb-4">
-            <CreditCard className="w-6 h-6 text-orange-500" />
+          <div className="flex items-center space-x-3 text-blue-600 border-b border-slate-200 pb-4">
+            <CreditCard className="w-6 h-6 text-blue-500" />
             <h2 className="font-heading text-xl font-extrabold text-slate-900">
               1. The $150.00 Diagnostic Visit
             </h2>
@@ -108,8 +108,8 @@ export const RefundPolicyPage: React.FC = () => {
 
         {/* SECTION 2: Completed Service Labor & Quotes */}
         <section className="bg-slate-100 p-6 sm:p-8 rounded-3xl border border-slate-200 space-y-6">
-          <div className="flex items-center space-x-3 text-orange-600 border-b border-slate-200 pb-4">
-            <Shield className="w-6 h-6 text-orange-500" />
+          <div className="flex items-center space-x-3 text-blue-600 border-b border-slate-200 pb-4">
+            <Shield className="w-6 h-6 text-blue-500" />
             <h2 className="font-heading text-xl font-extrabold text-slate-900">
               2. Completed Repairs & Labor Satisfaction Guarantee
             </h2>
@@ -139,8 +139,8 @@ export const RefundPolicyPage: React.FC = () => {
 
         {/* SECTION 3: Replacement Parts & Core Returns */}
         <section className="bg-slate-100 p-6 sm:p-8 rounded-3xl border border-slate-200 space-y-6">
-          <div className="flex items-center space-x-3 text-orange-600 border-b border-slate-200 pb-4">
-            <FileText className="w-6 h-6 text-orange-500" />
+          <div className="flex items-center space-x-3 text-blue-600 border-b border-slate-200 pb-4">
+            <FileText className="w-6 h-6 text-blue-500" />
             <h2 className="font-heading text-xl font-extrabold text-slate-900">
               3. Replacement Parts & Core Deposits
             </h2>
@@ -165,8 +165,8 @@ export const RefundPolicyPage: React.FC = () => {
 
         {/* SECTION 4: Buy Now Pay Later (BNPL) & Payment Links */}
         <section className="bg-slate-100 p-6 sm:p-8 rounded-3xl border border-slate-200 space-y-4">
-          <div className="flex items-center space-x-3 text-orange-600 border-b border-slate-200 pb-4">
-            <CreditCard className="w-6 h-6 text-orange-500" />
+          <div className="flex items-center space-x-3 text-blue-600 border-b border-slate-200 pb-4">
+            <CreditCard className="w-6 h-6 text-blue-500" />
             <h2 className="font-heading text-xl font-extrabold text-slate-900">
               4. Payment Links & Buy Now Pay Later (BNPL) Financing
             </h2>
@@ -182,9 +182,9 @@ export const RefundPolicyPage: React.FC = () => {
         </section>
 
         {/* SECTION 5: How to Request a Refund */}
-        <section className="bg-gradient-to-r from-orange-500/10 via-amber-500/5 to-slate-50 p-6 sm:p-8 rounded-3xl border border-orange-500/30 space-y-6">
-          <div className="flex items-center space-x-3 text-orange-600 border-b border-orange-500/20 pb-4">
-            <HelpCircle className="w-6 h-6 text-orange-600" />
+        <section className="bg-gradient-to-r from-blue-500/10 via-amber-500/5 to-slate-50 p-6 sm:p-8 rounded-3xl border border-blue-500/30 space-y-6">
+          <div className="flex items-center space-x-3 text-blue-600 border-b border-blue-500/20 pb-4">
+            <HelpCircle className="w-6 h-6 text-blue-600" />
             <h2 className="font-heading text-xl font-extrabold text-slate-900">
               5. How to Request a Refund or Reschedule
             </h2>
@@ -197,9 +197,9 @@ export const RefundPolicyPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
             <a
               href={SITE_PHONE_TEL}
-              className="p-4 rounded-xl bg-slate-900/5 border border-slate-200 hover:border-orange-500/50 transition flex flex-col items-center text-center space-y-2 group"
+              className="p-4 rounded-xl bg-slate-900/5 border border-slate-200 hover:border-blue-500/50 transition flex flex-col items-center text-center space-y-2 group"
             >
-              <PhoneCall className="w-5 h-5 text-orange-600 group-hover:scale-110 transition-transform" />
+              <PhoneCall className="w-5 h-5 text-blue-600 group-hover:scale-110 transition-transform" />
               <div>
                 <strong className="text-slate-900 block">Call / Text Dispatch</strong>
                 <span className="text-slate-600">{SITE_PHONE_DISPLAY}</span>
@@ -208,9 +208,9 @@ export const RefundPolicyPage: React.FC = () => {
 
             <a
               href="mailto:owner@adaptivityperformance.com"
-              className="p-4 rounded-xl bg-slate-900/5 border border-slate-200 hover:border-orange-500/50 transition flex flex-col items-center text-center space-y-2 group"
+              className="p-4 rounded-xl bg-slate-900/5 border border-slate-200 hover:border-blue-500/50 transition flex flex-col items-center text-center space-y-2 group"
             >
-              <Mail className="w-5 h-5 text-orange-600 group-hover:scale-110 transition-transform" />
+              <Mail className="w-5 h-5 text-blue-600 group-hover:scale-110 transition-transform" />
               <div>
                 <strong className="text-slate-900 block">Email Billing Support</strong>
                 <span className="text-slate-600">owner@adaptivityperformance.com</span>

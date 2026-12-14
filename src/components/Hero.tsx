@@ -146,7 +146,7 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
 
               <button
                 type="submit"
-                className="mt-5 w-full min-h-[56px] rounded-2xl bg-brand text-[#0b0c10] text-base font-extrabold inline-flex items-center justify-center gap-2 hover:brightness-110 active:brightness-95 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#12141c]"
+                className="mt-5 w-full min-h-[56px] rounded-2xl bg-brand text-white text-base font-extrabold inline-flex items-center justify-center gap-2 hover:brightness-110 active:brightness-95 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#12141c]"
               >
                 {result?.kind === 'covered' ? (
                   <>
@@ -160,7 +160,7 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
               </button>
 
               <p className="mt-4 text-center text-[13px] leading-relaxed text-slate-600">
-                <strong className="font-bold text-orange-600">${DIAGNOSTIC_FEE_DOLLARS}</strong> brings a tech
+                <strong className="font-bold text-blue-600">${DIAGNOSTIC_FEE_DOLLARS}</strong> brings a tech
                 out and tells you exactly what’s wrong. The repair price is agreed with you before any
                 work starts.
               </p>
@@ -180,15 +180,15 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
               </a>
             </li>
             <li className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-[13px] font-semibold text-slate-800">
-              <ShieldCheck className="w-4 h-4 text-orange-600" aria-hidden="true" />
+              <ShieldCheck className="w-4 h-4 text-blue-600" aria-hidden="true" />
               12-month / 12,000-mile warranty
             </li>
             <li className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-[13px] font-semibold text-slate-800">
-              <Wrench className="w-4 h-4 text-orange-600" aria-hidden="true" />
+              <Wrench className="w-4 h-4 text-blue-600" aria-hidden="true" />
               ASE-certified technicians
             </li>
             <li className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-[13px] font-semibold text-slate-800">
-              <MapPin className="w-4 h-4 text-orange-600" aria-hidden="true" />
+              <MapPin className="w-4 h-4 text-blue-600" aria-hidden="true" />
               {townCount} towns, {radius}-mile radius
             </li>
           </ul>

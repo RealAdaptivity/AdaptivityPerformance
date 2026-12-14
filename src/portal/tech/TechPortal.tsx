@@ -195,13 +195,13 @@ export const TechPortal: React.FC<TechPortalProps> = ({
           {onSwitchAdminView && (
             <>
               {' · '}
-              <button type="button" onClick={onSwitchAdminView} className="font-semibold text-orange-300 underline">
+              <button type="button" onClick={onSwitchAdminView} className="font-semibold text-blue-300 underline">
                 Continue as customer instead
               </button>
             </>
           )}
           {' · '}
-          <a href={adminHref} className="font-semibold text-orange-300 underline">
+          <a href={adminHref} className="font-semibold text-blue-300 underline">
             Dispatch console
           </a>
         </div>

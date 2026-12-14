@@ -197,12 +197,12 @@ export const TechJobScreen: React.FC<{
             type="button"
             disabled={busy}
             onClick={() => void api.start(job)}
-            className="flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-brand font-heading text-[17px] font-bold text-[#0b0c10] disabled:opacity-60"
+            className="flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-brand font-heading text-[17px] font-bold text-white disabled:opacity-60"
           >
             {busy ? 'Saving…' : 'Start — I’m on my way'}
           </button>
         ) : stage === 2 ? (
-          <button type="button" onClick={onGetPaid} className="flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-brand font-heading text-[17px] font-bold text-[#0b0c10]">
+          <button type="button" onClick={onGetPaid} className="flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-brand font-heading text-[17px] font-bold text-white">
             Get paid &amp; close job
           </button>
         ) : (
@@ -210,7 +210,7 @@ export const TechJobScreen: React.FC<{
             type="button"
             disabled={busy}
             onClick={() => void api.markArrived(job)}
-            className="flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-brand font-heading text-[17px] font-bold text-[#0b0c10] disabled:opacity-60"
+            className="flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-brand font-heading text-[17px] font-bold text-white disabled:opacity-60"
           >
             {busy ? 'Saving…' : 'I’ve arrived'}
           </button>

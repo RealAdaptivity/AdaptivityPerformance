@@ -125,7 +125,7 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
                 onClick={() => toggleSpecialty(s.id)}
                 className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition-all ${
                   on
-                    ? 'border-orange-500 bg-orange-500/15 text-orange-300'
+                    ? 'border-blue-500 bg-blue-500/15 text-blue-300'
                     : 'border-white/10 text-slate-400 hover:bg-white/5'
                 }`}
               >
@@ -139,7 +139,7 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
           type="button"
           disabled={savingSpecialties}
           onClick={() => void saveSpecialties()}
-          className="w-full py-2.5 bg-orange-500 rounded-xl text-xs font-bold text-white disabled:opacity-60"
+          className="w-full py-2.5 bg-blue-500 rounded-xl text-xs font-bold text-white disabled:opacity-60"
         >
           {savingSpecialties ? 'Saving…' : 'Save specialties'}
         </button>
@@ -208,7 +208,7 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
           href="https://www.irs.gov/pub/irs-pdf/fw9.pdf"
           target="_blank"
           rel="noreferrer"
-          className="block text-[11px] text-orange-400 underline"
+          className="block text-[11px] text-blue-400 underline"
         >
           Download blank IRS Form W-9 (PDF)
         </a>
@@ -316,7 +316,7 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
           href="https://www.irs.gov/forms-pubs/about-form-1099-nec"
           target="_blank"
           rel="noreferrer"
-          className="block text-[11px] text-orange-400 underline"
+          className="block text-[11px] text-blue-400 underline"
         >
           IRS: About Form 1099-NEC
         </a>

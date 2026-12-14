@@ -109,7 +109,7 @@ export const GrowthAdmin: React.FC = () => {
         and light fraud flags.
       </p>
       {msg && (
-        <p className="text-xs text-orange-200 bg-orange-500/10 border border-orange-500/20 rounded-lg px-3 py-2">
+        <p className="text-xs text-blue-200 bg-blue-500/10 border border-blue-500/20 rounded-lg px-3 py-2">
           {msg}
         </p>
       )}
@@ -143,7 +143,7 @@ export const GrowthAdmin: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void copyIdea(d.caption)}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-orange-300"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-300"
                   >
                     <Copy className="w-3 h-3" /> Copy for GBP
                   </button>
@@ -163,7 +163,7 @@ export const GrowthAdmin: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => void copyCaption(d.id, d.caption)}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-orange-300"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-300"
                   >
                     <Copy className="w-3 h-3" /> Copy for GBP
                   </button>
@@ -204,7 +204,7 @@ export const GrowthAdmin: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void openReviewSms(r)}
-                  className="shrink-0 text-[11px] font-bold text-orange-300 border border-orange-500/30 rounded-lg px-2.5 py-1.5"
+                  className="shrink-0 text-[11px] font-bold text-blue-300 border border-blue-500/30 rounded-lg px-2.5 py-1.5"
                 >
                   Open SMS
                 </button>
@@ -268,7 +268,7 @@ export const GrowthAdmin: React.FC = () => {
                 href={GOOGLE_REVIEW_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-300 hover:text-orange-200"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-300 hover:text-blue-200"
               >
                 Open review link <ExternalLink className="w-3 h-3" />
               </a>
@@ -288,7 +288,7 @@ export const GrowthAdmin: React.FC = () => {
         </li>
         <li className="rounded-2xl border border-white/10 bg-[#12141c] p-4">
           <div className="flex items-start gap-3">
-            <MapPin className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" />
+            <MapPin className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="text-sm font-bold text-white">NAP</p>
               <p className="text-xs text-slate-400 leading-relaxed">

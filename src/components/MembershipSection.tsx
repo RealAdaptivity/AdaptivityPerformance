@@ -23,7 +23,7 @@ export const MembershipSection: React.FC<MembershipSectionProps> = ({ onOpenMemb
 
           <h2 className="text-3xl sm:text-4xl font-heading font-black text-slate-900">
             Never Pay a Mobile Travel Fee Again. <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-400 to-amber-500">
               Save Up to $450/Year on Maintenance.
             </span>
           </h2>
@@ -65,7 +65,7 @@ export const MembershipSection: React.FC<MembershipSectionProps> = ({ onOpenMemb
 
           {/* Performance VIP (Highlighted) */}
           <div className="bg-gradient-to-b from-amber-950/40 via-slate-50 to-slate-50 border-2 border-amber-500 rounded-3xl p-6 flex flex-col justify-between space-y-6 shadow-2xl shadow-amber-500/20 relative">
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[11px] font-extrabold uppercase px-4 py-1 rounded-full shadow-lg flex items-center gap-1">
+            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-sky-500 to-blue-500 text-white text-[11px] font-extrabold uppercase px-4 py-1 rounded-full shadow-lg flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5 fill-white" />
               <span>Most Popular</span>
             </div>
@@ -93,7 +93,7 @@ export const MembershipSection: React.FC<MembershipSectionProps> = ({ onOpenMemb
             </div>
             <button
               onClick={() => onOpenMembership('vip')}
-              className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-xs shadow-lg shadow-orange-500/25 flex items-center justify-center space-x-2 transition-all"
+              className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white font-bold text-xs shadow-lg shadow-blue-500/25 flex items-center justify-center space-x-2 transition-all"
             >
               <span>Enroll in Performance VIP</span>
               <ArrowRight className="w-4 h-4" />

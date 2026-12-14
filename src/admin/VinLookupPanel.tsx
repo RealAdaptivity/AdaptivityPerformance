@@ -52,7 +52,7 @@ export const VinLookupPanel: React.FC<{
           spellCheck={false}
           autoComplete="off"
           placeholder="17-character VIN"
-          className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-white/10 bg-[#0b0c10] px-3 font-mono text-xs tracking-wider text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50"
+          className="min-h-[40px] min-w-0 flex-1 rounded-lg border border-white/10 bg-[#0b0c10] px-3 font-mono text-xs tracking-wider text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
         />
         <button
           type="submit"
@@ -88,7 +88,7 @@ export const VinLookupPanel: React.FC<{
             <button
               type="button"
               onClick={() => onUse(summary)}
-              className="inline-flex min-h-[36px] items-center rounded-lg bg-orange-500 px-3 text-xs font-bold text-white hover:bg-orange-600"
+              className="inline-flex min-h-[36px] items-center rounded-lg bg-blue-500 px-3 text-xs font-bold text-white hover:bg-blue-600"
             >
               {useLabel}
             </button>

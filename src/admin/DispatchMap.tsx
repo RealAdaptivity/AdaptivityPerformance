@@ -76,7 +76,7 @@ export function DispatchMap({ bookings, selectedId, onSelect }: DispatchMapProps
                     type="button"
                     onClick={() => onSelect(b.id)}
                     className={`w-full text-left px-4 py-3 hover:bg-white/[0.03] ${
-                      selectedId === b.id ? 'bg-orange-500/10' : ''
+                      selectedId === b.id ? 'bg-blue-500/10' : ''
                     }`}
                   >
                     <p className="text-sm font-bold text-white">{b.id}</p>
@@ -105,7 +105,7 @@ export function DispatchMap({ bookings, selectedId, onSelect }: DispatchMapProps
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 text-[10px] text-orange-400 hover:underline"
+                            className="inline-flex items-center gap-1 text-[10px] text-blue-400 hover:underline"
                           >
                             <ExternalLink className="w-3 h-3" />
                             Navigate to tech
@@ -117,7 +117,7 @@ export function DispatchMap({ bookings, selectedId, onSelect }: DispatchMapProps
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 text-[10px] text-orange-400 hover:underline"
+                          className="inline-flex items-center gap-1 text-[10px] text-blue-400 hover:underline"
                         >
                           <ExternalLink className="w-3 h-3" />
                           Maps (customer address)

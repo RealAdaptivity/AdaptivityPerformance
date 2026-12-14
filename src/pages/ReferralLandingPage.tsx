@@ -56,7 +56,7 @@ export const ReferralLandingPage: React.FC<Props> = ({ onOpenBooking }) => {
   return (
     <main className="min-h-[70vh] bg-white text-slate-800">
       <div className="max-w-xl mx-auto px-4 py-16 space-y-6">
-        <p className="text-[11px] uppercase tracking-[0.2em] font-bold text-orange-600">
+        <p className="text-[11px] uppercase tracking-[0.2em] font-bold text-blue-600">
           Friend referral
         </p>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
@@ -76,7 +76,7 @@ export const ReferralLandingPage: React.FC<Props> = ({ onOpenBooking }) => {
           <button
             type="button"
             onClick={() => onOpenBooking({ referralCode: code || undefined, source: 'referral_landing' })}
-            className="px-5 py-3 rounded-xl bg-orange-500 text-white text-sm font-bold"
+            className="px-5 py-3 rounded-xl bg-blue-500 text-white text-sm font-bold"
           >
             Book with this code
           </button>

@@ -106,7 +106,7 @@ export const PortalLogin: React.FC = () => {
         <button type="button" onClick={navigateToMarketingSite} className="text-xs text-slate-400 hover:text-white">
           ← Public site
         </button>
-        <span className="text-[10px] uppercase tracking-widest text-orange-400 font-bold">Client & Tech Portal</span>
+        <span className="text-[10px] uppercase tracking-widest text-blue-400 font-bold">Client & Tech Portal</span>
       </header>
 
       <div className="flex-1 flex items-center justify-center p-4">
@@ -115,7 +115,7 @@ export const PortalLogin: React.FC = () => {
             <img
               src={`${(import.meta.env.BASE_URL || '/').replace(/\/?$/, '/')}logo-ui.png`}
               alt="Adaptivity Performance"
-              className="w-14 h-14 rounded-2xl mx-auto object-cover bg-[#0b0c10] shadow-lg shadow-orange-500/20"
+              className="w-14 h-14 rounded-2xl mx-auto object-cover bg-[#0b0c10] shadow-lg shadow-blue-500/20"
             />
             <h1 className="font-heading text-xl font-extrabold text-white">
               {portalRole === 'customer' ? 'Customer portal' : 'Technician portal'}
@@ -135,7 +135,7 @@ export const PortalLogin: React.FC = () => {
                 setError(null);
               }}
               className={`flex-1 py-2.5 text-xs font-bold rounded-lg transition-all ${
-                portalRole === 'customer' ? 'bg-orange-500 text-white' : 'text-slate-400'
+                portalRole === 'customer' ? 'bg-blue-500 text-white' : 'text-slate-400'
               }`}
             >
               Customer
@@ -148,7 +148,7 @@ export const PortalLogin: React.FC = () => {
                 setError(null);
               }}
               className={`flex-1 py-2.5 text-xs font-bold rounded-lg transition-all ${
-                portalRole === 'tech' ? 'bg-orange-500 text-white' : 'text-slate-400'
+                portalRole === 'tech' ? 'bg-blue-500 text-white' : 'text-slate-400'
               }`}
             >
               Technician
@@ -171,7 +171,7 @@ export const PortalLogin: React.FC = () => {
                     <input
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-orange-500 outline-none"
+                      className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-blue-500 outline-none"
                     />
                   </div>
                   <div>
@@ -179,7 +179,7 @@ export const PortalLogin: React.FC = () => {
                     <input
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-orange-500 outline-none"
+                      className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-blue-500 outline-none"
                     />
                   </div>
                 </>
@@ -191,7 +191,7 @@ export const PortalLogin: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-orange-500 outline-none"
+                  className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-blue-500 outline-none"
                 />
               </div>
               <div>
@@ -201,13 +201,13 @@ export const PortalLogin: React.FC = () => {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-orange-500 outline-none"
+                  className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-blue-500 outline-none"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-gradient-to-r from-orange-500 to-amber-600 text-white font-extrabold text-xs rounded-xl shadow-lg disabled:opacity-60 flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-gradient-to-r from-blue-500 to-blue-700 text-white font-extrabold text-xs rounded-xl shadow-lg disabled:opacity-60 flex items-center justify-center gap-2"
               >
                 <Lock className="w-4 h-4" />
                 {loading ? 'Please wait…' : isSignUp && portalRole === 'customer' ? 'Create account' : 'Sign in'}
@@ -225,7 +225,7 @@ export const PortalLogin: React.FC = () => {
               <button
                 type="button"
                 onClick={handleReset}
-                className="w-full py-3 bg-orange-500 rounded-xl text-xs font-bold text-white"
+                className="w-full py-3 bg-blue-500 rounded-xl text-xs font-bold text-white"
               >
                 Send reset link
               </button>
@@ -241,7 +241,7 @@ export const PortalLogin: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsSignUp(!isSignUp)}
-                  className="text-orange-400 font-semibold hover:underline"
+                  className="text-blue-400 font-semibold hover:underline"
                 >
                   {isSignUp ? 'Already have an account? Sign in' : 'New here? Create an account'}
                 </button>
@@ -259,7 +259,7 @@ export const PortalLogin: React.FC = () => {
               <UserPlus className="w-3 h-3 mt-0.5 shrink-0" />
               <span>
                 Login only. New techs apply via{' '}
-                <a href={sitePath('join')} className="text-orange-400 hover:underline">
+                <a href={sitePath('join')} className="text-blue-400 hover:underline">
                   Join as Tech
                 </a>
                 , get approved, then sign in with the same credentials as the Adaptivity Tech app.

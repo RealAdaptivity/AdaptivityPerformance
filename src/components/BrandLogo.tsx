@@ -8,7 +8,7 @@ type BrandLogoProps = {
   wordmarkClassName?: string;
 };
 
-/** Orange/black Adaptivity mark. PNG only: there is no faithful SVG of the logo. */
+/** AP lightning mark (blue/white on black). Vector source: public/logo-mark.svg. */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   className = '',
   size = 40,
@@ -23,7 +23,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         alt="Adaptivity Performance"
         width={size}
         height={size}
-        className="rounded-xl shadow-lg shadow-orange-500/20 flex-shrink-0 object-cover bg-[#0b0c10]"
+        className="rounded-xl shadow-lg shadow-blue-500/20 flex-shrink-0 object-cover bg-[#0b0c10]"
         decoding="async"
       />
       {withWordmark ? (
@@ -34,9 +34,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
               `truncate` is on each word because on the flex row it never
               applied: flex items are not text, so nothing was ever clipped
               or ellipsed, it just overflowed. */}
-          <span className="font-heading font-extrabold tracking-tight text-white flex flex-col leading-[1.05] text-[15px] min-[380px]:text-base sm:flex-row sm:items-center sm:gap-1.5 sm:text-xl sm:leading-tight">
+          <span className="font-logo tracking-tight text-white flex flex-col leading-[1.05] text-[15px] min-[380px]:text-base sm:flex-row sm:items-center sm:gap-1.5 sm:text-xl sm:leading-tight">
             <span className="truncate">ADAPTIVITY</span>
-            <span className="truncate text-orange-500">PERFORMANCE</span>
+            <span className="truncate text-blue-500">PERFORMANCE</span>
           </span>
           <span className="text-[10px] tracking-widest text-slate-400 uppercase font-semibold hidden sm:block">
             Mobile Tuning &amp; Auto Repair · Justin, TX

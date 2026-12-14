@@ -46,30 +46,30 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
 
   const facts = [
     { icon: <Star className="w-4 h-4 text-amber-400 fill-amber-400" />, label: `${GOOGLE_RATING} on Google`, href: GOOGLE_REVIEW_URL },
-    { icon: <BadgeCheck className="w-4 h-4 text-orange-600" />, label: 'ASE-certified technicians' },
-    { icon: <ShieldCheck className="w-4 h-4 text-orange-600" />, label: '12-month / 12,000-mile warranty' },
-    { icon: <MapPin className="w-4 h-4 text-orange-600" />, label: `Within ${radius} miles of ${LOCAL_HUB.city}` },
-    { icon: <Truck className="w-4 h-4 text-orange-600" />, label: 'Cars, diesels and 18\u2011wheelers' },
+    { icon: <BadgeCheck className="w-4 h-4 text-blue-600" />, label: 'ASE-certified technicians' },
+    { icon: <ShieldCheck className="w-4 h-4 text-blue-600" />, label: '12-month / 12,000-mile warranty' },
+    { icon: <MapPin className="w-4 h-4 text-blue-600" />, label: `Within ${radius} miles of ${LOCAL_HUB.city}` },
+    { icon: <Truck className="w-4 h-4 text-blue-600" />, label: 'Cars, diesels and 18\u2011wheelers' },
   ];
 
   const steps = [
     {
-      icon: <CalendarCheck className="w-5 h-5 text-orange-600" />,
+      icon: <CalendarCheck className="w-5 h-5 text-blue-600" />,
       title: 'Book online',
       body: `Pick a time on our booking page and tell us the vehicle, where it is and what it’s doing. Rather talk? Call ${SITE_PHONE_DISPLAY}.`,
     },
     {
-      icon: <Wrench className="w-5 h-5 text-orange-600" />,
+      icon: <Wrench className="w-5 h-5 text-blue-600" />,
       title: 'A technician comes to you',
       body: `An ASE-certified tech arrives with the tools and diagnoses it where it sits — at home, at work, wherever it’s parked.`,
     },
     {
-      icon: <ClipboardCheck className="w-5 h-5 text-orange-600" />,
+      icon: <ClipboardCheck className="w-5 h-5 text-blue-600" />,
       title: 'You approve the price first',
       body: 'You hear what’s wrong, what it takes and what it costs. Nothing is repaired until you say yes.',
     },
     {
-      icon: <ReceiptText className="w-5 h-5 text-orange-600" />,
+      icon: <ReceiptText className="w-5 h-5 text-blue-600" />,
       title: 'Pay and get an itemized invoice',
       body: 'Pay in person by card, cash or Zelle when the work is done, or over time with Affirm or Klarna. Your invoice lists every part and every hour.',
     },
@@ -85,15 +85,15 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
 
   return (
     <section id="about" className="py-20 bg-slate-100 border-t border-slate-200 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[420px] h-[420px] bg-orange-600/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[420px] h-[420px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="container mx-auto px-4 relative z-10 max-w-5xl space-y-14">
         <header className="max-w-3xl mx-auto text-center space-y-4">
-          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-orange-600 bg-orange-500/10 border border-orange-500/30 px-3 py-1 rounded-full">
+          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.14em] text-blue-600 bg-blue-500/10 border border-blue-500/30 px-3 py-1 rounded-full">
             About Adaptivity Performance
           </span>
           <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
-            Auto repair that <span className="text-orange-500">comes to you</span>
+            Auto repair that <span className="text-blue-500">comes to you</span>
           </h1>
           <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
             We’re a mobile-only auto repair company based in {LOCAL_HUB.city}, Texas. Our ASE-certified
@@ -130,7 +130,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
             {steps.map((s, i) => (
               <li key={s.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-3">
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/25 flex items-center justify-center">
+                  <span className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center">
                     {s.icon}
                   </span>
                   <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">Step {i + 1}</span>
@@ -174,9 +174,9 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
             </ul>
           </div>
 
-          <div id="warranty" className="scroll-mt-24 rounded-2xl border border-orange-500/25 bg-gradient-to-br from-orange-500/[0.07] to-slate-50 p-6 sm:p-7 space-y-4">
+          <div id="warranty" className="scroll-mt-24 rounded-2xl border border-blue-500/25 bg-gradient-to-br from-blue-500/[0.07] to-slate-50 p-6 sm:p-7 space-y-4">
             <div className="flex items-center gap-3">
-              <ShieldCheck className="w-6 h-6 text-orange-600" aria-hidden="true" />
+              <ShieldCheck className="w-6 h-6 text-blue-600" aria-hidden="true" />
               <h2 className="font-heading text-2xl font-extrabold text-slate-900">Our warranty</h2>
             </div>
             <p className="text-sm text-slate-700 leading-relaxed">
@@ -185,7 +185,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
             </p>
             <p className="text-xs text-slate-600 leading-relaxed">
               Parts you supply yourself aren’t covered. Full details are in our{' '}
-              <SiteLink to="refunds" className="text-orange-600 hover:underline">
+              <SiteLink to="refunds" className="text-blue-600 hover:underline">
                 refund &amp; warranty policy
               </SiteLink>
               .
@@ -199,7 +199,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
             <p className="text-sm text-slate-600 leading-relaxed max-w-xl">
               Every day, {BUSINESS_HOURS.label}, anywhere within {radius} miles of {LOCAL_HUB.city} — Northlake,
               Argyle, Denton, Keller, Haslet, Roanoke and more.{' '}
-              <SiteLink to="coverage" className="text-orange-600 hover:underline">
+              <SiteLink to="coverage" className="text-blue-600 hover:underline">
                 See the full service area
               </SiteLink>
               .
@@ -209,13 +209,13 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
             <button
               type="button"
               onClick={onOpenBooking}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold"
             >
               Book now <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
             <a
               href={SITE_PHONE_TEL}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-200 text-slate-800 hover:border-orange-500/50 text-sm font-bold"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-slate-200 text-slate-800 hover:border-blue-500/50 text-sm font-bold"
             >
               <Phone className="w-4 h-4" aria-hidden="true" /> {SITE_PHONE_DISPLAY}
             </a>
@@ -224,12 +224,12 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
 
         <p className="text-center text-xs text-slate-500">
           Technician looking for work?{' '}
-          <button type="button" onClick={onOpenRecruitment} className="text-slate-700 hover:text-orange-600 underline-offset-2 hover:underline">
+          <button type="button" onClick={onOpenRecruitment} className="text-slate-700 hover:text-blue-600 underline-offset-2 hover:underline">
             Join the team
           </button>
           {' · '}
           Garage or fleet owner?{' '}
-          <button type="button" onClick={onOpenPartnerApply} className="text-slate-700 hover:text-orange-600 underline-offset-2 hover:underline">
+          <button type="button" onClick={onOpenPartnerApply} className="text-slate-700 hover:text-blue-600 underline-offset-2 hover:underline">
             Partner with us
           </button>
         </p>

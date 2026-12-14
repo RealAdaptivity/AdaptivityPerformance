@@ -224,7 +224,7 @@ export const DispatchConsole: React.FC = () => {
               type="button"
               onClick={() => setTab(t.id)}
               className={`text-xs font-bold px-4 py-2 rounded-lg transition-colors ${
-                tab === t.id ? 'bg-orange-500 text-white' : 'text-slate-400 hover:text-white'
+                tab === t.id ? 'bg-blue-500 text-white' : 'text-slate-400 hover:text-white'
               }`}
             >
               {t.label}
@@ -234,7 +234,7 @@ export const DispatchConsole: React.FC = () => {
         <button
           type="button"
           onClick={() => setPhoneBookingKey(Date.now())}
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-orange-500 px-4 text-xs font-bold text-white hover:bg-orange-600"
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-blue-500 px-4 text-xs font-bold text-white hover:bg-blue-600"
         >
           <PhoneCall className="h-4 w-4" aria-hidden="true" />
           New phone booking
@@ -275,7 +275,7 @@ export const DispatchConsole: React.FC = () => {
                     aria-pressed={activeColumnId === g.column.id}
                     className={`shrink-0 min-h-[44px] px-4 rounded-full text-xs font-bold border transition-colors ${
                       activeColumnId === g.column.id
-                        ? 'bg-orange-500 text-white border-orange-500'
+                        ? 'bg-blue-500 text-white border-blue-500'
                         : 'bg-[#12141c] text-slate-300 border-white/10'
                     }`}
                   >
@@ -375,7 +375,7 @@ export const DispatchConsole: React.FC = () => {
               return (
               <div key={t.id} className="bg-[#12141c] border border-white/10 rounded-xl p-4 space-y-2">
                 <div className="flex items-center gap-2">
-                  <Wrench className="w-4 h-4 text-orange-400" />
+                  <Wrench className="w-4 h-4 text-blue-400" />
                   <p className="font-bold text-sm">{t.name}</p>
                 </div>
                 <p className="text-xs text-slate-400">{t.vanNumber || 'No van #'}</p>
@@ -541,7 +541,7 @@ const JobCard: React.FC<{
       aria-pressed={selected}
       className={`w-full text-left rounded-xl border p-3 transition-colors ${
         selected
-          ? 'border-orange-500 bg-orange-500/10'
+          ? 'border-blue-500 bg-blue-500/10'
           : 'border-white/10 bg-[#12141c] hover:border-white/25'
       }`}
     >
@@ -594,7 +594,7 @@ const JobCard: React.FC<{
       )}
 
       {booking.claimedBy && (
-        <p className="text-[11px] font-semibold text-orange-400 mt-2 truncate">
+        <p className="text-[11px] font-semibold text-blue-400 mt-2 truncate">
           {getAssignedTechName(booking, techs)}
         </p>
       )}
@@ -776,7 +776,7 @@ const BookingDetail: React.FC<BookingDetailProps> = ({
               href={googleMapsSearchUrl(booking.customerAddress)}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 text-orange-400 hover:underline inline-flex items-center gap-0.5"
+              className="ml-2 text-blue-400 hover:underline inline-flex items-center gap-0.5"
             >
               Maps <ExternalLink className="w-3 h-3" />
             </a>
@@ -797,7 +797,7 @@ const BookingDetail: React.FC<BookingDetailProps> = ({
           </p>
         )}
         {(booking.preferredDate || booking.preferredTimeWindow) && (
-          <p className="text-xs text-orange-300 font-semibold">
+          <p className="text-xs text-blue-300 font-semibold">
             Scheduled:{' '}
             {[booking.preferredDate, booking.preferredTimeWindow].filter(Boolean).join(' · ')}
           </p>
@@ -838,7 +838,7 @@ const BookingDetail: React.FC<BookingDetailProps> = ({
           href={apDataJobUrl({ referenceCode: booking.id, vin: booking.vin, vehicle: booking.vehicle, issueDescription: booking.issueDescription })}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-orange-400 hover:underline"
+          className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:underline"
         >
           <BookOpen className="w-3.5 h-3.5" /> Open in AP Data
         </a>
@@ -851,7 +851,7 @@ const BookingDetail: React.FC<BookingDetailProps> = ({
             <li key={s}>{s}</li>
           ))}
         </ul>
-        <p className="text-sm font-bold text-orange-400 mt-2">
+        <p className="text-sm font-bold text-blue-400 mt-2">
           Quoted ${booking.totalEstimate.toFixed(2)}
           {booking.capturedAmountCents
             ? ` · Collected ${formatMoney(booking.capturedAmountCents)}`

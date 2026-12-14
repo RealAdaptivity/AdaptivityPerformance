@@ -80,7 +80,7 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
             <span>Get in Touch — We Respond Fast</span>
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">
-            Contact <span className="text-orange-500">Adaptivity</span>
+            Contact <span className="text-blue-500">Adaptivity</span>
           </h2>
           <p className="text-slate-600 text-sm">
             Send us a message and we'll get back to you within 1 hour ({BUSINESS_HOURS.label} daily) — or call for immediate dispatch.
@@ -94,14 +94,14 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
             {/* Quick contact cards */}
             <a
               href={SITE_PHONE_TEL}
-              className="flex items-start gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-orange-500/40 transition-colors group"
+              className="flex items-start gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-blue-500/40 transition-colors group"
             >
-              <div className="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center flex-shrink-0">
-                <Phone className="w-5 h-5 text-orange-600" />
+              <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center flex-shrink-0">
+                <Phone className="w-5 h-5 text-blue-600" />
               </div>
               <div>
                 <div className="text-xs text-slate-600 font-bold uppercase tracking-wider">Call or Text</div>
-                <div className="font-bold text-slate-900 text-lg group-hover:text-orange-600 transition-colors">{SITE_PHONE_DISPLAY}</div>
+                <div className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors">{SITE_PHONE_DISPLAY}</div>
                 <div className="text-xs text-slate-500">Open every day · {BUSINESS_HOURS.label}</div>
               </div>
             </a>
@@ -161,7 +161,7 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
               <button
                 id="contact-book-now-btn"
                 onClick={onOpenBooking}
-                className="w-full py-3.5 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-orange-500/20 transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center justify-center gap-2"
               >
                 <Wrench className="w-4 h-4" />
                 Skip the Form — Book Online
@@ -180,7 +180,7 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
                   <h3 className="font-heading text-xl font-extrabold text-slate-900">Message Received!</h3>
                   <p className="text-slate-600 text-sm leading-relaxed max-w-sm mx-auto">
                     We'll reach out within 1 hour. For immediate service, call us directly at{' '}
-                    <a href={SITE_PHONE_TEL} className="text-orange-600 font-bold hover:underline">{SITE_PHONE_DISPLAY}</a>.
+                    <a href={SITE_PHONE_TEL} className="text-blue-600 font-bold hover:underline">{SITE_PHONE_DISPLAY}</a>.
                   </p>
                   <button
                     onClick={() => setFormState('idle')}
@@ -197,7 +197,7 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="contact-name" className="block text-xs font-bold text-slate-700 mb-1.5">
-                        Full Name <span className="text-orange-600">*</span>
+                        Full Name <span className="text-blue-600">*</span>
                       </label>
                       <input
                         id="contact-name"
@@ -206,12 +206,12 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
                         value={name}
                         onChange={e => setName(e.target.value)}
                         placeholder="John Doe"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-500 focus:outline-none transition-colors"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none transition-colors"
                       />
                     </div>
                     <div>
                       <label htmlFor="contact-phone" className="block text-xs font-bold text-slate-700 mb-1.5">
-                        Phone Number <span className="text-orange-600">*</span>
+                        Phone Number <span className="text-blue-600">*</span>
                       </label>
                       <input
                         id="contact-phone"
@@ -220,7 +220,7 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
                         value={phone}
                         onChange={e => setPhone(e.target.value)}
                         placeholder="(214) 555-0100"
-                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-500 focus:outline-none transition-colors"
+                        className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -236,14 +236,14 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
                       value={email}
                       onChange={e => setEmail(e.target.value)}
                       placeholder="you@email.com"
-                      className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-500 focus:outline-none transition-colors"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none transition-colors"
                     />
                   </div>
 
                   {/* Vehicle */}
                   <div>
                     <label htmlFor="contact-vehicle" className="block text-xs font-bold text-slate-700 mb-1.5">
-                      <Car className="w-3.5 h-3.5 inline mr-1 text-orange-600" />
+                      <Car className="w-3.5 h-3.5 inline mr-1 text-blue-600" />
                       Your Vehicle (Year / Make / Model)
                     </label>
                     <input
@@ -252,14 +252,14 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
                       value={vehicle}
                       onChange={e => setVehicle(e.target.value)}
                       placeholder="e.g. 2021 Ford F-150 XLT"
-                      className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-500 focus:outline-none transition-colors"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none transition-colors"
                     />
                   </div>
 
                   {/* Issue */}
                   <div>
                     <label htmlFor="contact-issue" className="block text-xs font-bold text-slate-700 mb-1.5">
-                      What's going on? <span className="text-orange-600">*</span>
+                      What's going on? <span className="text-blue-600">*</span>
                     </label>
                     <textarea
                       id="contact-issue"
@@ -268,7 +268,7 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
                       value={issue}
                       onChange={e => setIssue(e.target.value)}
                       placeholder="Describe what you're experiencing — check engine light, noise, service needed, etc."
-                      className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-orange-500 focus:outline-none transition-colors resize-none"
+                      className="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none transition-colors resize-none"
                     />
                   </div>
 
@@ -276,7 +276,7 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
                       request, and a single remaining option is a statement, not a
                       choice, so the picker is gone with them. */}
                   <div className="flex items-center gap-2 text-xs text-slate-600 bg-white border border-slate-200 rounded-xl px-3 py-2.5">
-                    <MessageSquare className="w-3.5 h-3.5 text-orange-600 shrink-0" />
+                    <MessageSquare className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                     <span>We&apos;ll text you back at the number above.</span>
                   </div>
 
@@ -301,7 +301,7 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
                           name="sms-consent"
                           checked={smsConsent === 'yes'}
                           onChange={() => setSmsConsent(smsConsent === 'yes' ? null : 'yes')}
-                          className="mt-0.5 accent-orange-500 w-4 h-4 cursor-pointer shrink-0"
+                          className="mt-0.5 accent-blue-500 w-4 h-4 cursor-pointer shrink-0"
                         />
                         <span className="text-[11.5px] font-medium">{SMS_CONSENT_YES}</span>
                       </label>
@@ -312,7 +312,7 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
                           name="sms-consent"
                           checked={smsConsent === 'no'}
                           onChange={() => setSmsConsent(smsConsent === 'no' ? null : 'no')}
-                          className="mt-0.5 accent-orange-500 w-4 h-4 cursor-pointer shrink-0"
+                          className="mt-0.5 accent-blue-500 w-4 h-4 cursor-pointer shrink-0"
                         />
                         <span className="text-[11.5px]">{SMS_CONSENT_NO}</span>
                       </label>
@@ -320,7 +320,7 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
 
                     <p className="text-[11px] text-slate-500 pt-1">
                       See our{' '}
-                      <a href="/privacy" className="text-orange-600 underline hover:text-orange-700">
+                      <a href="/privacy" className="text-blue-600 underline hover:text-blue-700">
                         Privacy Policy
                       </a>{' '}
                       for details on how we handle your information.
@@ -337,7 +337,7 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
                     id="contact-submit-btn"
                     type="submit"
                     disabled={formState === 'submitting'}
-                    className="w-full py-3.5 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 disabled:opacity-60 text-white font-bold text-sm rounded-xl shadow-lg shadow-orange-500/20 transition-all flex items-center justify-center gap-2"
+                    className="w-full py-3.5 bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 disabled:opacity-60 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-500/20 transition-all flex items-center justify-center gap-2"
                   >
                     {formState === 'submitting' ? (
                       <><Loader2 className="w-4 h-4 animate-spin" /> Sending…</>
@@ -348,8 +348,8 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
 
                   <p className="text-[11px] text-slate-500 text-center">
                     By submitting, you agree to our{' '}
-                    <a href="/terms" className="text-orange-600 hover:underline">Terms of Service</a> and{' '}
-                    <a href="/privacy" className="text-orange-600 hover:underline">Privacy Policy</a>.
+                    <a href="/terms" className="text-blue-600 hover:underline">Terms of Service</a> and{' '}
+                    <a href="/privacy" className="text-blue-600 hover:underline">Privacy Policy</a>.
                   </p>
                 </form>
               )}

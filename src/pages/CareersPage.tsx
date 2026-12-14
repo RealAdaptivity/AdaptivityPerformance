@@ -20,15 +20,15 @@ export const CareersPage: React.FC<Props> = ({ onOpenRecruitment, onOpenPartnerA
   return (
     <div className="bg-white">
       <section className="pt-14 pb-12 border-b border-slate-200 relative overflow-hidden">
-        <div className="absolute top-10 left-1/4 w-72 h-72 bg-orange-500/10 blur-[100px] rounded-full pointer-events-none" />
+        <div className="absolute top-10 left-1/4 w-72 h-72 bg-blue-500/10 blur-[100px] rounded-full pointer-events-none" />
         <div className="container mx-auto px-4 relative z-10 max-w-3xl text-center space-y-4">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-500/10 border border-orange-500/30 px-3.5 py-1.5 rounded-full">
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-500/10 border border-blue-500/30 px-3.5 py-1.5 rounded-full">
             <Briefcase className="w-3.5 h-3.5" />
             Careers at Adaptivity
           </span>
           <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight">
             Build with us —{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-amber-500">
               now and next
             </span>
           </h1>
@@ -76,7 +76,7 @@ export const CareersPage: React.FC<Props> = ({ onOpenRecruitment, onOpenPartnerA
                 <button
                   type="button"
                   onClick={onOpenRecruitment}
-                  className="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                  className="px-4 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold inline-flex items-center gap-1.5"
                 >
                   Apply as tech <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -167,7 +167,7 @@ export const CareersPage: React.FC<Props> = ({ onOpenRecruitment, onOpenPartnerA
               <span className="absolute top-4 right-4 text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-500/10 border border-amber-500/30 px-2 py-1 rounded-full">
                 Coming later
               </span>
-              <div className="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center text-orange-600">
+              <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-600">
                 <LayoutDashboard className="w-5 h-5" />
               </div>
               <h3 className="font-heading text-xl font-extrabold text-slate-900 pr-24">

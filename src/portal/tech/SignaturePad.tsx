@@ -100,7 +100,7 @@ export const SignaturePad: React.FC<Props> = ({ onChange, exportRef, disabled })
           type="button"
           onClick={clear}
           disabled={disabled || !hasInk}
-          className="min-h-[36px] px-2 text-sm font-semibold text-orange-700 disabled:text-zinc-400"
+          className="min-h-[36px] px-2 text-sm font-semibold text-blue-700 disabled:text-zinc-400"
         >
           Clear
         </button>

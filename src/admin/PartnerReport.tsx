@@ -71,9 +71,9 @@ export const PartnerReport: React.FC = () => {
                     </p>
                   </td>
                   <td className="px-3 py-2 text-right font-bold">{r.bookings30}</td>
-                  <td className="px-3 py-2 text-right text-orange-300">{money(r.paymentCents30)}</td>
+                  <td className="px-3 py-2 text-right text-blue-300">{money(r.paymentCents30)}</td>
                   <td className="px-3 py-2 text-right font-bold">{r.bookings90}</td>
-                  <td className="px-3 py-2 text-right text-orange-300">{money(r.paymentCents90)}</td>
+                  <td className="px-3 py-2 text-right text-blue-300">{money(r.paymentCents90)}</td>
                 </tr>
               ))
             )}
