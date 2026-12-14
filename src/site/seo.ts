@@ -65,7 +65,7 @@ export const GOOGLE_BUSINESS_PROFILE_NAME = 'Adaptivity Performance - Mobile Aut
  * the copy and the schema, and must also match the Google listing's hours.
  */
 export const BUSINESS_HOURS = {
-  opens: '08:00',
+  opens: '07:00',
   closes: '22:00',
   /** For display; derived so the label cannot drift from the times above. */
   get label(): string {
@@ -124,7 +124,7 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
   contact: {
     title: 'Contact Us | Mobile Mechanic Dispatch — Justin, TX',
     description:
-      `Same-day mobile dispatch, phone quotes, and 8AM–10PM support for Justin and the surrounding ${LOCAL_HUB.radiusMiles} miles. Call ${SITE_PHONE_DISPLAY}.`,
+      `Same-day mobile dispatch, phone quotes, and ${BUSINESS_HOURS.label} support for Justin and the surrounding ${LOCAL_HUB.radiusMiles} miles. Call ${SITE_PHONE_DISPLAY}.`,
     path: '/contact',
   },
   coverage: {
