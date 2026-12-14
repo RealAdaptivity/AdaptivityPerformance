@@ -14,7 +14,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { SiteLink } from '../site/SiteLink';
-import { BUSINESS_HOURS, GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
+import { BUSINESS_HOURS, GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL, AFTER_HOURS_NOTE } from '../site/seo';
 import {
   DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
   FIRST_RESPONDER_DISCOUNT_NOTE,
@@ -170,6 +170,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
               </li>
               <li>{PARTS_PICKUP_NOTE}</li>
               <li>{CUSTOMER_PARTS_NOTE}</li>
+              <li>{AFTER_HOURS_NOTE}</li>
               <li>{WEATHER_FEE_NOTE}</li>
               <li className="text-emerald-700">{FIRST_RESPONDER_DISCOUNT_NOTE}</li>
             </ul>

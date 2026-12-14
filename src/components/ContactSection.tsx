@@ -10,7 +10,8 @@ import {
   smsConsentRecord,
 } from '../content/smsConsent';
 import { supabase } from '../services/supabaseClient';
-import { BUSINESS_HOURS, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
+import { BUSINESS_HOURS, SITE_PHONE_DISPLAY, SITE_PHONE_TEL, AFTER_HOURS_EXTENSION, AFTER_HOURS_TEL } from '../site/seo';
+import { AFTER_HOURS_FEE_DOLLARS, TRAVEL_FEE_DOLLARS } from '../services/serviceCatalog';
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -103,6 +104,24 @@ export const ContactSection: React.FC<ContactFormProps> = ({ onOpenBooking }) =>
                 <div className="text-xs text-slate-600 font-bold uppercase tracking-wider">Call or Text</div>
                 <div className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors">{SITE_PHONE_DISPLAY}</div>
                 <div className="text-xs text-slate-500">Open every day · {BUSINESS_HOURS.label}</div>
+              </div>
+            </a>
+
+            <a
+              href={AFTER_HOURS_TEL}
+              className="flex items-start gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-blue-500/40 transition-colors group"
+            >
+              <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center flex-shrink-0">
+                <Phone className="w-5 h-5 text-blue-600" />
+              </div>
+              <div>
+                <div className="text-xs text-slate-600 font-bold uppercase tracking-wider">Emergency after hours</div>
+                <div className="font-bold text-slate-900 text-lg group-hover:text-blue-600 transition-colors">
+                  {SITE_PHONE_DISPLAY}, press {AFTER_HOURS_EXTENSION}
+                </div>
+                <div className="text-xs text-slate-500">
+                  ${AFTER_HOURS_FEE_DOLLARS} after-hours fee on top of the ${TRAVEL_FEE_DOLLARS} service fee
+                </div>
               </div>
             </a>
 

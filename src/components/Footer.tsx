@@ -1,12 +1,12 @@
 import React from 'react';
-import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS, TRAVEL_FEE_DOLLARS } from '../services/serviceCatalog';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS, TRAVEL_FEE_DOLLARS, AFTER_HOURS_FEE_DOLLARS } from '../services/serviceCatalog';
 import { LOCAL_HUB } from '../site/localSeo';
 import { Phone, MapPin, ShieldCheck, Mail, Smartphone, Star } from 'lucide-react';
 import { StoreBadgeLinks } from './StoreBadgeLinks';
 import { SiteLink } from '../site/SiteLink';
 import { BUSINESS_EMAIL, LEGAL_ENTITY_ADDRESS, LEGAL_ENTITY_NAME } from '../content/businessIdentity';
 import { CUSTOMER_APP_LIVE } from '../config/customerAppLinks';
-import { BUSINESS_HOURS, CITY_LANDINGS, GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL, SOCIAL_PROFILES, cityPath } from '../site/seo';
+import { BUSINESS_HOURS, CITY_LANDINGS, GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL, SOCIAL_PROFILES, cityPath, AFTER_HOURS_EXTENSION, AFTER_HOURS_TEL } from '../site/seo';
 
 interface FooterProps {
   onOpenBooking: () => void;
@@ -97,6 +97,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             </div>
             <p className="text-[11px] text-slate-500 pt-1">
               Mobile dispatch every day, {BUSINESS_HOURS.label}, anywhere inside our {LOCAL_HUB.radiusMiles}-mile radius.
+            </p>
+            <p className="text-[11px] text-slate-600 pt-1">
+              <strong className="text-slate-900">Emergency after hours?</strong> Call{' '}
+              <a href={AFTER_HOURS_TEL} className="font-bold text-blue-600 hover:underline">
+                {SITE_PHONE_DISPLAY}, press {AFTER_HOURS_EXTENSION}
+              </a>
+              . ${AFTER_HOURS_FEE_DOLLARS} after-hours fee on top of the ${TRAVEL_FEE_DOLLARS} service fee.
             </p>
           </div>
 

@@ -1,6 +1,7 @@
 /** Site SEO helpers — document title, meta, city landings. */
 import { LOCAL_CITIES, LOCAL_HUB, cityPathOf, type LocalCity } from './localSeo';
 import {
+  AFTER_HOURS_FEE_DOLLARS,
   DIAGNOSTIC_FEE_DOLLARS,
   DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
   FIRST_RESPONDER_DISCOUNT_NOTE,
@@ -81,6 +82,12 @@ export const BUSINESS_HOURS = {
     return `${fmt(this.opens)}\u2013${fmt(this.closes)}`;
   },
 } as const;
+
+/** After-hours emergency line: the business number, extension 3. The `,3`
+ *  in the tel: link makes the phone dial the extension after the call connects. */
+export const AFTER_HOURS_EXTENSION = '3';
+export const AFTER_HOURS_TEL = `tel:${SITE_PHONE_E164},${AFTER_HOURS_EXTENSION}`;
+export const AFTER_HOURS_NOTE = `Emergency after hours? Call ${SITE_PHONE_DISPLAY} and press ${AFTER_HOURS_EXTENSION}. After-hours service is $${AFTER_HOURS_FEE_DOLLARS} on top of the $${TRAVEL_FEE_DOLLARS} service fee.`;
 
 export type SocialProfile = { label: string; url: string };
 
@@ -242,6 +249,10 @@ export const SITE_FAQS = [
   {
     q: 'Can I supply my own parts?',
     a: CUSTOMER_PARTS_NOTE,
+  },
+  {
+    q: 'Do you offer emergency service after hours?',
+    a: `Yes. Outside our ${BUSINESS_HOURS.label} hours, call ${SITE_PHONE_DISPLAY} and press ${AFTER_HOURS_EXTENSION} for emergency service. After-hours service is $${AFTER_HOURS_FEE_DOLLARS} on top of the $${TRAVEL_FEE_DOLLARS} service fee, and your tech confirms the price before any work starts.`,
   },
   {
     q: 'Do you charge a diagnostic fee?',

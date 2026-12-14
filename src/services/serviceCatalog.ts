@@ -98,6 +98,10 @@ export const PARTS_PICKUP_FEE_PERCENT = 10;
 /** The parts pickup fee as a customer reads it. */
 export const PARTS_PICKUP_NOTE = `When your repair needs parts we supply, a parts pickup fee of ${PARTS_PICKUP_FEE_PERCENT}% of the parts cost covers the trip to get them. It is included in your repair quote before any work starts.`;
 
+/** After-hours emergency call-out, on top of the service fee. Customers reach
+ *  it by calling the business line and pressing 3 (Dec 2026). */
+export const AFTER_HOURS_FEE_DOLLARS = 40;
+
 /** Customer-supplied parts: a fee applies, and the amount is deliberately not
  *  published — the tech quotes it with the repair (Dec 2026 owner decision). */
 export const CUSTOMER_PARTS_NOTE = 'Supplying your own parts? A customer-supplied parts fee applies — your tech includes it in your quote before any work starts. Customer-supplied parts are not covered by our warranty.';
