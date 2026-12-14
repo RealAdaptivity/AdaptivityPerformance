@@ -1,9 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { LOCAL_HUB } from '../site/localSeo';
 import {
   CalendarCheck,
   Phone,
-  Clock,
   ShieldCheck,
   UserPlus,
   Building2,
@@ -16,7 +14,7 @@ import {
 } from 'lucide-react';
 import { SiteLink } from '../site/SiteLink';
 import { navigateSite, useSitePage } from '../site/siteRoute';
-import { BUSINESS_HOURS, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
 import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
@@ -78,21 +76,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-50 bg-black border-b border-white/10 shadow-lg">
-      <div className="bg-gradient-to-r from-blue-800 via-blue-600 to-blue-800 text-white text-xs py-1.5 px-4 font-medium">
-        <div className="container mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center space-x-2 min-w-0">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping flex-shrink-0" />
-            <span className="truncate">
-              <strong>NOW ACTIVE:</strong> 100% Mobile Service within <strong>{LOCAL_HUB.radiusMiles} miles</strong> of <strong>Justin, TX</strong>
-            </span>
-          </div>
-          <span className="hidden sm:flex items-center space-x-1.5 flex-shrink-0 opacity-95 text-[11px] font-bold">
-            <Clock className="w-3.5 h-3.5" />
-            <span>Mobile Dispatch · {BUSINESS_HOURS.label} Daily</span>
-          </span>
-        </div>
-      </div>
-
       <div className="container mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
         <SiteLink to="home" className="group min-w-0 flex-1">
           <BrandLogo withWordmark size={40} />
