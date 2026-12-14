@@ -5,6 +5,7 @@ import {
   DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
   FIRST_RESPONDER_DISCOUNT_NOTE,
   LABOR_RATE_PER_HOUR_DOLLARS,
+  CUSTOMER_PARTS_NOTE,
   PARTS_PICKUP_NOTE,
   TRAVEL_FEE_DOLLARS,
   WEATHER_FEE_DOLLARS,
@@ -236,7 +237,11 @@ export const SITE_FAQS = [
   },
   {
     q: 'Is there a charge for picking up parts?',
-    a: `${PARTS_PICKUP_NOTE} Parts you supply yourself have no pickup fee (and no parts warranty).`,
+    a: `${PARTS_PICKUP_NOTE} Parts you supply yourself have no pickup fee, but a customer-supplied parts fee applies, quoted before work starts (and those parts carry no warranty).`,
+  },
+  {
+    q: 'Can I supply my own parts?',
+    a: CUSTOMER_PARTS_NOTE,
   },
   {
     q: 'Do you charge a diagnostic fee?',

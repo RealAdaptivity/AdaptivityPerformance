@@ -19,6 +19,7 @@ import {
   DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
   FIRST_RESPONDER_DISCOUNT_NOTE,
   LABOR_RATE_PER_HOUR_DOLLARS,
+  CUSTOMER_PARTS_NOTE,
   PARTS_PICKUP_NOTE,
   TRAVEL_FEE_DOLLARS,
   WEATHER_FEE_NOTE,
@@ -168,6 +169,7 @@ export const AboutUsSection: React.FC<AboutUsSectionProps> = ({
                 on qualifying repairs, subject to lender approval — ask your tech when you pay.
               </li>
               <li>{PARTS_PICKUP_NOTE}</li>
+              <li>{CUSTOMER_PARTS_NOTE}</li>
               <li>{WEATHER_FEE_NOTE}</li>
               <li className="text-emerald-700">{FIRST_RESPONDER_DISCOUNT_NOTE}</li>
             </ul>

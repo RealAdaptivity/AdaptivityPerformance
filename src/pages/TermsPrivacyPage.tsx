@@ -122,7 +122,7 @@ export const TermsPrivacyPage: React.FC = () => {
                 <ShieldOff className="w-4 h-4" /> Customer-Supplied & Aftermarket Parts
               </div>
               <p className="text-slate-700 leading-relaxed">
-                We are <strong>NOT responsible</strong> for premature failure, defect, fitment issues, noise, or secondary damage caused by customer-supplied parts, eBay/Amazon knockoff components, or unbranded aftermarket items. Labor is for installation only.
+                We are <strong>NOT responsible</strong> for premature failure, defect, fitment issues, noise, or secondary damage caused by customer-supplied parts, eBay/Amazon knockoff components, or unbranded aftermarket items. Labor is for installation only, and a customer-supplied parts fee applies, quoted before work starts.
               </p>
             </div>
 

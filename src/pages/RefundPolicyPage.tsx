@@ -132,7 +132,7 @@ export const RefundPolicyPage: React.FC = () => {
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
               <h4 className="font-bold text-slate-900 text-sm">Customer-Supplied Parts Disclaimer</h4>
               <p className="text-slate-700 leading-relaxed">
-                While we install customer-supplied parts upon request, our warranty and refund policy applies strictly to our installation labor. We cannot warrant, return, or refund parts purchased independently by the customer from third-party vendors.
+                While we install customer-supplied parts upon request (a customer-supplied parts fee applies, quoted before work starts), our warranty and refund policy applies strictly to our installation labor. We cannot warrant, return, or refund parts purchased independently by the customer from third-party vendors.
               </p>
             </div>
           </div>

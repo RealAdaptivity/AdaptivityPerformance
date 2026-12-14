@@ -57,6 +57,7 @@ import {
   BOOKABLE_SERVICE_CATALOG,
   TRAVEL_FEE_DOLLARS,
   WEATHER_FEE_NOTE,
+  CUSTOMER_PARTS_NOTE,
   PARTS_PICKUP_NOTE,
   FIRST_RESPONDER_DISCOUNT_NOTE,
   getCatalogById,
@@ -656,7 +657,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         No card needed. Pay your tech in person when the job is done. Any repair is quoted before it starts; the
         diagnostic is its own charge and is not applied toward the repair.
         {charges.travel ? ` ${WEATHER_FEE_NOTE}` : ''}
-        {` ${PARTS_PICKUP_NOTE}`}
+        {` ${PARTS_PICKUP_NOTE} ${CUSTOMER_PARTS_NOTE}`}
         {` ${FIRST_RESPONDER_DISCOUNT_NOTE}`}
       </p>
     </div>
