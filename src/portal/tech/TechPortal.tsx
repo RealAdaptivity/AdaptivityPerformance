@@ -27,7 +27,6 @@ type TechPortalProps = {
   profile: PortalProfile;
   onSignOut: () => void;
   adminViewAs?: 'tech';
-  onSwitchAdminView?: () => void;
   /** 'settings' opens on Me; anything else on Today. */
   initialTab?: string;
 };
@@ -36,7 +35,6 @@ export const TechPortal: React.FC<TechPortalProps> = ({
   profile,
   onSignOut,
   adminViewAs,
-  onSwitchAdminView,
   initialTab = 'jobs',
 }) => {
   const api = useTechJobs();
@@ -133,7 +131,7 @@ export const TechPortal: React.FC<TechPortalProps> = ({
       />
     );
   } else if (api.loading) {
-    body = <p className="py-10 text-center text-sm text-slate-400">Loading your jobs…</p>;
+    body = <p className="py-10 text-center text-sm text-slate-600">Loading your jobs…</p>;
   } else if (view && viewJob && view.kind === 'job') {
     body = (
       <TechJobScreen
@@ -188,27 +186,19 @@ export const TechPortal: React.FC<TechPortalProps> = ({
   ];
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[#0b0c10] text-slate-100">
+    <div className="flex min-h-[100dvh] flex-col bg-slate-50 text-slate-900">
       {adminViewAs && (
-        <div className="border-b border-amber-500/30 bg-amber-950/40 px-4 py-2 text-center text-xs text-amber-100">
+        <div className="border-b border-amber-500/30 bg-amber-50 px-4 py-2 text-center text-xs text-amber-800">
           Admin account — viewing as a technician
-          {onSwitchAdminView && (
-            <>
-              {' · '}
-              <button type="button" onClick={onSwitchAdminView} className="font-semibold text-blue-300 underline">
-                Continue as customer instead
-              </button>
-            </>
-          )}
           {' · '}
-          <a href={adminHref} className="font-semibold text-blue-300 underline">
+          <a href={adminHref} className="font-semibold text-blue-700 underline">
             Dispatch console
           </a>
         </div>
       )}
 
       {!inFlow && (
-        <header className="sticky top-0 z-30 border-b border-white/[0.06] bg-[#0b0c10]/95 backdrop-blur">
+        <header className="sticky top-0 z-30 bg-black text-white">
           <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-2.5">
             <div className="flex min-w-0 items-center gap-2.5">
               <BrandLogo size={34} />
@@ -228,11 +218,11 @@ export const TechPortal: React.FC<TechPortalProps> = ({
               aria-label={api.shift.onShift ? 'On shift. Tap to clock out.' : 'Off shift. Tap to clock in.'}
               className={`flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border px-3 text-[13px] font-semibold disabled:opacity-60 ${
                 api.shift.onShift
-                  ? 'border-emerald-400/35 bg-emerald-400/10 text-emerald-200'
-                  : 'border-white/15 bg-white/[0.04] text-slate-300'
+                  ? 'border-emerald-400/40 bg-emerald-400/15 text-emerald-300'
+                  : 'border-white/20 bg-white/10 text-white'
               }`}
             >
-              <span className={`h-2 w-2 rounded-full ${api.shift.onShift ? 'bg-emerald-400' : 'bg-zinc-500'}`} />
+              <span className={`h-2 w-2 rounded-full ${api.shift.onShift ? 'bg-emerald-400' : 'bg-slate-400'}`} />
               {api.shiftBusy ? 'Saving…' : api.shift.onShift ? `On shift · ${shiftElapsedLabel(api.shift.since)}` : 'Clock in'}
             </button>
           </div>
@@ -252,7 +242,7 @@ export const TechPortal: React.FC<TechPortalProps> = ({
           <div
             role="status"
             className={`mb-4 flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${
-              api.notice.tone === 'ok' ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-100' : 'border-amber-500/30 bg-amber-500/10 text-amber-100'
+              api.notice.tone === 'ok' ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-800' : 'border-amber-500/30 bg-amber-500/10 text-amber-800'
             }`}
           >
             <span>{api.notice.text}</span>
@@ -278,7 +268,7 @@ export const TechPortal: React.FC<TechPortalProps> = ({
       )}
 
       {!inFlow && (
-        <nav aria-label="Tech portal" className="fixed inset-x-0 bottom-0 z-30 border-t border-white/[0.08] bg-[#0e1016] pb-[env(safe-area-inset-bottom)]">
+        <nav aria-label="Tech portal" className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)]">
           <div className="mx-auto flex max-w-2xl px-1.5">
             {tabs.map((t) => (
               <button
@@ -287,7 +277,7 @@ export const TechPortal: React.FC<TechPortalProps> = ({
                 onClick={() => goTab(t.id)}
                 aria-current={tab === t.id ? 'page' : undefined}
                 className={`flex min-h-[58px] flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${
-                  tab === t.id ? 'text-brand-soft' : 'text-slate-400 hover:text-slate-200'
+                  tab === t.id ? 'text-brand' : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
                 {t.icon}

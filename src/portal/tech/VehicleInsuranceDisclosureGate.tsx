@@ -65,17 +65,17 @@ export const VehicleInsuranceDisclosureGate: React.FC<Props> = ({ onSigned, disa
       <div className="mb-4 rounded-2xl border border-sky-500/40 bg-sky-500/10 p-4">
         <div className="flex items-start gap-3">
           <div className="w-9 h-9 shrink-0 rounded-xl bg-sky-500/20 flex items-center justify-center">
-            <Car className="w-4 h-4 text-sky-300" />
+            <Car className="w-4 h-4 text-sky-700" />
           </div>
           <div className="min-w-0 space-y-1">
-            <h3 className="text-sm font-bold text-sky-100">{headline}</h3>
-            <p className="text-[11px] text-sky-200/80 leading-relaxed">{detail}</p>
+            <h3 className="text-sm font-bold text-sky-700">{headline}</h3>
+            <p className="text-[11px] text-sky-700 leading-relaxed">{detail}</p>
           </div>
         </div>
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="mt-3 w-full py-3 rounded-xl bg-sky-400 text-[#12141c] text-xs font-bold"
+          className="mt-3 w-full py-3 rounded-xl bg-sky-400 text-slate-900 text-xs font-bold"
         >
           {status.signedAt ? 'Update my insurance details →' : 'Read & sign the disclosure →'}
         </button>

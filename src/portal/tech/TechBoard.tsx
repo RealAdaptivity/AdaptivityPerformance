@@ -13,8 +13,8 @@ const chip = 'inline-flex min-h-[24px] items-center rounded-full px-2.5 text-xs 
 export const ShiftBanner: React.FC<{ api: TechJobsApi }> = ({ api }) =>
   api.shift.onShift ? null : (
     <div className="flex items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3">
-      <p className="text-sm leading-snug text-amber-100">
-        <strong className="block text-amber-200">You’re off shift</strong>
+      <p className="text-sm leading-snug text-amber-800">
+        <strong className="block text-amber-700">You’re off shift</strong>
         Clock in to claim jobs.
       </p>
       <button
@@ -38,22 +38,22 @@ export const NowCard: React.FC<{
   const onSite = job.status === 'ON_SITE';
   const busy = api.busyJobId === job.id;
   return (
-    <div className="space-y-3.5 rounded-[20px] border border-brand/45 bg-[#12141c] p-4">
+    <div className="space-y-3.5 rounded-[20px] border border-brand/45 bg-white p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <span className={`${chip} ${onSite ? 'bg-violet-500/20 text-violet-200' : 'bg-brand/15 text-blue-200'}`}>
+          <span className={`${chip} ${onSite ? 'bg-violet-500/20 text-violet-700' : 'bg-brand/15 text-blue-800'}`}>
             {onSite ? 'On site' : 'On the way'} · {whenLabel(job.preferredDate, job.preferredTimeWindow, todayISODate())}
           </span>
           <h3 className="mt-2 font-heading text-[22px] font-bold leading-tight">{primaryService(job)}</h3>
-          <p className="text-[15px] text-slate-300">{job.vehicle}</p>
+          <p className="text-[15px] text-slate-700">{job.vehicle}</p>
         </div>
-        <span className="shrink-0 font-heading text-xs text-slate-400">{job.referenceCode}</span>
+        <span className="shrink-0 font-heading text-xs text-slate-600">{job.referenceCode}</span>
       </div>
       <p className="flex items-start gap-2.5 text-[15px] leading-snug">
-        <MapPin className="mt-0.5 h-[18px] w-[18px] shrink-0 text-brand-soft" aria-hidden="true" />
+        <MapPin className="mt-0.5 h-[18px] w-[18px] shrink-0 text-blue-700" aria-hidden="true" />
         <span>
           {job.address}
-          <span className="block text-[13px] text-slate-400">{job.customer}</span>
+          <span className="block text-[13px] text-slate-600">{job.customer}</span>
         </span>
       </p>
       <div className="grid grid-cols-3 gap-2">
@@ -68,18 +68,18 @@ export const NowCard: React.FC<{
         {job.phone ? (
           <a
             href={`tel:${job.phone}`}
-            className="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-white/[0.14] text-[15px] font-semibold"
+            className="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-slate-200 text-[15px] font-semibold"
           >
             <Phone className="h-[18px] w-[18px]" aria-hidden="true" /> Call
           </a>
         ) : (
-          <span className="flex min-h-[48px] items-center justify-center rounded-[14px] border border-white/[0.08] text-sm text-slate-500">No phone</span>
+          <span className="flex min-h-[48px] items-center justify-center rounded-[14px] border border-slate-200 text-sm text-slate-500">No phone</span>
         )}
         <button
           type="button"
           onClick={onText}
           disabled={!job.phone}
-          className="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-white/[0.14] text-[15px] font-semibold disabled:opacity-40"
+          className="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-slate-200 text-[15px] font-semibold disabled:opacity-40"
         >
           <MessageSquare className="h-[18px] w-[18px]" aria-hidden="true" /> Text
         </button>
@@ -88,7 +88,7 @@ export const NowCard: React.FC<{
         <button
           type="button"
           onClick={onOpen}
-          className="flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-slate-100 font-heading text-[17px] font-bold text-[#0b0c10]"
+          className="flex min-h-[56px] w-full items-center justify-center rounded-2xl bg-black font-heading text-[17px] font-bold text-white"
         >
           Open job &amp; get paid
         </button>
@@ -98,14 +98,14 @@ export const NowCard: React.FC<{
             type="button"
             disabled={busy}
             onClick={() => void api.markArrived(job).then(onOpen)}
-            className="flex min-h-[56px] items-center justify-center rounded-2xl bg-slate-100 font-heading text-[17px] font-bold text-[#0b0c10] disabled:opacity-60"
+            className="flex min-h-[56px] items-center justify-center rounded-2xl bg-black font-heading text-[17px] font-bold text-white disabled:opacity-60"
           >
             {busy ? 'Saving…' : 'I’ve arrived'}
           </button>
           <button
             type="button"
             onClick={onOpen}
-            className="min-h-[56px] rounded-2xl border border-white/[0.14] px-4 text-[15px] font-semibold"
+            className="min-h-[56px] rounded-2xl border border-slate-200 px-4 text-[15px] font-semibold"
           >
             Details
           </button>
@@ -128,17 +128,17 @@ export const OpenJobCard: React.FC<{
     <div className={`${cardClass} flex items-center gap-3 p-3.5 ${mine ? '' : 'opacity-80'}`}>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap gap-1.5">
-          <span className={`${chip} ${isAsap(job) ? 'bg-red-500/15 text-red-200' : 'bg-white/[0.06] text-slate-300'}`}>
+          <span className={`${chip} ${isAsap(job) ? 'bg-red-500/15 text-red-700' : 'bg-slate-100 text-slate-700'}`}>
             {whenLabel(job.preferredDate, job.preferredTimeWindow, todayISODate())}
           </span>
           {mine ? (
-            <span className={`${chip} bg-emerald-500/12 text-emerald-200`}>Your specialty</span>
+            <span className={`${chip} bg-emerald-500/12 text-emerald-700`}>Your specialty</span>
           ) : (
-            <span className={`${chip} bg-amber-500/15 text-amber-200`}>Needs {match.chips.join(', ')}</span>
+            <span className={`${chip} bg-amber-500/15 text-amber-700`}>Needs {match.chips.join(', ')}</span>
           )}
         </div>
         <p className="mt-1.5 truncate text-base font-semibold">{primaryService(job)}</p>
-        <p className="truncate text-[13px] text-slate-400">
+        <p className="truncate text-[13px] text-slate-600">
           {job.vehicle}
           {town ? ` · ${town}` : ''}
           {job.locationType === 'shop' ? ' · shop drop-off' : ''}
@@ -149,7 +149,7 @@ export const OpenJobCard: React.FC<{
         disabled={busy || !api.shift.onShift}
         onClick={() => void api.claim(job).then((ok) => ok && onClaimed(job))}
         className={`min-h-[48px] min-w-[84px] shrink-0 rounded-[14px] text-[15px] font-bold disabled:opacity-40 ${
-          mine ? 'bg-brand text-white' : 'border border-white/[0.14] text-slate-100'
+          mine ? 'bg-brand text-white' : 'border border-slate-200 text-slate-900'
         }`}
       >
         {busy ? '…' : 'Claim'}
@@ -175,7 +175,7 @@ export const TodayScreen: React.FC<{
       <button
         type="button"
         onClick={onBook}
-        className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl border border-brand/45 bg-brand/10 text-[15px] font-bold text-blue-100 hover:bg-brand/15"
+        className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl border border-brand/45 bg-brand/10 text-[15px] font-bold text-blue-800 hover:bg-brand/15"
       >
         <CalendarPlus className="h-5 w-5" aria-hidden="true" /> Book an appointment
       </button>
@@ -186,7 +186,7 @@ export const TodayScreen: React.FC<{
         {now ? (
           <NowCard job={now} api={api} onOpen={() => onOpenJob(now.id)} onText={() => onTextOnTheWay(now)} />
         ) : (
-          <div className={`${cardClass} p-5 text-[15px] text-slate-300`}>
+          <div className={`${cardClass} p-5 text-[15px] text-slate-700`}>
             No job in progress. {open.length ? 'Claim one below.' : 'New jobs show up here and by text.'}
           </div>
         )}
@@ -206,11 +206,11 @@ export const TodayScreen: React.FC<{
             >
               <span className="min-w-0">
                 <span className="block truncate text-base font-semibold">{primaryService(j)}</span>
-                <span className="block truncate text-[13px] text-slate-400">
+                <span className="block truncate text-[13px] text-slate-600">
                   {whenLabel(j.preferredDate, j.preferredTimeWindow, todayISODate())} · {townOf(j.address) || j.address}
                 </span>
               </span>
-              <span className="text-sm font-semibold text-brand-soft">Open</span>
+              <span className="text-sm font-semibold text-blue-700">Open</span>
             </button>
           ))}
         </section>
@@ -224,11 +224,11 @@ export const TodayScreen: React.FC<{
           {booked.map((j) => (
             <div key={j.id} className={`${cardClass} flex items-center gap-3 p-3.5`}>
               <button type="button" onClick={() => onOpenJob(j.id)} className="min-w-0 flex-1 text-left">
-                <span className={`${chip} ${isAsap(j) ? 'bg-red-500/15 text-red-200' : 'bg-white/[0.06] text-slate-300'}`}>
+                <span className={`${chip} ${isAsap(j) ? 'bg-red-500/15 text-red-700' : 'bg-slate-100 text-slate-700'}`}>
                   {whenLabel(j.preferredDate, j.preferredTimeWindow, todayISODate())}
                 </span>
                 <span className="mt-1.5 block truncate text-base font-semibold">{primaryService(j)}</span>
-                <span className="block truncate text-[13px] text-slate-400">
+                <span className="block truncate text-[13px] text-slate-600">
                   {j.customer} · {townOf(j.address) || j.address}
                 </span>
               </button>
@@ -251,12 +251,12 @@ export const TodayScreen: React.FC<{
             Open jobs · {open.length}
           </h2>
           {open.length > 3 && (
-            <button type="button" onClick={onSeeOpen} className="min-h-[36px] text-sm font-semibold text-brand-soft">
+            <button type="button" onClick={onSeeOpen} className="min-h-[36px] text-sm font-semibold text-blue-700">
               See all
             </button>
           )}
         </div>
-        {open.length === 0 && <p className="text-sm text-slate-400">Nothing open right now.</p>}
+        {open.length === 0 && <p className="text-sm text-slate-600">Nothing open right now.</p>}
         {open.slice(0, 3).map((j) => (
           <OpenJobCard key={j.id} job={j} api={api} onClaimed={(job) => onOpenJob(job.id)} />
         ))}
@@ -276,12 +276,12 @@ export const OpenScreen: React.FC<{ api: TechJobsApi; onOpenJob: (id: string) =>
           type="button"
           onClick={() => void api.load()}
           aria-label="Refresh"
-          className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-300 hover:bg-white/5"
+          className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100"
         >
-          <RefreshCw className={`h-5 w-5 ${api.refreshing ? 'animate-spin text-brand-soft' : ''}`} aria-hidden="true" />
+          <RefreshCw className={`h-5 w-5 ${api.refreshing ? 'animate-spin text-blue-700' : ''}`} aria-hidden="true" />
         </button>
       </div>
-      {open.length === 0 && <p className="text-sm text-slate-400">Nothing open right now. You’ll get a text when a job comes in.</p>}
+      {open.length === 0 && <p className="text-sm text-slate-600">Nothing open right now. You’ll get a text when a job comes in.</p>}
       {open.map((j) => (
         <OpenJobCard key={j.id} job={j} api={api} onClaimed={(job) => onOpenJob(job.id)} />
       ))}
@@ -300,7 +300,7 @@ export const DoneScreen: React.FC<{
   return (
     <div className="space-y-3">
       <h2 className="font-heading text-xl font-bold">Done · {done.length}</h2>
-      {done.length === 0 && <p className="text-sm text-slate-400">Jobs you close show up here.</p>}
+      {done.length === 0 && <p className="text-sm text-slate-600">Jobs you close show up here.</p>}
       {done.map((j) => {
         const p = payments[j.id];
         const sent = p && (p.textedAt || p.emailedAt);
@@ -308,17 +308,17 @@ export const DoneScreen: React.FC<{
           <div key={j.id} className={`${cardClass} flex items-center gap-3 p-3.5`}>
             <div className="min-w-0 flex-1">
               <p className="truncate text-base font-semibold">{primaryService(j)}</p>
-              <p className="truncate text-[13px] text-slate-400">
+              <p className="truncate text-[13px] text-slate-600">
                 {j.customer} · {whenLabel(j.preferredDate, null, todayISODate())}
               </p>
-              <p className="mt-0.5 text-xs text-slate-400">
+              <p className="mt-0.5 text-xs text-slate-600">
                 {p ? (sent ? `Receipt sent${p.textedAt ? ' by text' : ''}${p.textedAt && p.emailedAt ? ' and' : ''}${p.emailedAt ? ' by email' : ''}` : 'Receipt not sent yet') : ''}
               </p>
             </div>
             <div className="shrink-0 text-right">
               <p className="font-heading text-lg font-bold">{p ? formatCents(p.totalCents) : `$${j.total.toFixed(2)}`}</p>
               {p && p.totalCents > 0 && (
-                <button type="button" onClick={() => onReceipt(j.id)} className="min-h-[36px] text-sm font-semibold text-brand-soft">
+                <button type="button" onClick={() => onReceipt(j.id)} className="min-h-[36px] text-sm font-semibold text-blue-700">
                   {sent ? 'Resend receipt' : 'Send receipt'}
                 </button>
               )}

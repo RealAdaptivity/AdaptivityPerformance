@@ -75,17 +75,17 @@ export const ContractorAgreementGate: React.FC<Props> = ({ onSigned, disabled })
       <div className="mb-4 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4">
         <div className="flex items-start gap-3">
           <div className="w-9 h-9 shrink-0 rounded-xl bg-amber-500/20 flex items-center justify-center">
-            <FileSignature className="w-4 h-4 text-amber-300" />
+            <FileSignature className="w-4 h-4 text-amber-700" />
           </div>
           <div className="min-w-0 space-y-1">
-            <h3 className="text-sm font-bold text-amber-100">{headline}</h3>
-            <p className="text-[11px] text-amber-200/80 leading-relaxed">{detail}</p>
+            <h3 className="text-sm font-bold text-amber-800">{headline}</h3>
+            <p className="text-[11px] text-amber-700 leading-relaxed">{detail}</p>
           </div>
         </div>
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="mt-3 w-full py-3 rounded-xl bg-amber-500 text-[#12141c] text-xs font-bold"
+          className="mt-3 w-full py-3 rounded-xl bg-amber-500 text-slate-900 text-xs font-bold"
         >
           Read &amp; sign the agreement →
         </button>

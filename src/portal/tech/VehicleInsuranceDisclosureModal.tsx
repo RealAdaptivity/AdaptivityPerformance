@@ -171,22 +171,22 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
   };
 
   const inputClass = (key: string) =>
-    `w-full bg-[#0b0c10] border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none ${
-      fieldErrors[key] ? 'border-red-500/70' : 'border-white/15 focus:border-blue-500'
+    `w-full bg-slate-50 border rounded-xl px-3 py-2.5 text-sm text-slate-900 focus:outline-none ${
+      fieldErrors[key] ? 'border-red-500/70' : 'border-slate-200 focus:border-blue-500'
     }`;
 
   return (
     <div className="fixed inset-0 z-[100] bg-black/80 flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="bg-[#12141c] w-full sm:max-w-2xl max-h-[95vh] rounded-t-3xl sm:rounded-3xl border border-white/10 flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between gap-3 p-4 border-b border-white/10 shrink-0">
+      <div className="bg-white w-full sm:max-w-2xl max-h-[95vh] rounded-t-3xl sm:rounded-3xl border border-slate-200 flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between gap-3 p-4 border-b border-slate-200 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <Car className="w-5 h-5 text-blue-400 shrink-0" />
+            <Car className="w-5 h-5 text-blue-700 shrink-0" />
             <div className="min-w-0">
-              <h2 className="text-sm font-bold text-white truncate">{DISCLOSURE_TITLE}</h2>
+              <h2 className="text-sm font-bold text-slate-900 truncate">{DISCLOSURE_TITLE}</h2>
               <p className="text-[10px] text-slate-500">Version {VEHICLE_INSURANCE_DISCLOSURE_VERSION}</p>
             </div>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white shrink-0">
+          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-600 hover:text-slate-900 shrink-0">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -195,12 +195,12 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
           <div
             ref={termsRef}
             onScroll={checkRead}
-            className="max-h-[38vh] overflow-y-auto p-4 space-y-4 text-xs text-slate-300 leading-relaxed border-b border-white/10"
+            className="max-h-[38vh] overflow-y-auto p-4 space-y-4 text-xs text-slate-700 leading-relaxed border-b border-slate-200"
           >
             <p>{DISCLOSURE_INTRO}</p>
             {DISCLOSURE_SECTIONS.map((section) => (
               <div key={section.heading} className="space-y-1.5">
-                <h3 className="text-xs font-bold text-white">{section.heading}</h3>
+                <h3 className="text-xs font-bold text-slate-900">{section.heading}</h3>
                 {section.blocks.map((block, i) =>
                   block.kind === 'p' ? (
                     <p key={i}>{block.text}</p>
@@ -215,17 +215,17 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
               </div>
             ))}
             {!readToEnd && (
-              <p className="text-[10px] text-amber-400 font-semibold">Scroll to the end to unlock signing.</p>
+              <p className="text-[10px] text-amber-700 font-semibold">Scroll to the end to unlock signing.</p>
             )}
           </div>
 
           <div className="p-4 space-y-4">
             <div>
-              <h3 className="text-xs font-bold text-white mb-2">Vehicle & Insurance Disclosure</h3>
+              <h3 className="text-xs font-bold text-slate-900 mb-2">Vehicle & Insurance Disclosure</h3>
               <div className="grid grid-cols-2 gap-2.5">
                 {DISCLOSURE_FIELDS.map((f) => (
                   <div key={f.key} className={f.key === 'licensePlateState' ? '' : 'col-span-2 sm:col-span-1'}>
-                    <label className="block text-[10px] font-bold text-slate-400 mb-1" htmlFor={`vid-${f.key}`}>
+                    <label className="block text-[10px] font-bold text-slate-600 mb-1" htmlFor={`vid-${f.key}`}>
                       {f.label}
                     </label>
                     <input
@@ -243,19 +243,19 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
                       className={inputClass(f.key)}
                     />
                     {fieldErrors[f.key] && (
-                      <p className="text-[10px] text-red-400 mt-1">{fieldErrors[f.key]}</p>
+                      <p className="text-[10px] text-red-700 mt-1">{fieldErrors[f.key]}</p>
                     )}
                   </div>
                 ))}
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-300 leading-relaxed bg-black/40 border border-white/10 rounded-xl p-3">
+            <p className="text-[11px] text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-xl p-3">
               {DISCLOSURE_ACKNOWLEDGEMENT}
             </p>
 
             <div>
-              <label className="block text-[10px] font-bold text-slate-400 mb-1" htmlFor="vid-signer">
+              <label className="block text-[10px] font-bold text-slate-600 mb-1" htmlFor="vid-signer">
                 Your Full Legal Name
               </label>
               <input
@@ -268,13 +268,13 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
                 placeholder="As it appears on your ID"
                 className={inputClass('signerName')}
               />
-              {fieldErrors.signerName && <p className="text-[10px] text-red-400 mt-1">{fieldErrors.signerName}</p>}
+              {fieldErrors.signerName && <p className="text-[10px] text-red-700 mt-1">{fieldErrors.signerName}</p>}
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[10px] font-bold text-slate-400">Signature</span>
-                <button type="button" onClick={resetCanvas} className="text-[10px] text-blue-400 font-semibold">
+                <span className="text-[10px] font-bold text-slate-600">Signature</span>
+                <button type="button" onClick={resetCanvas} className="text-[10px] text-blue-700 font-semibold">
                   Clear
                 </button>
               </div>
@@ -290,19 +290,19 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
                   readToEnd ? 'cursor-crosshair' : 'opacity-50 cursor-not-allowed'
                 } ${fieldErrors.signature ? 'ring-2 ring-red-500/70' : ''}`}
               />
-              {fieldErrors.signature && <p className="text-[10px] text-red-400 mt-1">{fieldErrors.signature}</p>}
+              {fieldErrors.signature && <p className="text-[10px] text-red-700 mt-1">{fieldErrors.signature}</p>}
             </div>
 
             {/* Countersigned by the company. Pre-filled, and not editable by the
                 signer — it records who accepted on the company's behalf. */}
             <div className="grid grid-cols-2 gap-2.5 text-[11px]">
-              <div className="bg-black/40 border border-white/10 rounded-xl p-3">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
                 <div className="text-[10px] text-slate-500 mb-0.5">Company Representative</div>
-                <div className="font-bold text-white">{COMPANY_REPRESENTATIVE_NAME}</div>
+                <div className="font-bold text-slate-900">{COMPANY_REPRESENTATIVE_NAME}</div>
               </div>
-              <div className="bg-black/40 border border-white/10 rounded-xl p-3">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-3">
                 <div className="text-[10px] text-slate-500 mb-0.5">Title</div>
-                <div className="font-bold text-white">{COMPANY_REPRESENTATIVE_TITLE}</div>
+                <div className="font-bold text-slate-900">{COMPANY_REPRESENTATIVE_TITLE}</div>
               </div>
             </div>
 
@@ -314,14 +314,14 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
                 disabled={!readToEnd}
                 className="mt-0.5 w-4 h-4 accent-blue-500 shrink-0"
               />
-              <span className="text-[11px] text-slate-300 leading-relaxed">
+              <span className="text-[11px] text-slate-700 leading-relaxed">
                 I have read this agreement, my insurer has been notified of my business use, and I will keep active
                 primary coverage while performing work.
               </span>
             </label>
 
             {error && (
-              <p className="text-[11px] text-red-400 font-semibold" role="alert">
+              <p className="text-[11px] text-red-700 font-semibold" role="alert">
                 {error}
               </p>
             )}
@@ -330,7 +330,7 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
               type="button"
               onClick={() => void submit()}
               disabled={busy || !readToEnd}
-              className="w-full py-3.5 rounded-2xl bg-blue-500 disabled:bg-slate-700 disabled:text-slate-400 text-[#12141c] text-sm font-black flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-2xl bg-blue-600 disabled:bg-slate-300 disabled:text-slate-500 text-white text-sm font-black flex items-center justify-center gap-2"
             >
               <Check className="w-4 h-4" />
               {busy ? 'Filing…' : 'Sign & file disclosure'}

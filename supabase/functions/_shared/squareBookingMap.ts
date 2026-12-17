@@ -96,12 +96,23 @@ function durationLabel(minutes: number): string {
   return m ? `${h} hr ${m} min` : `${h} hr`;
 }
 
+/** Square bookings have no vehicle field, so customers write it in the note.
+ *  '2015 F-150, check engine light' → '2015 F-150'; 'my 2019 Honda Civic Si
+ *  won't start' → '2019 Honda Civic Si'. Null when no model year is given. */
+export function vehicleFromNote(note: string | undefined | null): string | null {
+  const m = /\b((?:19[5-9]\d|20[0-4]\d))\s+([A-Za-z][\w-]*(?:\s+(?!won|wont|is|has|needs|with|and|that|the|it|not)[A-Za-z0-9][\w-]*){0,2})/i.exec(note ?? '');
+  return m ? `${m[1]} ${m[2]}`.replace(/[.,;:]+$/, '').trim() : null;
+}
+
+export const NO_VEHICLE = 'Vehicle not listed';
+
 export type MappedSquareJob = {
   square_booking_id: string;
   square_version: number | null;
   square_customer_id: string | null;
   square_team_member_id: string | null;
   scheduled_start_at: string | null;
+  vehicle_description: string;
   customer_name: string;
   customer_phone: string;
   customer_email: string | null;
@@ -168,6 +179,7 @@ export function mapSquareBooking(input: {
     square_customer_id: b.customer_id?.trim() || null,
     square_team_member_id: teamMemberId,
     scheduled_start_at: b.start_at ?? null,
+    vehicle_description: vehicleFromNote(b.customer_note) || NO_VEHICLE,
     customer_name: squareCustomerName(customer) || 'Square customer',
     customer_phone: customer?.phone_number?.trim() || '',
     customer_email: customer?.email_address?.trim() || null,

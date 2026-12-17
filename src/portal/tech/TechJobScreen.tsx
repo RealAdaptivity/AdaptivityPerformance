@@ -64,13 +64,13 @@ export const TechJobScreen: React.FC<{
 
   return (
     <div className="flex min-h-full flex-col">
-      <div className="sticky top-0 z-10 -mx-4 flex items-center gap-1 border-b border-white/[0.06] bg-[#0b0c10]/95 px-2 py-1.5 backdrop-blur">
-        <button type="button" onClick={onBack} aria-label="Back" className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-200 hover:bg-white/5">
+      <div className="sticky top-0 z-10 -mx-4 flex items-center gap-1 border-b border-slate-200 bg-white/95 px-2 py-1.5 backdrop-blur">
+        <button type="button" onClick={onBack} aria-label="Back" className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-800 hover:bg-slate-100">
           <ArrowLeft className="h-[22px] w-[22px]" aria-hidden="true" />
         </button>
         <div className="min-w-0">
           <h2 className="truncate font-heading text-base font-bold">{job.customer}</h2>
-          <p className="truncate text-xs text-slate-400">
+          <p className="truncate text-xs text-slate-600">
             {job.referenceCode} · {primaryService(job)}
           </p>
         </div>
@@ -80,8 +80,8 @@ export const TechJobScreen: React.FC<{
         <ol className="grid grid-cols-4 gap-1.5" aria-label="Job progress">
           {JOB_STAGES.map((label, i) => (
             <li key={label} className="space-y-1.5" aria-current={i === stage ? 'step' : undefined}>
-              <div className={`h-1 rounded-full ${i <= stage ? 'bg-brand' : 'bg-zinc-800'}`} />
-              <p className={`text-xs ${i === stage ? 'font-bold text-white' : i < stage ? 'text-slate-400' : 'text-zinc-500'}`}>{label}</p>
+              <div className={`h-1 rounded-full ${i <= stage ? 'bg-brand' : 'bg-slate-200'}`} />
+              <p className={`text-xs ${i === stage ? 'font-bold text-slate-900' : i < stage ? 'text-slate-600' : 'text-zinc-500'}`}>{label}</p>
             </li>
           ))}
         </ol>
@@ -89,13 +89,13 @@ export const TechJobScreen: React.FC<{
         <div className={`${cardClass} space-y-3 p-4`}>
           <div>
             <p className="font-heading text-xl font-bold leading-tight">{job.vehicle}</p>
-            {job.vin && <p className="font-heading text-sm tracking-[0.06em] text-slate-400">VIN {job.vin}</p>}
+            {job.vin && <p className="font-heading text-sm tracking-[0.06em] text-slate-600">VIN {job.vin}</p>}
             {vehicleLaborRateLabel(job.vehicle, job.vehicleClass) && (
-              <p className="mt-1 text-sm font-semibold text-amber-300">{vehicleLaborRateLabel(job.vehicle, job.vehicleClass)} labor</p>
+              <p className="mt-1 text-sm font-semibold text-amber-700">{vehicleLaborRateLabel(job.vehicle, job.vehicleClass)} labor</p>
             )}
           </div>
           {job.issueDescription && (
-            <div className="rounded-xl bg-[#0b0c10] px-3.5 py-3">
+            <div className="rounded-xl bg-slate-50 px-3.5 py-3">
               <p className={`${capClass} mb-1`}>Customer says</p>
               <p className="text-[15px] leading-relaxed">“{job.issueDescription}”</p>
             </div>
@@ -103,22 +103,22 @@ export const TechJobScreen: React.FC<{
           <div>
             <p className={`${capClass} mb-1`}>{job.locationType === 'shop' ? 'Drop-off' : 'Where'}</p>
             <p className="text-[15px]">{job.address}</p>
-            <p className="text-sm text-slate-400">{whenLabel(job.preferredDate, job.preferredTimeWindow, todayISODate())}</p>
-            {job.customerNotes && <p className="mt-1 text-sm text-slate-300">Notes: {job.customerNotes}</p>}
+            <p className="text-sm text-slate-600">{whenLabel(job.preferredDate, job.preferredTimeWindow, todayISODate())}</p>
+            {job.customerNotes && <p className="mt-1 text-sm text-slate-700">Notes: {job.customerNotes}</p>}
           </div>
           <div className="grid grid-cols-3 gap-2">
             {job.phone ? (
-              <a href={`tel:${job.phone}`} className="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-white/[0.14] font-semibold">
+              <a href={`tel:${job.phone}`} className="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-slate-200 font-semibold">
                 <Phone className="h-[18px] w-[18px]" aria-hidden="true" /> Call
               </a>
             ) : (
-              <span className="flex min-h-[48px] items-center justify-center rounded-[14px] border border-white/[0.08] text-sm text-slate-500">No phone</span>
+              <span className="flex min-h-[48px] items-center justify-center rounded-[14px] border border-slate-200 text-sm text-slate-500">No phone</span>
             )}
             <button
               type="button"
               onClick={onTextOnTheWay}
               disabled={!job.phone}
-              className="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-white/[0.14] font-semibold disabled:opacity-40"
+              className="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-slate-200 font-semibold disabled:opacity-40"
             >
               <MessageSquare className="h-[18px] w-[18px]" aria-hidden="true" /> Text
             </button>
@@ -126,7 +126,7 @@ export const TechJobScreen: React.FC<{
               href={directionsUrl(job.address)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-white/[0.14] font-semibold"
+              className="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] border border-slate-200 font-semibold"
             >
               <Navigation className="h-[18px] w-[18px]" aria-hidden="true" /> Map
             </a>
@@ -142,7 +142,7 @@ export const TechJobScreen: React.FC<{
               type="button"
               onClick={() => fileRef.current?.click()}
               disabled={photoBusy}
-              className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.14] px-3 text-sm font-semibold disabled:opacity-50"
+              className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 px-3 text-sm font-semibold disabled:opacity-50"
             >
               <Camera className="h-4 w-4" aria-hidden="true" /> {photoBusy ? 'Uploading…' : 'Add'}
             </button>
@@ -162,13 +162,13 @@ export const TechJobScreen: React.FC<{
             />
           </div>
           {media.length === 0 ? (
-            <p className="text-sm text-slate-400">No photos yet.</p>
+            <p className="text-sm text-slate-600">No photos yet.</p>
           ) : (
             <div className="grid grid-cols-4 gap-2">
               {media.map((m) => (
-                <a key={m.key} href={m.url} target="_blank" rel="noopener noreferrer" className="relative block aspect-square overflow-hidden rounded-[10px] bg-[#1f2230]">
+                <a key={m.key} href={m.url} target="_blank" rel="noopener noreferrer" className="relative block aspect-square overflow-hidden rounded-[10px] bg-slate-100">
                   {m.isVideo ? (
-                    <span className="flex h-full items-center justify-center text-xs text-slate-300">Video</span>
+                    <span className="flex h-full items-center justify-center text-xs text-slate-700">Video</span>
                   ) : (
                     <img src={m.url} alt={`${m.label} photo`} className="h-full w-full object-cover" loading="lazy" />
                   )}
@@ -183,7 +183,7 @@ export const TechJobScreen: React.FC<{
         <div className={`${cardClass} flex items-center justify-between gap-3 p-4`}>
           <div>
             <p className={capClass}>Due at the visit</p>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-slate-700">
               ${diagnostic.toFixed(0)} diagnostic{travel ? ` + $${travel} service fee` : ''}, before any repair
             </p>
           </div>
@@ -191,7 +191,7 @@ export const TechJobScreen: React.FC<{
         </div>
       </div>
 
-      <div className="sticky bottom-0 -mx-4 space-y-2 border-t border-white/[0.06] bg-[#0b0c10] px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+      <div className="sticky bottom-0 -mx-4 space-y-2 border-t border-slate-200 bg-slate-50 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         {job.status === 'UNASSIGNED' ? (
           <button
             type="button"
@@ -216,11 +216,11 @@ export const TechJobScreen: React.FC<{
           </button>
         )}
         <div className="flex justify-center gap-5 text-sm">
-          <button type="button" onClick={() => void release()} className="min-h-[40px] text-slate-400 hover:text-white">
+          <button type="button" onClick={() => void release()} className="min-h-[40px] text-slate-600 hover:text-slate-900">
             Release job
           </button>
           {stage === 2 && (
-            <button type="button" onClick={onNoShow} className="min-h-[40px] text-slate-400 hover:text-white">
+            <button type="button" onClick={onNoShow} className="min-h-[40px] text-slate-600 hover:text-slate-900">
               Customer no-show
             </button>
           )}

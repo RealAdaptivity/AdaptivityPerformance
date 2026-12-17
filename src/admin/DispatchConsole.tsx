@@ -142,7 +142,7 @@ export const DispatchConsole: React.FC = () => {
     return () => {
       channel.unsubscribe();
     };
-  }, [load]);
+  }, [load, runSquareSync]);
 
   const { groups, unplaced } = useMemo(
     () =>

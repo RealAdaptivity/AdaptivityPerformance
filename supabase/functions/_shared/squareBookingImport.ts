@@ -167,7 +167,7 @@ export async function importSquareBookings(
           customer_email: mapped.customer_email,
           customer_address: mapped.customer_address,
           zip_code: mapped.zip_code,
-          vehicle_description: 'Not given (see notes)',
+          vehicle_description: mapped.vehicle_description,
           services: serviceList,
           total_estimate: mapped.squareTotalDollars ?? quote.quotedDollars,
           location_type: 'mobile',

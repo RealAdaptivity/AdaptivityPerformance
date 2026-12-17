@@ -8,6 +8,7 @@ import {
   matchTeamMembersByEmail,
   reassignSegments,
   squareUpdateForExisting,
+  vehicleFromNote,
   type SquareBookingLike,
 } from '../supabase/functions/_shared/squareBookingMap.ts';
 import { windowRank } from '../src/services/techBoard.ts';
@@ -42,6 +43,7 @@ test('a Square booking maps onto a job', () => {
   });
   assert.equal(m.square_booking_id, 'bk1');
   assert.equal(m.customer_name, 'Ana Ruiz');
+  assert.equal(m.vehicle_description, '2015 F-150');
   assert.equal(m.customer_phone, '+19405550100');
   assert.equal(m.customer_address, '1234 Canyon Falls Dr, Northlake, TX 76226');
   assert.equal(m.zip_code, '76226');
@@ -122,4 +124,12 @@ test('times are shown in shop time, and sort by the clock', () => {
   assert.ok(windowRank('2:30 PM') < windowRank('Evening'));
   assert.ok(windowRank('12:15 PM') < windowRank('1:00 PM'));
   assert.ok(windowRank('Evening') < windowRank(null));
+});
+
+test('the vehicle is read from the customer note when it has a model year', () => {
+  assert.equal(vehicleFromNote('2015 F-150, check engine light on'), '2015 F-150');
+  assert.equal(vehicleFromNote("my 2019 Honda Civic Si won't start"), '2019 Honda Civic Si');
+  assert.equal(vehicleFromNote('2012 Tacoma needs brakes'), '2012 Tacoma');
+  assert.equal(vehicleFromNote('brakes squeal'), null);
+  assert.equal(vehicleFromNote(undefined), null);
 });
