@@ -26,8 +26,9 @@ export type CloseOutOptions = {
   signaturePath?: string;
   signerName?: string;
   techNotes?: string;
-  /** How a tech-confirmed payment was made. Card is set by the server. */
-  paymentMethod?: 'cash' | 'zelle';
+  /** How a tech-confirmed payment was made. Card is set by the server.
+   *  'square_invoice': the customer pays later on a Square invoice. */
+  paymentMethod?: 'cash' | 'zelle' | 'square_invoice';
 };
 
 /** The p_payment body record_job_payment expects. */
@@ -127,7 +128,7 @@ export async function signatureUrl(path: string): Promise<string | null> {
 }
 
 export type JobPaymentSummary = {
-  method: 'card' | 'zelle' | 'cash' | 'in_person';
+  method: 'card' | 'zelle' | 'cash' | 'in_person' | 'square_invoice';
   cardBrand: string | null;
   cardLast4: string | null;
   totalCents: number;
@@ -155,7 +156,7 @@ export async function fetchJobPaymentSummary(bookingId: string): Promise<JobPaym
   if (!data) return null;
   const m = String(data.payment_method ?? 'in_person');
   return {
-    method: m === 'card' || m === 'zelle' || m === 'cash' ? m : 'in_person',
+    method: m === 'card' || m === 'zelle' || m === 'cash' || m === 'square_invoice' ? m : 'in_person',
     cardBrand: (data.card_brand as string | null) ?? null,
     cardLast4: (data.card_last4 as string | null) ?? null,
     totalCents: Number(data.total_cents ?? 0),
@@ -171,7 +172,8 @@ export async function fetchJobPaymentSummary(bookingId: string): Promise<JobPaym
 /** Whether a closed job still needs an admin to confirm how it was paid:
  *  anything not taken by card through Square, once, unless it was a no-show. */
 export function needsPaymentConfirmation(p: Pick<JobPaymentSummary, 'method' | 'kind' | 'confirmedAt'> | null): boolean {
-  return !!p && p.kind !== 'no_show' && p.method !== 'card' && !p.confirmedAt;
+  // Card and Square invoice payments are confirmed by Square itself.
+  return !!p && p.kind !== 'no_show' && p.method !== 'card' && p.method !== 'square_invoice' && !p.confirmedAt;
 }
 
 /** An admin records that a closed job was paid in cash or by Zelle
@@ -201,6 +203,7 @@ export async function countUnconfirmedManualPayments(): Promise<number> {
     .select('booking_id', { count: 'exact', head: true })
     .neq('kind', 'no_show')
     .neq('payment_method', 'card')
+    .neq('payment_method', 'square_invoice')
     .is('payment_confirmed_at', null);
   if (error) return 0;
   return count ?? 0;
@@ -216,5 +219,6 @@ export function paymentMethodLabel(p: Pick<JobPaymentSummary, 'method' | 'cardBr
   }
   if (p.method === 'zelle') return 'Zelle';
   if (p.method === 'cash') return 'Cash';
+  if (p.method === 'square_invoice') return 'Square invoice';
   return 'In person';
 }

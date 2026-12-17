@@ -903,6 +903,14 @@ const BookingDetail: React.FC<BookingDetailProps> = ({
                 ? `${booking.paymentStatus === 'refunded' ? 'Refunded' : 'Partly refunded'}${payment ? ` · ${paymentMethodLabel(payment)}` : ''}`
               : booking.paymentStatus === 'no_show'
                 ? 'No-show (nothing collected)'
+              : booking.paymentStatus === 'invoiced'
+                ? 'Square invoice sent, not paid yet'
+              : booking.paymentStatus === 'paid_square_invoice'
+                ? 'Paid on the Square invoice'
+              : booking.paymentStatus === 'invoice_partially_paid'
+                ? 'Square invoice partly paid'
+              : booking.paymentStatus === 'invoice_canceled'
+                ? 'Square invoice canceled'
                 : (booking.paymentStatus ?? 'none')}
           </span>
         </p>
@@ -923,7 +931,7 @@ const BookingDetail: React.FC<BookingDetailProps> = ({
                 {new Date(payment.confirmedAt).toLocaleDateString('en-US', { dateStyle: 'medium' })}
               </p>
             )}
-            {needsPaymentConfirmation(payment) && booking.supabaseId && payment.method !== 'card' && (
+            {needsPaymentConfirmation(payment) && booking.supabaseId && payment.method !== 'card' && payment.method !== 'square_invoice' && (
               <ConfirmManualPayment
                 key={booking.supabaseId}
                 bookingId={booking.supabaseId}

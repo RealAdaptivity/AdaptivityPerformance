@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Check, Mail, MessageSquare, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Check, Copy, ExternalLink, Loader2, Mail, MessageSquare, Plus, Trash2 } from 'lucide-react';
+import { pushJobToSquare, type SquarePushResult } from '../../services/squareSync';
 import type { DispatchBooking } from '../../services/techDispatch';
 import { DIAGNOSTIC_FEE_DOLLARS, TRAVEL_FEE_DOLLARS, WEATHER_FEE_DOLLARS } from '../../services/serviceCatalog';
 import {
@@ -75,7 +76,9 @@ export const TechPayScreen: React.FC<{
   const [slide, setSlide] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [payMethod, setPayMethod] = useState<'card' | 'zelle' | 'cash'>('card');
+  const [payMethod, setPayMethod] = useState<'card' | 'zelle' | 'cash' | 'invoice'>('card');
+  /** What Square did with the closed job: the invoice link, or the sale. */
+  const [squareResult, setSquareResult] = useState<{ busy: boolean; result?: SquarePushResult; error?: string } | null>(null);
   const [zelle, setZelle] = useState<ZelleConfig | null>(null);
   const [closedTotal, setClosedTotal] = useState<{ total: number; payout: number } | null>(null);
   /** Card already charged in the Square app: 'find' lists the sales to pick
@@ -221,10 +224,17 @@ export const TechPayScreen: React.FC<{
         signaturePath,
         signerName: signerName.trim(),
         techNotes: notes.trim() || undefined,
-        paymentMethod: payMethod === 'card' ? undefined : payMethod,
+        paymentMethod: payMethod === 'card' ? undefined : payMethod === 'invoice' ? 'square_invoice' : payMethod,
       });
       setClosedTotal({ total: saved.totalCents, payout: saved.techPayoutCents });
       onClosed();
+      // Into Square: a sale for cash / Zelle, or the invoice the customer pays.
+      if (payMethod !== 'card') {
+        setSquareResult({ busy: true });
+        void pushJobToSquare(job.id)
+          .then((result) => setSquareResult({ busy: false, result }))
+          .catch((e: unknown) => setSquareResult({ busy: false, error: e instanceof Error ? e.message : 'Could not reach Square' }));
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not close the job');
       setSlide(0);
@@ -243,6 +253,21 @@ export const TechPayScreen: React.FC<{
           <h2 className="font-heading text-2xl font-bold">Job closed · {formatCents(closedTotal.total)}</h2>
           <p className="mt-1 text-[15px] text-emerald-700">Your payout: {formatCents(closedTotal.payout)}</p>
         </div>
+        {squareResult && (
+          <SquareStatus
+            state={squareResult}
+            invoice={payMethod === 'invoice'}
+            phone={job.phone}
+            customer={job.customer}
+            totalCents={closedTotal.total}
+            onRetry={() => {
+              setSquareResult({ busy: true });
+              void pushJobToSquare(job.id)
+                .then((result) => setSquareResult({ busy: false, result }))
+                .catch((e: unknown) => setSquareResult({ busy: false, error: e instanceof Error ? e.message : 'Could not reach Square' }));
+            }}
+          />
+        )}
         <ReceiptSender job={job} onDone={onDone} />
       </div>
     );
@@ -527,6 +552,17 @@ export const TechPayScreen: React.FC<{
             </ol>
           </div>
         )}
+        {payMethod === 'invoice' && (
+          <div className={`${cardClass} space-y-2 p-4`}>
+            <p className="text-center font-heading text-3xl font-bold">{formatCents(closeOut.totalCents)}</p>
+            <p className="text-sm font-bold text-slate-900">Customer pays later with a Square invoice</p>
+            <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
+              <li>Square sends the invoice: by email{job.customerEmail ? ` to ${job.customerEmail}` : ' if we have one'}, otherwise we text the pay link to the customer.</li>
+              <li>They pay by card or Cash App Pay from the link. Due in 7 days.</li>
+              <li>The job closes now and shows paid once Square has the money.</li>
+            </ul>
+          </div>
+        )}
         {error && (
           <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700">
             {error}
@@ -536,7 +572,7 @@ export const TechPayScreen: React.FC<{
 
       <div className="sticky bottom-0 -mx-4 space-y-1.5 border-t border-slate-200 bg-slate-50 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         <div className="flex gap-1.5" role="group" aria-label="How is the customer paying?">
-          {(['card', 'zelle', 'cash'] as const).map((m) => (
+          {(['card', 'zelle', 'cash', 'invoice'] as const).map((m) => (
             <button
               key={m}
               type="button"
@@ -548,7 +584,7 @@ export const TechPayScreen: React.FC<{
               }}
               className={seg(payMethod === m)}
             >
-              {m === 'card' ? 'Card' : m === 'zelle' ? 'Zelle' : 'Cash'}
+              {m === 'card' ? 'Card' : m === 'zelle' ? 'Zelle' : m === 'cash' ? 'Cash' : 'Invoice'}
             </button>
           ))}
         </div>
@@ -597,7 +633,7 @@ export const TechPayScreen: React.FC<{
             <span className="pl-12 font-heading text-base font-bold">
               {saving
                 ? 'Saving…'
-                : `${payMethod === 'zelle' ? 'Slide when Zelle received' : payMethod === 'cash' ? 'Slide when cash received' : 'Slide when paid'} · ${formatCents(closeOut.totalCents)}`}
+                : `${payMethod === 'zelle' ? 'Slide when Zelle received' : payMethod === 'cash' ? 'Slide when cash received' : payMethod === 'invoice' ? 'Slide to send Square invoice' : 'Slide when paid'} · ${formatCents(closeOut.totalCents)}`}
             </span>
           </div>
           <input
@@ -606,7 +642,11 @@ export const TechPayScreen: React.FC<{
             max={100}
             value={slide}
             disabled={Boolean(problem) || saving}
-            aria-label={`Slide to confirm the customer paid ${formatCents(closeOut.totalCents)}`}
+            aria-label={
+              payMethod === 'invoice'
+                ? `Slide to send a Square invoice for ${formatCents(closeOut.totalCents)}`
+                : `Slide to confirm the customer paid ${formatCents(closeOut.totalCents)}`
+            }
             onChange={(e) => {
               const v = Number(e.target.value);
               setSlide(v);
@@ -722,6 +762,94 @@ export const ReceiptSender: React.FC<{ job: DispatchBooking; onDone: () => void 
           {result ? 'Done' : 'Skip'}
         </button>
       </div>
+    </div>
+  );
+};
+
+
+/** After closing: what Square did with the job. For an invoice, the pay link
+ *  (to text from the phone when Square couldn't send it). */
+const SquareStatus: React.FC<{
+  state: { busy: boolean; result?: SquarePushResult; error?: string };
+  invoice: boolean;
+  phone: string;
+  customer: string;
+  totalCents: number;
+  onRetry: () => void;
+}> = ({ state, invoice, phone, customer, totalCents, onRetry }) => {
+  const [copied, setCopied] = useState(false);
+  if (state.busy) {
+    return (
+      <p className={`${cardClass} flex items-center gap-2 px-4 py-3 text-sm text-slate-700`}>
+        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        {invoice ? 'Creating the Square invoice…' : 'Saving the sale in Square…'}
+      </p>
+    );
+  }
+  if (state.error || !state.result) {
+    return (
+      <div className={`${cardClass} space-y-2 border-amber-500/30 px-4 py-3 text-sm text-amber-800`}>
+        <p>
+          {invoice ? 'The Square invoice wasn’t created' : 'The sale didn’t reach Square'}: {state.error || 'unknown error'}. The job
+          is closed either way; dispatch can retry from Customers → Invoices.
+        </p>
+        <button type="button" onClick={onRetry} className="min-h-[40px] font-semibold text-blue-700">
+          Try again
+        </button>
+      </div>
+    );
+  }
+  const r = state.result;
+  if (!invoice) {
+    return (
+      <p className={`${cardClass} flex items-center gap-2 px-4 py-3 text-sm text-emerald-700`}>
+        <Check className="h-4 w-4" aria-hidden="true" /> {r.skipped ? r.skipped : 'Saved in Square as a sale.'}
+      </p>
+    );
+  }
+  const url = r.invoiceUrl ?? '';
+  const sms = `Hi ${customer.split(' ')[0] || 'there'}, here is your Adaptivity Performance invoice for ${formatCents(totalCents)}. Pay securely with Square: ${url}`;
+  return (
+    <div className={`${cardClass} space-y-3 px-4 py-3`}>
+      <p className="flex items-center gap-2 text-sm font-semibold text-emerald-700">
+        <Check className="h-4 w-4" aria-hidden="true" /> Square invoice {r.invoiceNumber ? `#${r.invoiceNumber} ` : ''}sent
+      </p>
+      <p className="text-sm text-slate-700">
+        {r.emailed
+          ? 'Square emailed it to the customer.'
+          : r.texted
+            ? 'We texted the pay link to the customer.'
+            : 'No email on file — text them the link below.'}
+      </p>
+      {url && (
+        <div className="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            onClick={() => openDeviceSms(phone, sms)}
+            disabled={!phone}
+            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 text-sm font-semibold disabled:opacity-50"
+          >
+            <MessageSquare className="h-4 w-4" aria-hidden="true" /> Text
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              void navigator.clipboard?.writeText(url).then(() => setCopied(true));
+            }}
+            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 text-sm font-semibold"
+          >
+            <Copy className="h-4 w-4" aria-hidden="true" /> {copied ? 'Copied' : 'Copy'}
+          </button>
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 text-sm font-semibold"
+          >
+            <ExternalLink className="h-4 w-4" aria-hidden="true" /> Open
+          </a>
+        </div>
+      )}
     </div>
   );
 };
