@@ -1,5 +1,5 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
-import { createClient } from 'jsr:@supabase/supabase-js@2';
+import { createClient, type SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 import {
   completedRefundCents,
   jobReferenceForPayment,
@@ -8,12 +8,17 @@ import {
   type SquarePaymentLike,
   type SquareRefundLike,
 } from '../_shared/squareWebhook.ts';
+import { squareConfig } from '../_shared/square.ts';
+import { retrieveSquareBooking } from '../_shared/squareBookings.ts';
+import { importSquareBookings } from '../_shared/squareBookingImport.ts';
+import type { SquareBookingLike } from '../_shared/squareBookingMap.ts';
 
 /**
  * square-webhook — Square tells the website about card payments and refunds.
  *
  * Subscribe in the Square Developer Console (Webhooks) to payment.created,
- * payment.updated, refund.created and refund.updated, with this function's
+ * payment.updated, refund.created, refund.updated, booking.created and
+ * booking.updated, with this function's
  * URL as the notification URL, and set its signature key as the
  * SQUARE_WEBHOOK_SIGNATURE_KEY secret. Deliveries without a valid signature
  * are refused.
@@ -24,6 +29,8 @@ import {
  *   That is what gives those jobs their card brand and last 4.
  * - A refund is recorded and summed onto the job, and the booking reads
  *   refunded or partially refunded.
+ * - A new or changed Square Appointments booking becomes, or updates, a job
+ *   on the tech portal (see _shared/squareBookingImport.ts).
  *
  * Every step is idempotent, so Square's retries are harmless; deliveries are
  * also logged by event id with what was done.
@@ -85,6 +92,19 @@ async function handlePayment(admin: Admin, p: SquarePaymentLike, locationId: str
   return `attached to ${ref}`;
 }
 
+async function handleBooking(admin: SupabaseClient, id: string, fromEvent?: SquareBookingLike): Promise<string> {
+  const cfg = squareConfig();
+  if (!cfg) return 'Square not connected';
+  // Fetch it fresh: the event can be older than the booking's latest version.
+  const booking = await retrieveSquareBooking(cfg, id).catch(() => fromEvent);
+  if (!booking) return 'booking not found';
+  const r = await importSquareBookings(admin, cfg, [booking], {
+    timeZone: Deno.env.get('BUSINESS_TIME_ZONE')?.trim() || 'America/Chicago',
+  });
+  if (r.errors.length) throw new Error(r.errors[0]);
+  return r.created ? 'job created' : r.canceled ? 'job canceled' : r.updated ? 'job updated' : 'skipped';
+}
+
 async function handleRefund(admin: Admin, r: SquareRefundLike): Promise<string> {
   if (!r.id || !r.payment_id) return 'refund without a payment';
   const { data: jp } = await admin
@@ -135,7 +155,11 @@ Deno.serve(async (req: Request) => {
   const ok = await verifySquareSignature(signatureKey, notificationUrl, raw, req.headers.get('x-square-hmacsha256-signature'));
   if (!ok) return json({ error: 'Bad signature' }, 401);
 
-  let event: { event_id?: string; type?: string; data?: { id?: string; object?: { payment?: SquarePaymentLike; refund?: SquareRefundLike } } };
+  let event: {
+    event_id?: string;
+    type?: string;
+    data?: { id?: string; object?: { payment?: SquarePaymentLike; refund?: SquareRefundLike; booking?: SquareBookingLike } };
+  };
   try {
     event = JSON.parse(raw);
   } catch {
@@ -156,6 +180,9 @@ Deno.serve(async (req: Request) => {
       outcome = await handlePayment(admin, object.payment, Deno.env.get('SQUARE_LOCATION_ID')?.trim() ?? '');
     } else if ((type === 'refund.created' || type === 'refund.updated') && object.refund) {
       outcome = await handleRefund(admin, object.refund);
+    } else if (type === 'booking.created' || type === 'booking.updated') {
+      const id = object.booking?.id || event.data?.id || '';
+      outcome = id ? await handleBooking(admin, id, object.booking) : 'no booking id';
     }
     await admin
       .from('square_webhook_events')
