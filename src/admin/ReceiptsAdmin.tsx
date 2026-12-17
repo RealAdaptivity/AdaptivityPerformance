@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Loader2, Mail, MessageSquare, Plus, Printer, Search, Send, Trash2, X } from 'lucide-react';
 import { lineLaborCents, listQuotes, totalsFor, type Quote, type QuoteLine } from '../services/quotes';
+import { pushReceiptToSquare } from '../services/squareSync';
 import {
   createReceiptFromQuote,
   createWalkInReceipt,
@@ -225,6 +226,16 @@ export const ReceiptsAdmin: React.FC<{
               payment
             );
       setMessage(`${r.receiptNumber} saved for ${r.customerName} — ${money(r.totalCents)}.`);
+      // Into Square as a sale (card receipts are already Square sales).
+      if (r.paymentMethod !== 'card') {
+        void pushReceiptToSquare(r.id)
+          .then(() => setMessage(`${r.receiptNumber} saved for ${r.customerName} — ${money(r.totalCents)}. Saved in Square too.`))
+          .catch((e: unknown) =>
+            setMessage(
+              `${r.receiptNumber} saved for ${r.customerName} — ${money(r.totalCents)}. Not in Square yet (${e instanceof Error ? e.message : 'error'}); retry from Customers → Invoices.`,
+            ),
+          );
+      }
       resetBuilder();
       setBuilding(false);
       openInvoicePrintWindow(standaloneInvoiceDoc(r));

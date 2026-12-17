@@ -110,9 +110,9 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
   return (
     <div className="space-y-4 max-w-md">
 
-      <div className="bg-[#12141c] border border-white/10 rounded-2xl p-4 space-y-3">
-        <h3 className="text-sm font-bold text-white">Your trade specialties</h3>
-        <p className="text-xs text-slate-400 leading-relaxed">
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+        <h3 className="text-sm font-bold text-slate-900">Your trade specialties</h3>
+        <p className="text-xs text-slate-600 leading-relaxed">
           Pick every trade you cover. Available jobs match these specialties.
         </p>
         <div className="flex flex-wrap gap-2">
@@ -125,8 +125,8 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
                 onClick={() => toggleSpecialty(s.id)}
                 className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition-all ${
                   on
-                    ? 'border-blue-500 bg-blue-500/15 text-blue-300'
-                    : 'border-white/10 text-slate-400 hover:bg-white/5'
+                    ? 'border-blue-500 bg-blue-500/15 text-blue-700'
+                    : 'border-slate-200 text-slate-600 hover:bg-slate-100'
                 }`}
               >
                 {on ? '✓ ' : ''}
@@ -143,12 +143,12 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
         >
           {savingSpecialties ? 'Saving…' : 'Save specialties'}
         </button>
-        {specialtyMsg && <p className="text-[11px] text-slate-400">{specialtyMsg}</p>}
+        {specialtyMsg && <p className="text-[11px] text-slate-600">{specialtyMsg}</p>}
       </div>
 
-      <div className="bg-[#12141c] border border-white/10 rounded-2xl p-4 space-y-3">
-        <h3 className="text-sm font-bold text-white">Work style</h3>
-        <p className="text-xs text-slate-400 leading-relaxed">
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+        <h3 className="text-sm font-bold text-slate-900">Work style</h3>
+        <p className="text-xs text-slate-600 leading-relaxed">
           Choose whether you take multiple jobs or stay standalone on one job. You can change this anytime.
         </p>
         <div className="grid grid-cols-1 gap-2">
@@ -158,8 +158,8 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
             onClick={() => void saveJobCapacity('multi')}
             className={`text-left px-3 py-3 rounded-xl border text-xs transition-all ${
               jobCapacity === 'multi'
-                ? 'border-emerald-500 bg-emerald-500/10 text-emerald-300'
-                : 'border-white/10 text-slate-400 hover:bg-white/5'
+                ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700'
+                : 'border-slate-200 text-slate-600 hover:bg-slate-100'
             }`}
           >
             <strong className="block text-sm mb-0.5">Multi-job</strong>
@@ -171,22 +171,22 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
             onClick={() => void saveJobCapacity('standalone')}
             className={`text-left px-3 py-3 rounded-xl border text-xs transition-all ${
               jobCapacity === 'standalone'
-                ? 'border-sky-500 bg-sky-500/10 text-sky-300'
-                : 'border-white/10 text-slate-400 hover:bg-white/5'
+                ? 'border-sky-500 bg-sky-500/10 text-sky-700'
+                : 'border-slate-200 text-slate-600 hover:bg-slate-100'
             }`}
           >
             <strong className="block text-sm mb-0.5">Standalone (single)</strong>
             One active job until you finish or release it
           </button>
         </div>
-        {capacityMsg && <p className="text-[11px] text-slate-400">{capacityMsg}</p>}
+        {capacityMsg && <p className="text-[11px] text-slate-600">{capacityMsg}</p>}
       </div>
 
       <TechOpsExtrasPanel specialties={specialties} />
 
-      <div className="bg-[#12141c] border border-white/10 rounded-2xl p-4 space-y-3">
-        <h3 className="text-sm font-bold text-white">IRS Form W-9 (required before first job)</h3>
-        <p className="text-xs text-slate-400 leading-relaxed">
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+        <h3 className="text-sm font-bold text-slate-900">IRS Form W-9 (required before first job)</h3>
+        <p className="text-xs text-slate-600 leading-relaxed">
           Every mechanic must give Adaptivity a completed Form W-9 before claiming a dispatch, so we can issue
           1099s. Download the blank form below, fill it in, and hand or send it to dispatch. Your Social Security
           number is never entered into this app and is not stored in our database.
@@ -194,12 +194,12 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
         {w9 === null && loading ? (
           <p className="text-[11px] text-slate-500 animate-pulse">Checking W-9 status…</p>
         ) : w9?.completed ? (
-          <p className="text-[11px] text-emerald-400 leading-relaxed">
+          <p className="text-[11px] text-emerald-700 leading-relaxed">
             W-9 / tax ID on file
             {w9.completedAt ? ` · ${new Date(w9.completedAt).toLocaleDateString()}` : ''}. You can claim jobs.
           </p>
         ) : (
-          <p className="text-[11px] text-amber-300 leading-relaxed border border-amber-500/30 rounded-lg px-3 py-2">
+          <p className="text-[11px] text-amber-700 leading-relaxed border border-amber-500/30 rounded-lg px-3 py-2">
             Not on file yet. Send your completed W-9 to dispatch — they record it once received. It cannot be
             self-certified from this app.
           </p>
@@ -208,43 +208,43 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
           href="https://www.irs.gov/pub/irs-pdf/fw9.pdf"
           target="_blank"
           rel="noreferrer"
-          className="block text-[11px] text-blue-400 underline"
+          className="block text-[11px] text-blue-700 underline"
         >
           Download blank IRS Form W-9 (PDF)
         </a>
       </div>
 
-      <div className="bg-[#12141c] border border-white/10 rounded-2xl p-4 space-y-3">
-        <h3 className="text-sm font-bold text-white">Independent Contractor Agreement</h3>
-        <p className="text-xs text-slate-400 leading-relaxed">
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+        <h3 className="text-sm font-bold text-slate-900">Independent Contractor Agreement</h3>
+        <p className="text-xs text-slate-600 leading-relaxed">
           Digitally sign the 1099 contractor terms (liability, workers’ comp, tax, payouts). Required before claiming
           your first job. We store your name, signature image, and timestamp for Adaptivity records.
         </p>
         {agreement === null && loading ? (
           <p className="text-[11px] text-slate-500 animate-pulse">Checking agreement status…</p>
         ) : agreement?.signed && agreement.signaturePath ? (
-          <p className="text-[11px] text-emerald-400 leading-relaxed">
+          <p className="text-[11px] text-emerald-700 leading-relaxed">
             Signed
             {agreement.signerName ? ` by ${agreement.signerName}` : ''}
             {agreement.signedAt ? ` · ${new Date(agreement.signedAt).toLocaleString()}` : ''}.
           </p>
         ) : agreement?.signed && !agreement.signaturePath ? (
-          <p className="text-[11px] text-amber-300 leading-relaxed border border-amber-500/30 rounded-lg px-3 py-2">
+          <p className="text-[11px] text-amber-700 leading-relaxed border border-amber-500/30 rounded-lg px-3 py-2">
             Accepted earlier without a drawn signature. Complete the digital signature below so we have a signed copy
             on file.
           </p>
         ) : agreement?.signedAt && agreement.agreementVersion !== CONTRACTOR_AGREEMENT_VERSION ? (
-          <p className="text-[11px] text-amber-300 leading-relaxed border border-amber-500/30 rounded-lg px-3 py-2">
+          <p className="text-[11px] text-amber-700 leading-relaxed border border-amber-500/30 rounded-lg px-3 py-2">
             The agreement has been updated since you signed
             {agreement.agreementVersion ? ` (you signed ${agreement.agreementVersion})` : ''}. Read and sign the
             current version to keep claiming jobs.
           </p>
         ) : (
-          <p className="text-[11px] text-amber-300 leading-relaxed border border-amber-500/30 rounded-lg px-3 py-2">
+          <p className="text-[11px] text-amber-700 leading-relaxed border border-amber-500/30 rounded-lg px-3 py-2">
             Not signed yet. Open the signer, type your legal name, draw your signature, and save.
           </p>
         )}
-        {agreementMsg && <p className="text-[11px] text-slate-400">{agreementMsg}</p>}
+        {agreementMsg && <p className="text-[11px] text-slate-600">{agreementMsg}</p>}
         <button
           type="button"
           onClick={() => {
@@ -265,7 +265,7 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
               }
             })();
           }}
-          className="w-full py-3 border border-white/15 text-slate-200 rounded-xl text-xs font-bold"
+          className="w-full py-3 border border-slate-200 text-slate-800 rounded-xl text-xs font-bold"
         >
           View / print signed PDF
         </button>
@@ -273,7 +273,7 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
           <button
             type="button"
             onClick={() => setSignOpen(true)}
-            className="w-full py-3 border border-emerald-500/40 text-emerald-300 rounded-xl text-xs font-bold"
+            className="w-full py-3 border border-emerald-500/40 text-emerald-700 rounded-xl text-xs font-bold"
           >
             {agreement?.signed && !agreement.signaturePath
               ? 'Complete digital signature →'
@@ -308,21 +308,21 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
         }}
       />
 
-      <div className="bg-[#12141c] border border-white/10 rounded-2xl p-4 space-y-3">
-        <h3 className="text-sm font-bold text-white">Form 1099-NEC</h3>
-        <p className="text-xs text-slate-400 leading-relaxed">{FORM_1099_NEC_NOTICE}</p>
+      <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+        <h3 className="text-sm font-bold text-slate-900">Form 1099-NEC</h3>
+        <p className="text-xs text-slate-600 leading-relaxed">{FORM_1099_NEC_NOTICE}</p>
         <p className="text-[11px] text-slate-500 leading-relaxed">{FORM_1099_NEC_PLATFORM_NOTE}</p>
         <a
           href="https://www.irs.gov/forms-pubs/about-form-1099-nec"
           target="_blank"
           rel="noreferrer"
-          className="block text-[11px] text-blue-400 underline"
+          className="block text-[11px] text-blue-700 underline"
         >
           IRS: About Form 1099-NEC
         </a>
       </div>
 
-      <button type="button" onClick={onSignOut} className="w-full py-3 text-xs text-rose-300 border border-rose-500/30 rounded-xl">
+      <button type="button" onClick={onSignOut} className="w-full py-3 text-xs text-rose-700 border border-rose-500/30 rounded-xl">
         Sign out
       </button>
     </div>

@@ -95,7 +95,7 @@ export async function loadInvoice(bookingId: string): Promise<InvoiceDoc | null>
       vin: b.vin,
       techName: mech?.full_name ?? null,
       payment: {
-        method: (['card', 'cash', 'zelle'].includes(method) ? method : 'in_person') as PaymentMethod,
+        method: (['card', 'cash', 'zelle', 'square_invoice'].includes(method) ? method : 'in_person') as PaymentMethod,
         cardBrand: (paid.card_brand as string | null) ?? null,
         cardLast4: (paid.card_last4 as string | null) ?? null,
       },

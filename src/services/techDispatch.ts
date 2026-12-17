@@ -32,6 +32,12 @@ export type DispatchBooking = {
   /** Photos and videos the customer attached, in the private booking-media bucket. */
   mediaPaths: string[];
   createdAt: string;
+  /** website, phone, tech or square (booked on the Square booking page). */
+  bookingSource: string;
+  /** The Square Appointments booking this job came from, if any. */
+  squareBookingId: string | null;
+  /** Appointment start from Square (ISO), when known. */
+  scheduledStartAt: string | null;
 };
 
 function mapRow(row: Record<string, unknown>): DispatchBooking {
@@ -62,6 +68,9 @@ function mapRow(row: Record<string, unknown>): DispatchBooking {
     vin: (row.vin as string | null) ?? null,
     mediaPaths: Array.isArray(row.media_paths) ? (row.media_paths as string[]) : [],
     createdAt: (row.created_at as string) ?? '',
+    bookingSource: (row.booking_source as string) || 'website',
+    squareBookingId: (row.square_booking_id as string | null) ?? null,
+    scheduledStartAt: (row.scheduled_start_at as string | null) ?? null,
   };
 }
 

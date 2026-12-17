@@ -54,6 +54,8 @@ function paymentLabel(status: string) {
   const s = status.trim().toLowerCase();
   if (s === 'captured' || s === 'completed' || s === 'paid_in_person') return 'Paid in person';
   if (s === 'pay_in_person') return 'Due in person';
+  if (s === 'invoiced' || s === 'invoice_partially_paid') return 'Due on Square invoice';
+  if (s === 'paid_square_invoice') return 'Paid on Square invoice';
   if (s === 'refunded') return 'Refunded';
   if (s === 'canceled' || s === 'cancelled') return 'Canceled';
   return status || '—';

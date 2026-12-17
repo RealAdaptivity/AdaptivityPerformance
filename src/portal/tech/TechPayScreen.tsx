@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, Check, Mail, MessageSquare, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Check, Copy, ExternalLink, Loader2, Mail, MessageSquare, Plus, Trash2 } from 'lucide-react';
+import { pushJobToSquare, type SquarePushResult } from '../../services/squareSync';
 import type { DispatchBooking } from '../../services/techDispatch';
 import { DIAGNOSTIC_FEE_DOLLARS, TRAVEL_FEE_DOLLARS, WEATHER_FEE_DOLLARS } from '../../services/serviceCatalog';
 import {
@@ -45,7 +46,7 @@ type Mode = 'charge' | 'diagnostic_only';
 
 const seg = (on: boolean) =>
   `min-h-[40px] flex-1 rounded-xl px-2 text-sm font-semibold ${
-    on ? 'bg-brand/20 text-white ring-1 ring-brand' : 'bg-[#0b0c10] text-slate-300 ring-1 ring-white/10'
+    on ? 'bg-brand/20 text-slate-900 ring-1 ring-brand' : 'bg-slate-50 text-slate-700 ring-1 ring-slate-200'
   }`;
 const receiptInput =
   'w-full min-h-[44px] rounded-lg border border-zinc-300 bg-white px-3 text-[15px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/60';
@@ -75,7 +76,9 @@ export const TechPayScreen: React.FC<{
   const [slide, setSlide] = useState(0);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [payMethod, setPayMethod] = useState<'card' | 'zelle' | 'cash'>('card');
+  const [payMethod, setPayMethod] = useState<'card' | 'zelle' | 'cash' | 'invoice'>('card');
+  /** What Square did with the closed job: the invoice link, or the sale. */
+  const [squareResult, setSquareResult] = useState<{ busy: boolean; result?: SquarePushResult; error?: string } | null>(null);
   const [zelle, setZelle] = useState<ZelleConfig | null>(null);
   const [closedTotal, setClosedTotal] = useState<{ total: number; payout: number } | null>(null);
   /** Card already charged in the Square app: 'find' lists the sales to pick
@@ -221,10 +224,17 @@ export const TechPayScreen: React.FC<{
         signaturePath,
         signerName: signerName.trim(),
         techNotes: notes.trim() || undefined,
-        paymentMethod: payMethod === 'card' ? undefined : payMethod,
+        paymentMethod: payMethod === 'card' ? undefined : payMethod === 'invoice' ? 'square_invoice' : payMethod,
       });
       setClosedTotal({ total: saved.totalCents, payout: saved.techPayoutCents });
       onClosed();
+      // Into Square: a sale for cash / Zelle, or the invoice the customer pays.
+      if (payMethod !== 'card') {
+        setSquareResult({ busy: true });
+        void pushJobToSquare(job.id)
+          .then((result) => setSquareResult({ busy: false, result }))
+          .catch((e: unknown) => setSquareResult({ busy: false, error: e instanceof Error ? e.message : 'Could not reach Square' }));
+      }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not close the job');
       setSlide(0);
@@ -237,12 +247,27 @@ export const TechPayScreen: React.FC<{
     return (
       <div className="space-y-5 py-4">
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15">
-          <Check className="h-7 w-7 text-emerald-300" aria-hidden="true" />
+          <Check className="h-7 w-7 text-emerald-700" aria-hidden="true" />
         </div>
         <div>
           <h2 className="font-heading text-2xl font-bold">Job closed · {formatCents(closedTotal.total)}</h2>
-          <p className="mt-1 text-[15px] text-emerald-200">Your payout: {formatCents(closedTotal.payout)}</p>
+          <p className="mt-1 text-[15px] text-emerald-700">Your payout: {formatCents(closedTotal.payout)}</p>
         </div>
+        {squareResult && (
+          <SquareStatus
+            state={squareResult}
+            invoice={payMethod === 'invoice'}
+            phone={job.phone}
+            customer={job.customer}
+            totalCents={closedTotal.total}
+            onRetry={() => {
+              setSquareResult({ busy: true });
+              void pushJobToSquare(job.id)
+                .then((result) => setSquareResult({ busy: false, result }))
+                .catch((e: unknown) => setSquareResult({ busy: false, error: e instanceof Error ? e.message : 'Could not reach Square' }));
+            }}
+          />
+        )}
         <ReceiptSender job={job} onDone={onDone} />
       </div>
     );
@@ -250,13 +275,13 @@ export const TechPayScreen: React.FC<{
 
   return (
     <div className="flex min-h-full flex-col">
-      <div className="sticky top-0 z-10 -mx-4 flex items-center gap-1 border-b border-white/[0.06] bg-[#0b0c10]/95 px-2 py-1.5 backdrop-blur">
-        <button type="button" onClick={onBack} aria-label="Back to job" className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-200 hover:bg-white/5">
+      <div className="sticky top-0 z-10 -mx-4 flex items-center gap-1 border-b border-slate-200 bg-white/95 px-2 py-1.5 backdrop-blur">
+        <button type="button" onClick={onBack} aria-label="Back to job" className="flex h-11 w-11 items-center justify-center rounded-xl text-slate-800 hover:bg-slate-100">
           <ArrowLeft className="h-[22px] w-[22px]" aria-hidden="true" />
         </button>
         <div>
           <h2 className="font-heading text-base font-bold">Get paid · show the customer</h2>
-          <p className="text-xs text-slate-400">Hand them the phone to check the total and sign</p>
+          <p className="text-xs text-slate-600">Hand them the phone to check the total and sign</p>
         </div>
       </div>
 
@@ -406,14 +431,14 @@ export const TechPayScreen: React.FC<{
         <label className={`${cardClass} flex min-h-[52px] items-center justify-between gap-3 px-4 py-2.5`}>
           <span>
             <span className="block text-[15px]">Member · −{MEMBER_LABOR_DISCOUNT_PERCENT}% labor</span>
-            <span className="block text-xs text-slate-400">
+            <span className="block text-xs text-slate-600">
               {shop ? 'On every repair' : 'On every repair, and no travel or weather fee'}
             </span>
           </span>
           <input type="checkbox" checked={member} onChange={(e) => setMember(e.target.checked)} className="h-6 w-6 shrink-0 accent-brand" />
         </label>
         {availableCreditCents > 0 && closeOut.creditCents < availableCreditCents && (
-          <p className="px-1 text-xs leading-relaxed text-emerald-300">
+          <p className="px-1 text-xs leading-relaxed text-emerald-700">
             {closeOut.creditCents > 0
               ? `${formatCents(availableCreditCents - closeOut.creditCents)} of the customer’s referral credit is left for their next repair.`
               : `The customer has ${formatCents(availableCreditCents)} of referral credit. It comes off labor, so it’s used on a visit with labor on it.`}
@@ -423,7 +448,7 @@ export const TechPayScreen: React.FC<{
           <label className={`${cardClass} flex min-h-[52px] items-center justify-between gap-3 px-4 py-2.5`}>
             <span>
               <span className="block text-[15px]">Rain / severe weather · +{formatCents(WEATHER_FEE_DOLLARS * 100)}</span>
-              <span className="block text-xs text-slate-400">Tell the customer before you start</span>
+              <span className="block text-xs text-slate-600">Tell the customer before you start</span>
             </span>
             <input type="checkbox" checked={weather} onChange={(e) => setWeather(e.target.checked)} className="h-6 w-6 shrink-0 accent-brand" />
           </label>
@@ -432,7 +457,7 @@ export const TechPayScreen: React.FC<{
           <label className={`${cardClass} flex min-h-[52px] items-center justify-between gap-3 px-4 py-2.5`}>
             <span>
               <span className="block text-[15px]">First responder / veteran · −5% labor</span>
-              <span className="block text-xs text-slate-400">Veterans, police, firefighters, EMTs, paramedics · check ID</span>
+              <span className="block text-xs text-slate-600">Veterans, police, firefighters, EMTs, paramedics · check ID</span>
             </span>
             <input type="checkbox" checked={firstResponder} onChange={(e) => setFirstResponder(e.target.checked)} className="h-6 w-6 shrink-0 accent-brand" />
           </label>
@@ -441,7 +466,7 @@ export const TechPayScreen: React.FC<{
           <label className={`${cardClass} flex min-h-[52px] items-center justify-between gap-3 px-4 py-2.5`}>
             <span>
               <span className="block text-[15px]">Parts pickup · +{PARTS_PICKUP_PERCENT}% of parts</span>
-              <span className="block text-xs text-slate-400">Whether you or the company bought them · off if they were already on the van</span>
+              <span className="block text-xs text-slate-600">Whether you or the company bought them · off if they were already on the van</span>
             </span>
             <input type="checkbox" checked={partsPickup} onChange={(e) => setPartsPickup(e.target.checked)} className="h-6 w-6 shrink-0 accent-brand" />
           </label>
@@ -478,18 +503,18 @@ export const TechPayScreen: React.FC<{
             onChange={(e) => setNotes(e.target.value)}
             rows={2}
             placeholder="e.g. Rear pads at 4 mm — replace within 6 months"
-            className="mt-2 w-full rounded-xl border border-white/10 bg-[#0b0c10] px-3 py-2.5 text-[15px] text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-brand/50"
+            className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-[15px] text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand/50"
           />
         </label>
         <div className={`${cardClass} flex items-center justify-between gap-3 border-emerald-500/30 px-4 py-3`}>
-          <span className="text-[15px] text-emerald-200">Your payout</span>
-          <span className="font-heading text-lg font-bold text-emerald-200">{formatCents(closeOut.techPayoutCents)}</span>
+          <span className="text-[15px] text-emerald-700">Your payout</span>
+          <span className="font-heading text-lg font-bold text-emerald-700">{formatCents(closeOut.techPayoutCents)}</span>
         </div>
         {payMethod === 'cash' && (
           <div className={`${cardClass} space-y-3 border-amber-500/30 p-4`}>
             <p className="text-center font-heading text-3xl font-bold">{formatCents(closeOut.totalCents)}</p>
-            <p className="text-sm font-bold text-amber-200">What to do with the cash</p>
-            <ol className="list-decimal space-y-1.5 pl-5 text-sm text-slate-300">
+            <p className="text-sm font-bold text-amber-700">What to do with the cash</p>
+            <ol className="list-decimal space-y-1.5 pl-5 text-sm text-slate-700">
               {cashHandlingSteps({
                 amount: formatCents(closeOut.totalCents),
                 referenceCode: job.referenceCode,
@@ -499,7 +524,7 @@ export const TechPayScreen: React.FC<{
                 <li key={step}>{step}</li>
               ))}
             </ol>
-            <p className="text-xs text-slate-400">Slide below once you have the cash in hand.</p>
+            <p className="text-xs text-slate-600">Slide below once you have the cash in hand.</p>
           </div>
         )}
         {payMethod === 'zelle' && (
@@ -510,33 +535,44 @@ export const TechPayScreen: React.FC<{
                 <QrCode value={zelle.qrPayload} size={220} label="Zelle QR code" />
               </div>
             ) : (
-              <p className="text-center text-sm text-slate-400">
+              <p className="text-center text-sm text-slate-600">
                 {zelle ? 'The company Zelle QR code isn’t set up yet — ask an admin.' : 'Loading Zelle details…'}
               </p>
             )}
-            <ol className="list-decimal space-y-1 pl-5 text-sm text-slate-300">
+            <ol className="list-decimal space-y-1 pl-5 text-sm text-slate-700">
               <li>
                 Customer opens their bank app → Zelle → scans this code
                 {zelle?.recipient ? ` (or sends to ${zelle.recipient})` : ''}.
               </li>
               <li>
                 They send exactly {formatCents(closeOut.totalCents)} to {zelle?.displayName || 'Adaptivity Performance'} with memo{' '}
-                <span className="font-semibold text-white">{job.referenceCode}</span>.
+                <span className="font-semibold text-slate-900">{job.referenceCode}</span>.
               </li>
               <li>Check the confirmation on their screen, then slide below.</li>
             </ol>
           </div>
         )}
+        {payMethod === 'invoice' && (
+          <div className={`${cardClass} space-y-2 p-4`}>
+            <p className="text-center font-heading text-3xl font-bold">{formatCents(closeOut.totalCents)}</p>
+            <p className="text-sm font-bold text-slate-900">Customer pays later with a Square invoice</p>
+            <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
+              <li>Square sends the invoice: by email{job.customerEmail ? ` to ${job.customerEmail}` : ' if we have one'}, otherwise we text the pay link to the customer.</li>
+              <li>They pay by card or Cash App Pay from the link. Due in 7 days.</li>
+              <li>The job closes now and shows paid once Square has the money.</li>
+            </ul>
+          </div>
+        )}
         {error && (
-          <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700">
             {error}
           </p>
         )}
       </div>
 
-      <div className="sticky bottom-0 -mx-4 space-y-1.5 border-t border-white/[0.06] bg-[#0b0c10] px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+      <div className="sticky bottom-0 -mx-4 space-y-1.5 border-t border-slate-200 bg-slate-50 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         <div className="flex gap-1.5" role="group" aria-label="How is the customer paying?">
-          {(['card', 'zelle', 'cash'] as const).map((m) => (
+          {(['card', 'zelle', 'cash', 'invoice'] as const).map((m) => (
             <button
               key={m}
               type="button"
@@ -548,7 +584,7 @@ export const TechPayScreen: React.FC<{
               }}
               className={seg(payMethod === m)}
             >
-              {m === 'card' ? 'Card' : m === 'zelle' ? 'Zelle' : 'Cash'}
+              {m === 'card' ? 'Card' : m === 'zelle' ? 'Zelle' : m === 'cash' ? 'Cash' : 'Invoice'}
             </button>
           ))}
         </div>
@@ -567,14 +603,14 @@ export const TechPayScreen: React.FC<{
                 type="button"
                 onClick={() => setChargedInSquare('find')}
                 disabled={saving}
-                className="w-full text-center text-[12px] font-semibold text-slate-400 underline-offset-2 hover:underline"
+                className="w-full text-center text-[12px] font-semibold text-slate-600 underline-offset-2 hover:underline"
               >
                 Already charged in the Square app? Find the sale
               </button>
             ) : chargedInSquare === 'find' ? (
               <>
                 {problem ? (
-                  <p className="text-center text-xs text-slate-400">{problem}</p>
+                  <p className="text-center text-xs text-slate-600">{problem}</p>
                 ) : (
                   <SquareSalePicker bookingId={job.id} totalCents={closeOut.totalCents} busy={saving} onPick={(s) => void closeWithSquareSale(s)} />
                 )}
@@ -593,11 +629,11 @@ export const TechPayScreen: React.FC<{
         {(payMethod !== 'card' || chargedInSquare === 'manual') && (
         <>
         <div className="relative">
-          <div className={`pointer-events-none absolute inset-0 flex items-center justify-center rounded-full border ${problem ? 'border-white/10 bg-[#12141c]' : 'border-brand/45 bg-[#12141c]'}`}>
+          <div className={`pointer-events-none absolute inset-0 flex items-center justify-center rounded-full border ${problem ? 'border-slate-200 bg-white' : 'border-brand/45 bg-white'}`}>
             <span className="pl-12 font-heading text-base font-bold">
               {saving
                 ? 'Saving…'
-                : `${payMethod === 'zelle' ? 'Slide when Zelle received' : payMethod === 'cash' ? 'Slide when cash received' : 'Slide when paid'} · ${formatCents(closeOut.totalCents)}`}
+                : `${payMethod === 'zelle' ? 'Slide when Zelle received' : payMethod === 'cash' ? 'Slide when cash received' : payMethod === 'invoice' ? 'Slide to send Square invoice' : 'Slide when paid'} · ${formatCents(closeOut.totalCents)}`}
             </span>
           </div>
           <input
@@ -606,7 +642,11 @@ export const TechPayScreen: React.FC<{
             max={100}
             value={slide}
             disabled={Boolean(problem) || saving}
-            aria-label={`Slide to confirm the customer paid ${formatCents(closeOut.totalCents)}`}
+            aria-label={
+              payMethod === 'invoice'
+                ? `Slide to send a Square invoice for ${formatCents(closeOut.totalCents)}`
+                : `Slide to confirm the customer paid ${formatCents(closeOut.totalCents)}`
+            }
             onChange={(e) => {
               const v = Number(e.target.value);
               setSlide(v);
@@ -617,7 +657,7 @@ export const TechPayScreen: React.FC<{
             className="slide-confirm relative"
           />
         </div>
-        <p className="text-center text-xs text-slate-400">{problem ?? 'Unlocked — slide all the way to close the job'}</p>
+        <p className="text-center text-xs text-slate-600">{problem ?? 'Unlocked — slide all the way to close the job'}</p>
         </>
         )}
       </div>
@@ -659,10 +699,10 @@ export const ReceiptSender: React.FC<{ job: DispatchBooking; onDone: () => void 
       <p className="text-sm">
         {label}:{' '}
         {r.status === 'sent'
-          ? <span className="text-emerald-300">sent to {r.to}</span>
+          ? <span className="text-emerald-700">sent to {r.to}</span>
           : r.status === 'skipped'
-            ? <span className="text-amber-200">business {label.toLowerCase()} isn’t set up — sending from your phone</span>
-            : <span className="text-red-300">{r.detail || 'failed'}</span>}
+            ? <span className="text-amber-700">business {label.toLowerCase()} isn’t set up — sending from your phone</span>
+            : <span className="text-red-700">{r.detail || 'failed'}</span>}
       </p>
     );
 
@@ -671,7 +711,7 @@ export const ReceiptSender: React.FC<{ job: DispatchBooking; onDone: () => void 
       <p className="font-heading text-lg font-bold">Send the receipt</p>
       <label className="flex items-center gap-3">
         <input type="checkbox" checked={byText} onChange={(e) => setByText(e.target.checked)} className="h-6 w-6 shrink-0 accent-brand" />
-        <MessageSquare className="h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
+        <MessageSquare className="h-5 w-5 shrink-0 text-slate-600" aria-hidden="true" />
         <span className="sr-only">Text to</span>
         <input
           type="tel"
@@ -679,12 +719,12 @@ export const ReceiptSender: React.FC<{ job: DispatchBooking; onDone: () => void 
           onChange={(e) => setPhone(e.target.value)}
           placeholder="Customer’s mobile"
           aria-label="Text the receipt to"
-          className="min-h-[48px] w-full rounded-xl border border-white/10 bg-[#0b0c10] px-3 text-[15px] text-white placeholder:text-slate-500"
+          className="min-h-[48px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-[15px] text-slate-900 placeholder:text-slate-400"
         />
       </label>
       <label className="flex items-center gap-3">
         <input type="checkbox" checked={byEmail} onChange={(e) => setByEmail(e.target.checked)} className="h-6 w-6 shrink-0 accent-brand" />
-        <Mail className="h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
+        <Mail className="h-5 w-5 shrink-0 text-slate-600" aria-hidden="true" />
         <input
           type="email"
           value={email}
@@ -694,21 +734,21 @@ export const ReceiptSender: React.FC<{ job: DispatchBooking; onDone: () => void 
           }}
           placeholder="Customer’s email"
           aria-label="Email the receipt to"
-          className="min-h-[48px] w-full rounded-xl border border-white/10 bg-[#0b0c10] px-3 text-[15px] text-white placeholder:text-slate-500"
+          className="min-h-[48px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-[15px] text-slate-900 placeholder:text-slate-400"
         />
       </label>
       {result && (
-        <div className="space-y-1 rounded-xl bg-[#0b0c10] px-3.5 py-3">
+        <div className="space-y-1 rounded-xl bg-slate-50 px-3.5 py-3">
           {line('Text', result.sms)}
           {line('Email', result.email)}
           {result.sms?.status === 'skipped' && result.email?.status === 'skipped' && (
-            <button type="button" onClick={() => openDeviceEmail(email, result.subject, result.emailText)} className="min-h-[40px] text-sm font-semibold text-brand-soft">
+            <button type="button" onClick={() => openDeviceEmail(email, result.subject, result.emailText)} className="min-h-[40px] text-sm font-semibold text-blue-700">
               Now open the email on your phone
             </button>
           )}
         </div>
       )}
-      {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       <div className="flex gap-2">
         <button
           type="button"
@@ -718,10 +758,98 @@ export const ReceiptSender: React.FC<{ job: DispatchBooking; onDone: () => void 
         >
           {sending ? 'Sending…' : result ? 'Send again' : 'Send receipt'}
         </button>
-        <button type="button" onClick={onDone} className="min-h-[52px] rounded-2xl border border-white/[0.14] px-5 text-[15px] font-semibold">
+        <button type="button" onClick={onDone} className="min-h-[52px] rounded-2xl border border-slate-200 px-5 text-[15px] font-semibold">
           {result ? 'Done' : 'Skip'}
         </button>
       </div>
+    </div>
+  );
+};
+
+
+/** After closing: what Square did with the job. For an invoice, the pay link
+ *  (to text from the phone when Square couldn't send it). */
+const SquareStatus: React.FC<{
+  state: { busy: boolean; result?: SquarePushResult; error?: string };
+  invoice: boolean;
+  phone: string;
+  customer: string;
+  totalCents: number;
+  onRetry: () => void;
+}> = ({ state, invoice, phone, customer, totalCents, onRetry }) => {
+  const [copied, setCopied] = useState(false);
+  if (state.busy) {
+    return (
+      <p className={`${cardClass} flex items-center gap-2 px-4 py-3 text-sm text-slate-700`}>
+        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+        {invoice ? 'Creating the Square invoice…' : 'Saving the sale in Square…'}
+      </p>
+    );
+  }
+  if (state.error || !state.result) {
+    return (
+      <div className={`${cardClass} space-y-2 border-amber-500/30 px-4 py-3 text-sm text-amber-800`}>
+        <p>
+          {invoice ? 'The Square invoice wasn’t created' : 'The sale didn’t reach Square'}: {state.error || 'unknown error'}. The job
+          is closed either way; dispatch can retry from Customers → Invoices.
+        </p>
+        <button type="button" onClick={onRetry} className="min-h-[40px] font-semibold text-blue-700">
+          Try again
+        </button>
+      </div>
+    );
+  }
+  const r = state.result;
+  if (!invoice) {
+    return (
+      <p className={`${cardClass} flex items-center gap-2 px-4 py-3 text-sm text-emerald-700`}>
+        <Check className="h-4 w-4" aria-hidden="true" /> {r.skipped ? r.skipped : 'Saved in Square as a sale.'}
+      </p>
+    );
+  }
+  const url = r.invoiceUrl ?? '';
+  const sms = `Hi ${customer.split(' ')[0] || 'there'}, here is your Adaptivity Performance invoice for ${formatCents(totalCents)}. Pay securely with Square: ${url}`;
+  return (
+    <div className={`${cardClass} space-y-3 px-4 py-3`}>
+      <p className="flex items-center gap-2 text-sm font-semibold text-emerald-700">
+        <Check className="h-4 w-4" aria-hidden="true" /> Square invoice {r.invoiceNumber ? `#${r.invoiceNumber} ` : ''}sent
+      </p>
+      <p className="text-sm text-slate-700">
+        {r.emailed
+          ? 'Square emailed it to the customer.'
+          : r.texted
+            ? 'We texted the pay link to the customer.'
+            : 'No email on file — text them the link below.'}
+      </p>
+      {url && (
+        <div className="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            onClick={() => openDeviceSms(phone, sms)}
+            disabled={!phone}
+            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 text-sm font-semibold disabled:opacity-50"
+          >
+            <MessageSquare className="h-4 w-4" aria-hidden="true" /> Text
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              void navigator.clipboard?.writeText(url).then(() => setCopied(true));
+            }}
+            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 text-sm font-semibold"
+          >
+            <Copy className="h-4 w-4" aria-hidden="true" /> {copied ? 'Copied' : 'Copy'}
+          </button>
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 text-sm font-semibold"
+          >
+            <ExternalLink className="h-4 w-4" aria-hidden="true" /> Open
+          </a>
+        </div>
+      )}
     </div>
   );
 };

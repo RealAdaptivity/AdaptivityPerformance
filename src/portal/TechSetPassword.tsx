@@ -48,29 +48,29 @@ export const TechSetPassword: React.FC<Props> = ({ email, onDone }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#090a0f] text-slate-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-[#12141c] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center mx-auto">
-            <Lock className="w-5 h-5 text-blue-400" />
+            <Lock className="w-5 h-5 text-blue-700" />
           </div>
-          <h1 className="font-heading text-xl font-extrabold text-white">Create your tech password</h1>
-          <p className="text-xs text-slate-400 leading-relaxed">
+          <h1 className="font-heading text-xl font-extrabold text-slate-900">Create your tech password</h1>
+          <p className="text-xs text-slate-600 leading-relaxed">
             You&apos;re approved. Set a password for{' '}
-            <span className="text-slate-200">{email || 'your account'}</span> to sign in to the
+            <span className="text-slate-800">{email || 'your account'}</span> to sign in to the
             technician portal and Adaptivity Tech app.
           </p>
         </div>
 
         {error && (
-          <p className="text-xs text-rose-300 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2">
+          <p className="text-xs text-rose-700 bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-2">
             {error}
           </p>
         )}
 
         <form onSubmit={(e) => void submit(e)} className="space-y-3 text-sm">
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Password</label>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">Password</label>
             <input
               type="password"
               required
@@ -78,11 +78,11 @@ export const TechSetPassword: React.FC<Props> = ({ email, onDone }) => {
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-blue-500 outline-none"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-900 focus:border-blue-500 outline-none"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Confirm password</label>
+            <label className="block text-xs font-semibold text-slate-700 mb-1">Confirm password</label>
             <input
               type="password"
               required
@@ -90,13 +90,13 @@ export const TechSetPassword: React.FC<Props> = ({ email, onDone }) => {
               minLength={8}
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
-              className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-blue-500 outline-none"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-slate-900 focus:border-blue-500 outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-gradient-to-r from-blue-500 to-blue-700 text-white font-extrabold text-xs rounded-xl disabled:opacity-60"
+            className="w-full py-3.5 bg-gradient-to-r from-blue-500 to-blue-700 text-slate-900 font-extrabold text-xs rounded-xl disabled:opacity-60"
           >
             {loading ? 'Saving…' : 'Save password & continue'}
           </button>

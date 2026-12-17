@@ -68,11 +68,11 @@ export const SquareSaleReturn: React.FC<{
     return (
       <div className="space-y-5 py-4">
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/15">
-          <Check className="h-7 w-7 text-emerald-300" aria-hidden="true" />
+          <Check className="h-7 w-7 text-emerald-700" aria-hidden="true" />
         </div>
         <div>
           <h2 className="font-heading text-2xl font-bold">Paid by card · {formatCents(closed.total)}</h2>
-          <p className="mt-1 text-[15px] text-emerald-200">Job closed. Your payout: {formatCents(closed.payout)}</p>
+          <p className="mt-1 text-[15px] text-emerald-700">Job closed. Your payout: {formatCents(closed.payout)}</p>
         </div>
         {job ? <ReceiptSender job={job} onDone={() => onDone(null)} /> : (
           <button type="button" onClick={() => onDone(null)} className="min-h-[48px] w-full rounded-xl bg-brand font-bold text-white">
@@ -91,14 +91,14 @@ export const SquareSaleReturn: React.FC<{
       {state === 'saving' ? (
         <div>
           <h2 className="font-heading text-2xl font-bold">Checking the payment with Square…</h2>
-          <p className="mt-1 text-[15px] text-slate-400">
+          <p className="mt-1 text-[15px] text-slate-600">
             {pending ? `${pending.referenceCode} · ${formatCents(pending.totalCents)}` : ''}
           </p>
         </div>
       ) : (
         <div className="space-y-4">
           <h2 className="font-heading text-2xl font-bold">{result.ok ? 'Job not closed yet' : 'Card not charged'}</h2>
-          <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-700">
             {error}
           </p>
           {result.ok && pending && (
@@ -109,7 +109,7 @@ export const SquareSaleReturn: React.FC<{
           <button
             type="button"
             onClick={() => onDone(result.ok ? null : bookingId)}
-            className="min-h-[48px] w-full rounded-xl border border-white/10 font-semibold text-slate-200"
+            className="min-h-[48px] w-full rounded-xl border border-slate-200 font-semibold text-slate-800"
           >
             {result.ok ? 'Back to my jobs' : 'Back to Get paid'}
           </button>

@@ -14,6 +14,7 @@ import {
   Shield,
   Sparkles,
   UserPlus,
+  Users,
 } from 'lucide-react';
 import { supabase } from '../services/supabaseClient';
 import {
@@ -38,10 +39,11 @@ import { QuotesAdmin } from './QuotesAdmin';
 import { AdminsAdmin } from './AdminsAdmin';
 import { ResearchAdmin } from './ResearchAdmin';
 import { ReceiptsAdmin } from './ReceiptsAdmin';
+import { CustomersAdmin } from './CustomersAdmin';
 import { InboxAdmin } from './InboxAdmin';
 import { countNewInquiries } from '../services/inbox';
 
-type AdminTab = 'dispatch' | 'inbox' | 'quotes' | 'receipts' | 'research' | 'techs' | 'partners' | 'agreements' | 'pnl' | 'expenses' | 'growth' | 'admins';
+type AdminTab = 'dispatch' | 'customers' | 'inbox' | 'quotes' | 'receipts' | 'research' | 'techs' | 'partners' | 'agreements' | 'pnl' | 'expenses' | 'growth' | 'admins';
 
 export const AdminApp: React.FC = () => {
   const [profile, setProfile] = useState<AdminProfile | null>(null);
@@ -156,6 +158,12 @@ export const AdminApp: React.FC = () => {
 
   const tabs: { id: AdminTab; label: string; icon?: React.ReactNode; activeClass: string }[] = [
     { id: 'dispatch', label: 'Dispatch', activeClass: 'bg-blue-500 text-white' },
+    {
+      id: 'customers',
+      label: 'Customers',
+      icon: <Users className="w-3 h-3" />,
+      activeClass: 'bg-blue-600 text-white',
+    },
     {
       id: 'inbox',
       label: inboxNew > 0 ? `Inbox (${inboxNew})` : 'Inbox',
@@ -336,6 +344,10 @@ export const AdminApp: React.FC = () => {
               setAdminTab('receipts');
             }}
           />
+        </div>
+      ) : adminTab === 'customers' ? (
+        <div className="max-w-3xl mx-auto w-full px-4 py-6">
+          <CustomersAdmin />
         </div>
       ) : adminTab === 'receipts' ? (
         <div className="max-w-3xl mx-auto w-full px-4 py-6">

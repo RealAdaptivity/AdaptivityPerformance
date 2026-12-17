@@ -35,13 +35,13 @@ export const ApDataCard: React.FC<{ referenceCode: string; vin: string | null; v
       >
         Open in AP Data <ExternalLink className="h-4 w-4" aria-hidden="true" />
       </a>
-      <p className="text-xs text-slate-400">Codes, confirmed fixes, locations and labor for this vehicle. Record the fix there and it shows here.</p>
+      <p className="text-xs text-slate-600">Codes, confirmed fixes, locations and labor for this vehicle. Record the fix there and it shows here.</p>
       {fixes.length > 0 && (
         <ul className="space-y-2">
           {fixes.map((f) => (
-            <li key={f.id} className="rounded-xl bg-[#0b0c10] px-3.5 py-3">
+            <li key={f.id} className="rounded-xl bg-slate-50 px-3.5 py-3">
               <p className="text-sm font-semibold">{f.rootCause}</p>
-              <p className="text-sm text-slate-300">Fix: {f.fix}</p>
+              <p className="text-sm text-slate-700">Fix: {f.fix}</p>
               {f.codes.length > 0 && <p className="text-xs text-slate-500">{f.codes.join(' · ')}</p>}
             </li>
           ))}

@@ -1,5 +1,5 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
-import { createClient } from 'jsr:@supabase/supabase-js@2';
+import { createClient, type SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 import {
   completedRefundCents,
   jobReferenceForPayment,
@@ -8,12 +8,21 @@ import {
   type SquarePaymentLike,
   type SquareRefundLike,
 } from '../_shared/squareWebhook.ts';
+import { squareConfig } from '../_shared/square.ts';
+import { retrieveSquareBooking } from '../_shared/squareBookings.ts';
+import { importSquareBookings } from '../_shared/squareBookingImport.ts';
+import type { SquareBookingLike } from '../_shared/squareBookingMap.ts';
+import type { SquareCustomer, SquareInvoice } from '../_shared/squareCommerce.ts';
+import { upsertCustomers } from '../_shared/squareCustomerCache.ts';
 
 /**
  * square-webhook — Square tells the website about card payments and refunds.
  *
  * Subscribe in the Square Developer Console (Webhooks) to payment.created,
- * payment.updated, refund.created and refund.updated, with this function's
+ * payment.updated, refund.created, refund.updated, booking.created,
+ * booking.updated, invoice.published, invoice.updated, invoice.payment_made,
+ * invoice.canceled, customer.created, customer.updated and customer.deleted,
+ * with this function's
  * URL as the notification URL, and set its signature key as the
  * SQUARE_WEBHOOK_SIGNATURE_KEY secret. Deliveries without a valid signature
  * are refused.
@@ -24,6 +33,13 @@ import {
  *   That is what gives those jobs their card brand and last 4.
  * - A refund is recorded and summed onto the job, and the booking reads
  *   refunded or partially refunded.
+ * - A new or changed Square Appointments booking becomes, or updates, a job
+ *   on the tech portal (see _shared/squareBookingImport.ts).
+ * - A Square invoice made by square-push (invoice.published, .updated,
+ *   .payment_made, .canceled) updates its job; once it is paid the job
+ *   reads paid.
+ * - customer.created / .updated / .deleted keep our copy of the customer
+ *   directory (square_customers) current for the admin Customers tab.
  *
  * Every step is idempotent, so Square's retries are harmless; deliveries are
  * also logged by event id with what was done.
@@ -36,6 +52,9 @@ type Admin = ReturnType<typeof createClient>;
 
 async function handlePayment(admin: Admin, p: SquarePaymentLike, locationId: string): Promise<string> {
   if (p.status !== 'COMPLETED') return `payment ${String(p.status ?? 'unknown').toLowerCase()}`;
+  // Cash / Zelle / check that square-push recorded on Square for a job
+  // already closed here: never a card payment to attach.
+  if (p.source_type === 'CASH' || p.source_type === 'EXTERNAL') return 'cash or outside payment recorded from here';
   if (locationId && p.location_id !== locationId) return 'other Square location';
   const card = p.card_details?.card;
 
@@ -83,6 +102,61 @@ async function handlePayment(admin: Admin, p: SquarePaymentLike, locationId: str
     .is('square_payment_id', null);
   if (error) throw new Error(`attach ${ref}: ${error.message}`);
   return `attached to ${ref}`;
+}
+
+async function handleBooking(admin: SupabaseClient, id: string, fromEvent?: SquareBookingLike): Promise<string> {
+  const cfg = squareConfig();
+  if (!cfg) return 'Square not connected';
+  // Fetch it fresh: the event can be older than the booking's latest version.
+  const booking = await retrieveSquareBooking(cfg, id).catch(() => fromEvent);
+  if (!booking) return 'booking not found';
+  const r = await importSquareBookings(admin, cfg, [booking], {
+    timeZone: Deno.env.get('BUSINESS_TIME_ZONE')?.trim() || 'America/Chicago',
+  });
+  if (r.errors.length) throw new Error(r.errors[0]);
+  return r.created ? 'job created' : r.canceled ? 'job canceled' : r.updated ? 'job updated' : 'skipped';
+}
+
+async function handleInvoice(admin: SupabaseClient, inv: SquareInvoice): Promise<string> {
+  const { data: jp } = await admin
+    .from('job_payments')
+    .select('booking_id, square_invoice_status')
+    .eq('square_invoice_id', inv.id)
+    .maybeSingle();
+  if (!jp) return 'not one of our invoices';
+  const status = String(inv.status ?? '');
+  await admin
+    .from('job_payments')
+    .update({
+      square_invoice_status: status || null,
+      ...(inv.public_url ? { square_invoice_url: inv.public_url } : {}),
+      ...(inv.invoice_number ? { square_invoice_number: inv.invoice_number } : {}),
+    })
+    .eq('booking_id', jp.booking_id);
+  const paymentStatus =
+    status === 'PAID'
+      ? 'paid_square_invoice'
+      : status === 'PARTIALLY_PAID'
+        ? 'invoice_partially_paid'
+        : status === 'CANCELED' || status === 'FAILED'
+          ? 'invoice_canceled'
+          : status === 'REFUNDED'
+            ? 'refunded'
+            : status === 'PARTIALLY_REFUNDED'
+              ? 'partially_refunded'
+              : 'invoiced';
+  await admin.from('bookings').update({ payment_status: paymentStatus }).eq('id', jp.booking_id);
+  return `invoice ${status.toLowerCase() || 'updated'}`;
+}
+
+async function handleCustomer(admin: SupabaseClient, type: string, id: string, c?: SquareCustomer): Promise<string> {
+  if (type === 'customer.deleted') {
+    await admin.from('square_customers').delete().eq('id', id);
+    return 'customer removed';
+  }
+  if (!c?.id) return 'no customer in the event';
+  await upsertCustomers(admin, [c]);
+  return 'customer saved';
 }
 
 async function handleRefund(admin: Admin, r: SquareRefundLike): Promise<string> {
@@ -135,7 +209,20 @@ Deno.serve(async (req: Request) => {
   const ok = await verifySquareSignature(signatureKey, notificationUrl, raw, req.headers.get('x-square-hmacsha256-signature'));
   if (!ok) return json({ error: 'Bad signature' }, 401);
 
-  let event: { event_id?: string; type?: string; data?: { id?: string; object?: { payment?: SquarePaymentLike; refund?: SquareRefundLike } } };
+  let event: {
+    event_id?: string;
+    type?: string;
+    data?: {
+      id?: string;
+      object?: {
+        payment?: SquarePaymentLike;
+        refund?: SquareRefundLike;
+        booking?: SquareBookingLike;
+        invoice?: SquareInvoice;
+        customer?: SquareCustomer;
+      };
+    };
+  };
   try {
     event = JSON.parse(raw);
   } catch {
@@ -156,6 +243,13 @@ Deno.serve(async (req: Request) => {
       outcome = await handlePayment(admin, object.payment, Deno.env.get('SQUARE_LOCATION_ID')?.trim() ?? '');
     } else if ((type === 'refund.created' || type === 'refund.updated') && object.refund) {
       outcome = await handleRefund(admin, object.refund);
+    } else if (type === 'booking.created' || type === 'booking.updated') {
+      const id = object.booking?.id || event.data?.id || '';
+      outcome = id ? await handleBooking(admin, id, object.booking) : 'no booking id';
+    } else if (type.startsWith('invoice.') && object.invoice?.id) {
+      outcome = await handleInvoice(admin, object.invoice);
+    } else if (type.startsWith('customer.')) {
+      outcome = await handleCustomer(admin, type, object.customer?.id || event.data?.id || '', object.customer);
     }
     await admin
       .from('square_webhook_events')

@@ -10,6 +10,7 @@ import {
   MapPin,
   Phone,
   PhoneCall,
+  RefreshCw,
   Send,
   Truck,
   User,
@@ -30,6 +31,7 @@ import {
   type JobPaymentSummary,
 } from '../services/jobPayments';
 import { ConfirmManualPayment } from './ConfirmManualPayment';
+import { squareSyncSummary, syncSquareBookings } from '../services/squareBookingSync';
 import { CustomerIssue } from './CustomerIssue';
 import { loadInvoice } from '../services/invoiceData';
 import { openInvoicePrintWindow } from '../services/receiptPdf';
@@ -102,6 +104,7 @@ export const DispatchConsole: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [squareSync, setSquareSync] = useState<{ busy: boolean; text: string | null }>({ busy: false, text: null });
 
   const load = useCallback(async () => {
     setError(null);
@@ -119,15 +122,27 @@ export const DispatchConsole: React.FC = () => {
     }
   }, []);
 
+  const runSquareSync = useCallback(async (force: boolean) => {
+    setSquareSync((s) => ({ ...s, busy: true }));
+    try {
+      const r = await syncSquareBookings(force);
+      setSquareSync({ busy: false, text: force || !r.ok || r.configured === false ? squareSyncSummary(r) : null });
+      if (r.ok && !r.cached) void load();
+    } catch (e) {
+      setSquareSync({ busy: false, text: e instanceof Error ? e.message : 'Square sync failed.' });
+    }
+  }, [load]);
+
   useEffect(() => {
     void load();
+    void runSquareSync(false);
     const channel = subscribeAdminBookings(() => {
       void load();
     });
     return () => {
       channel.unsubscribe();
     };
-  }, [load]);
+  }, [load, runSquareSync]);
 
   const { groups, unplaced } = useMemo(
     () =>
@@ -239,7 +254,18 @@ export const DispatchConsole: React.FC = () => {
           <PhoneCall className="h-4 w-4" aria-hidden="true" />
           New phone booking
         </button>
+        <button
+          type="button"
+          onClick={() => void runSquareSync(true)}
+          disabled={squareSync.busy}
+          title="Bring in new and changed bookings from Square Appointments"
+          className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/15 px-4 text-xs font-bold text-slate-200 hover:bg-white/5 disabled:opacity-60"
+        >
+          <RefreshCw className={`h-4 w-4 ${squareSync.busy ? 'animate-spin' : ''}`} aria-hidden="true" />
+          {squareSync.busy ? 'Syncing…' : 'Sync Square'}
+        </button>
       </div>
+      {squareSync.text && <p className="text-xs text-slate-400">{squareSync.text}</p>}
 
       {phoneBookingKey !== null && (
         <BookingModal
@@ -563,11 +589,16 @@ const JobCard: React.FC<{
         ${booking.totalEstimate.toFixed(2)}
       </p>
 
-      {(outsideRadius || addressUnusable || slaHot || booking.bookingSource === 'phone' || booking.bookingSource === 'tech') && (
+      {(outsideRadius || addressUnusable || slaHot || booking.bookingSource === 'phone' || booking.bookingSource === 'tech' || booking.bookingSource === 'square') && (
         <span className="flex flex-wrap gap-1 mt-2">
           {booking.bookingSource === 'phone' && (
             <span className="text-[9px] font-bold text-sky-300 bg-sky-500/15 border border-sky-500/30 rounded-full px-2 py-0.5">
               Phone booking
+            </span>
+          )}
+          {booking.bookingSource === 'square' && (
+            <span className="text-[9px] font-bold text-violet-300 bg-violet-500/15 border border-violet-500/30 rounded-full px-2 py-0.5">
+              Square booking
             </span>
           )}
           {booking.bookingSource === 'tech' && (
@@ -872,6 +903,14 @@ const BookingDetail: React.FC<BookingDetailProps> = ({
                 ? `${booking.paymentStatus === 'refunded' ? 'Refunded' : 'Partly refunded'}${payment ? ` · ${paymentMethodLabel(payment)}` : ''}`
               : booking.paymentStatus === 'no_show'
                 ? 'No-show (nothing collected)'
+              : booking.paymentStatus === 'invoiced'
+                ? 'Square invoice sent, not paid yet'
+              : booking.paymentStatus === 'paid_square_invoice'
+                ? 'Paid on the Square invoice'
+              : booking.paymentStatus === 'invoice_partially_paid'
+                ? 'Square invoice partly paid'
+              : booking.paymentStatus === 'invoice_canceled'
+                ? 'Square invoice canceled'
                 : (booking.paymentStatus ?? 'none')}
           </span>
         </p>
@@ -892,7 +931,7 @@ const BookingDetail: React.FC<BookingDetailProps> = ({
                 {new Date(payment.confirmedAt).toLocaleDateString('en-US', { dateStyle: 'medium' })}
               </p>
             )}
-            {needsPaymentConfirmation(payment) && booking.supabaseId && payment.method !== 'card' && (
+            {needsPaymentConfirmation(payment) && booking.supabaseId && payment.method !== 'card' && payment.method !== 'square_invoice' && (
               <ConfirmManualPayment
                 key={booking.supabaseId}
                 bookingId={booking.supabaseId}

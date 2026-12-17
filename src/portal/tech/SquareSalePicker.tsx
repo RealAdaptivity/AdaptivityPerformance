@@ -46,7 +46,7 @@ export const SquareSalePicker: React.FC<{
   const others = (sales ?? []).filter((s) => s.amountCents !== totalCents);
 
   return (
-    <div className="space-y-2 rounded-2xl border border-white/10 bg-[#12141c] p-3">
+    <div className="space-y-2 rounded-2xl border border-slate-200 bg-white p-3">
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm font-semibold">Pick the Square sale · {formatCents(totalCents)}</p>
         <button
@@ -54,14 +54,14 @@ export const SquareSalePicker: React.FC<{
           onClick={() => void load()}
           disabled={loading || busy}
           aria-label="Refresh Square sales"
-          className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-300 hover:bg-white/5 disabled:opacity-40"
+          className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 disabled:opacity-40"
         >
           {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <RefreshCw className="h-4 w-4" aria-hidden="true" />}
         </button>
       </div>
-      {error && <p role="alert" className="text-xs text-red-300">{error}</p>}
+      {error && <p role="alert" className="text-xs text-red-700">{error}</p>}
       {sales && sales.length === 0 && (
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-600">
           No card sales in Square in the last 12 hours that aren’t on a job. If you just charged it, wait a few seconds
           and refresh.
         </p>
@@ -77,16 +77,16 @@ export const SquareSalePicker: React.FC<{
             >
               <span>
                 <span className="block text-sm font-bold">{formatCents(s.amountCents)} · {paymentMethodText({ method: 'card', cardBrand: s.cardBrand, cardLast4: s.cardLast4 })}</span>
-                <span className="block text-[11px] text-slate-400">{timeLabel(s.createdAt)}{s.note ? ` · ${s.note}` : ''}</span>
+                <span className="block text-[11px] text-slate-600">{timeLabel(s.createdAt)}{s.note ? ` · ${s.note}` : ''}</span>
               </span>
-              <span className="text-xs font-bold text-brand-soft">Use this</span>
+              <span className="text-xs font-bold text-blue-700">Use this</span>
             </button>
           </li>
         ))}
         {others.map((s) => (
           <li
             key={s.id}
-            className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-white/5 px-3 text-slate-500"
+            className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-slate-200 px-3 text-slate-500"
           >
             <span className="text-[13px]">
               {formatCents(s.amountCents)} · {paymentMethodText({ method: 'card', cardBrand: s.cardBrand, cardLast4: s.cardLast4 })} · {timeLabel(s.createdAt)}

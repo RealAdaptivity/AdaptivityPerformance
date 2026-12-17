@@ -9,6 +9,7 @@ import {
   updateBookingRow,
   type DispatchBooking,
 } from '../../services/techDispatch';
+import { syncSquareBookings } from '../../services/squareBookingSync';
 import { clockIn, clockOut, fetchMyShiftStatus, type ShiftStatus } from '../../services/techShifts';
 
 /** Everything the tech screens read and do, in one place so each screen stays layout. */
@@ -49,6 +50,13 @@ export function useTechJobs() {
     void fetchMyTechSpecialties().then(setSpecialties);
     void load();
     void loadShift();
+    /* Pull any new Square Appointments bookings in, then show them. Jobs also
+       arrive by the Square webhook and the realtime subscription below. */
+    void syncSquareBookings()
+      .then((r) => {
+        if (r.ok && !r.cached && (r.result?.created || r.result?.updated || r.result?.canceled)) void load();
+      })
+      .catch(() => undefined);
     const ch = subscribeDispatchBookings(() => void load());
     return () => {
       void ch.unsubscribe();

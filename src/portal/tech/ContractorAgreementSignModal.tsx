@@ -164,10 +164,10 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
 
   return (
     <div className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-black/75 p-0 sm:p-4">
-      <div className="w-full sm:max-w-2xl max-h-[94vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-white/10 bg-[#12141c] shadow-2xl">
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-white/10 bg-[#12141c] px-4 py-3">
+      <div className="w-full sm:max-w-2xl max-h-[94vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3">
           <div>
-            <h3 className="text-sm font-bold text-white">Independent Contractor Agreement</h3>
+            <h3 className="text-sm font-bold text-slate-900">Independent Contractor Agreement</h3>
             <p className="text-[10px] text-slate-500">
               Adaptivity Performance LLC · Version {CONTRACTOR_AGREEMENT_VERSION} · E-SIGN Act
             </p>
@@ -176,7 +176,7 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-slate-400 hover:text-white shrink-0"
+            className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-600 hover:text-slate-900 shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -186,7 +186,7 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
           {/* Step 1 — read. */}
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                 Step 1 · Read the agreement
               </p>
               <button
@@ -194,7 +194,7 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
                 onClick={() =>
                   openContractorAgreementPrintWindow({ agreementVersion: CONTRACTOR_AGREEMENT_VERSION })
                 }
-                className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-400"
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-700"
               >
                 <Printer className="w-3 h-3" />
                 Open printable copy
@@ -204,20 +204,20 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
             <div
               ref={termsRef}
               onScroll={checkRead}
-              className="h-[46vh] min-h-[260px] overflow-y-auto rounded-xl border border-white/10 bg-[#0b0c10] px-4 py-3 space-y-3"
+              className="h-[46vh] min-h-[260px] overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 space-y-3"
             >
               {CONTRACTOR_AGREEMENT_SECTIONS.map((section) => (
                 <section key={section.heading} className="space-y-1.5">
-                  <h4 className="text-[12px] font-bold text-white">{section.heading}</h4>
+                  <h4 className="text-[12px] font-bold text-slate-900">{section.heading}</h4>
                   {section.blocks.map((block, i) =>
                     block.kind === 'p' ? (
-                      <p key={i} className="text-[11px] text-slate-300 leading-relaxed">
+                      <p key={i} className="text-[11px] text-slate-700 leading-relaxed">
                         {block.text}
                       </p>
                     ) : (
                       <ul
                         key={i}
-                        className={`text-[11px] text-slate-300 leading-relaxed pl-4 space-y-1 ${
+                        className={`text-[11px] text-slate-700 leading-relaxed pl-4 space-y-1 ${
                           block.kind === 'ol' ? 'list-decimal' : 'list-disc'
                         }`}
                       >
@@ -229,13 +229,13 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
                   )}
                 </section>
               ))}
-              <p className="pt-2 text-[10px] text-slate-500 border-t border-white/10">
+              <p className="pt-2 text-[10px] text-slate-500 border-t border-slate-200">
                 End of agreement · Version {CONTRACTOR_AGREEMENT_VERSION}
               </p>
             </div>
 
             {readToEnd ? (
-              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
+              <p className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
                 <Check className="w-3.5 h-3.5" />
                 You&apos;ve read to the end. Signing is unlocked below.
               </p>
@@ -243,7 +243,7 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
               <button
                 type="button"
                 onClick={jumpToEnd}
-                className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-300"
+                className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-700"
               >
                 <FileText className="w-3.5 h-3.5" />
                 Scroll to the end to unlock signing — tap to jump
@@ -255,13 +255,13 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
           <div
             aria-disabled={!readToEnd}
             className={`space-y-4 rounded-xl border p-3 transition-opacity ${
-              readToEnd ? 'border-white/10' : 'border-white/5 opacity-40 pointer-events-none select-none'
+              readToEnd ? 'border-slate-200' : 'border-slate-200 opacity-40 pointer-events-none select-none'
             }`}
           >
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Step 2 · Sign</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">Step 2 · Sign</p>
 
             <div>
-              <label htmlFor="agreement-signer-name" className="block text-[11px] font-semibold text-slate-300 mb-1">
+              <label htmlFor="agreement-signer-name" className="block text-[11px] font-semibold text-slate-700 mb-1">
                 Full legal name
               </label>
               <input
@@ -274,14 +274,14 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
                 }}
                 disabled={!readToEnd}
                 placeholder="As on your ID / W-9"
-                className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm text-slate-900"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-[11px] font-semibold text-slate-300">Draw signature</label>
-                <button type="button" onClick={resetCanvas} className="text-[10px] text-blue-400 font-bold">
+                <label className="text-[11px] font-semibold text-slate-700">Draw signature</label>
+                <button type="button" onClick={resetCanvas} className="text-[10px] text-blue-700 font-bold">
                   Clear
                 </button>
               </div>
@@ -289,7 +289,7 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
                 ref={canvasRef}
                 width={640}
                 height={180}
-                className="w-full h-36 rounded-xl border border-white/15 bg-white touch-none cursor-crosshair"
+                className="w-full h-36 rounded-xl border border-slate-200 bg-white touch-none cursor-crosshair"
                 onPointerDown={onPointerDown}
                 onPointerMove={onPointerMove}
                 onPointerUp={onPointerUp}
@@ -298,7 +298,7 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
               <p className="text-[10px] text-slate-500 mt-1">Use mouse or finger. Saved to Adaptivity records.</p>
             </div>
 
-            <label className="flex items-start gap-2 text-[11px] text-slate-300 cursor-pointer">
+            <label className="flex items-start gap-2 text-[11px] text-slate-700 cursor-pointer">
               <input
                 type="checkbox"
                 checked={ack}
@@ -307,7 +307,7 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
                   setError(null);
                 }}
                 disabled={!readToEnd}
-                className="mt-0.5 rounded border-white/20"
+                className="mt-0.5 rounded border-slate-200"
               />
               <span>
                 I have read this Independent Contractor Agreement in full and agree to it. My typed name and drawn
@@ -316,7 +316,7 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
             </label>
           </div>
 
-          {error && <p className="text-[11px] text-red-400 border border-red-500/30 rounded-lg px-3 py-2">{error}</p>}
+          {error && <p className="text-[11px] text-red-700 border border-red-500/30 rounded-lg px-3 py-2">{error}</p>}
 
           <button
             type="button"

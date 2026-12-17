@@ -59,12 +59,19 @@ function byWhen(a: BoardJob, b: BoardJob): number {
   return da.localeCompare(db) || windowRank(a.preferredTimeWindow) - windowRank(b.preferredTimeWindow) || a.createdAt.localeCompare(b.createdAt);
 }
 
-function windowRank(w: string | null): number {
-  const t = (w ?? '').toLowerCase();
-  if (t.startsWith('morning')) return 0;
-  if (t.startsWith('afternoon')) return 1;
-  if (t.startsWith('evening')) return 2;
-  return 3;
+/** Minutes after midnight the window starts: a named window ('Morning') or a
+ *  Square appointment time ('2:30 PM (1 hr)'). Unknown windows sort last. */
+export function windowRank(w: string | null): number {
+  const t = (w ?? '').trim().toLowerCase();
+  if (t.startsWith('morning')) return 8 * 60;
+  if (t.startsWith('afternoon')) return 12 * 60;
+  if (t.startsWith('evening')) return 17 * 60;
+  const m = /^(\d{1,2}):(\d{2})\s*(am|pm)\b/.exec(t);
+  if (m) {
+    const h = (Number(m[1]) % 12) + (m[3] === 'pm' ? 12 : 0);
+    return h * 60 + Number(m[2]);
+  }
+  return 24 * 60;
 }
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

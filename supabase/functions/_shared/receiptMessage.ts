@@ -16,7 +16,7 @@ export const BUSINESS = {
   email: 'owner@adaptivityperformance.com',
 } as const;
 
-export type PaymentMethod = 'card' | 'cash' | 'zelle' | 'in_person';
+export type PaymentMethod = 'card' | 'cash' | 'zelle' | 'in_person' | 'square_invoice';
 
 export type PaymentDetails = {
   method: PaymentMethod;
@@ -86,6 +86,7 @@ export function paymentMethodText(p: PaymentDetails | null | undefined): string 
   }
   if (p.method === 'zelle') return 'Zelle';
   if (p.method === 'cash') return 'Cash';
+  if (p.method === 'square_invoice') return 'Square invoice';
   return 'In person';
 }
 

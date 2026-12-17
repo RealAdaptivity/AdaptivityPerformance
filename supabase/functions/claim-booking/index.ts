@@ -1,7 +1,38 @@
 /// <reference path="../deno.d.ts" />
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
-import { createClient } from 'jsr:@supabase/supabase-js@2';
+import { createClient, type SupabaseClient } from 'jsr:@supabase/supabase-js@2';
 import { handleCors, jsonResponse } from '../_shared/http.ts';
+import { squareConfig } from '../_shared/square.ts';
+import { assignSquareBooking, retrieveSquareBooking } from '../_shared/squareBookings.ts';
+import { reassignSegments } from '../_shared/squareBookingMap.ts';
+
+/**
+ * A job imported from Square Appointments is put on the claiming tech's
+ * Square calendar too, so the shop sees who has it in Square. Best effort:
+ * the claim stands even if Square refuses (for example a token without
+ * APPOINTMENTS_WRITE, or a team member not offering that service).
+ */
+async function assignOnSquare(supabase: SupabaseClient, squareBookingId: string, techId: string): Promise<string> {
+  const cfg = squareConfig();
+  if (!cfg) return 'not_connected';
+  const { data: tech } = await supabase.from('profiles').select('square_team_member_id').eq('id', techId).maybeSingle();
+  const memberId = (tech?.square_team_member_id as string | null) ?? null;
+  if (!memberId) return 'tech_not_linked';
+  try {
+    const current = await retrieveSquareBooking(cfg, squareBookingId);
+    const segments = current.appointment_segments ?? [];
+    if (segments.length && segments.every((s) => s.team_member_id === memberId)) return 'already_assigned';
+    const updated = await assignSquareBooking(cfg, squareBookingId, current.version ?? 0, reassignSegments(segments, memberId));
+    await supabase
+      .from('bookings')
+      .update({ square_team_member_id: memberId, square_version: updated.version ?? null })
+      .eq('square_booking_id', squareBookingId);
+    return 'assigned';
+  } catch (e) {
+    console.warn('[claim-booking] Square assign failed:', e instanceof Error ? e.message : e);
+    return 'failed';
+  }
+}
 
 Deno.serve(async (req: Request) => {
   const cors = handleCors(req);
@@ -89,7 +120,15 @@ Deno.serve(async (req: Request) => {
       return jsonResponse({ error: 'This job has already been claimed by another technician.' }, 409);
     }
 
-    return jsonResponse({ ok: true, booking: updated });
+    let square: string | null = null;
+    if (updated.square_booking_id) {
+      square = await Promise.race([
+        assignOnSquare(supabase, updated.square_booking_id as string, assignedId),
+        new Promise<string>((resolve) => setTimeout(() => resolve('timeout'), 8000)),
+      ]);
+    }
+
+    return jsonResponse({ ok: true, booking: updated, square });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : 'Internal error';
     return jsonResponse({ error: msg }, 500);

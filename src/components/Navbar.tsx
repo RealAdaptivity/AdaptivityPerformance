@@ -10,7 +10,9 @@ import {
   GraduationCap,
   Wrench,
   Gauge,
+  LogIn,
 } from 'lucide-react';
+import { portalPath } from '../portal/portalRoute';
 import { SiteLink } from '../site/SiteLink';
 import { navigateSite, useSitePage } from '../site/siteRoute';
 import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
@@ -189,6 +191,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <MenuSection label="Account">
                   <a href={SITE_PHONE_TEL} onClick={close} className={itemClass}>
                     <Phone className="w-4 h-4 text-blue-400" /> {SITE_PHONE_DISPLAY}
+                  </a>
+                  <a href={portalPath()} onClick={close} className={itemClass}>
+                    <LogIn className="w-4 h-4 text-blue-400" /> Tech login
                   </a>
                 </MenuSection>
 
