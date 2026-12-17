@@ -3,6 +3,15 @@ import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { handleCors, jsonResponse } from '../_shared/http.ts';
 import { requireAdminUser } from '../_shared/adminAuth.ts';
 
+/** Live marketing/portal host (custom domain). Override with ADAPTIVITY_SITE_URL if needed. */
+const DEFAULT_PORTAL =
+  Deno.env.get('ADAPTIVITY_SITE_URL')?.trim().replace(/\/$/, '') ||
+  'https://adaptivityperformance.com';
+
+function techInviteRedirectUrl(): string {
+  return `${DEFAULT_PORTAL}/portal?techInvite=1`;
+}
+
 function specialtyTitle(specialties: string[] | null): string {
   const list = specialties?.length ? specialties : ['mechanical'];
   if (list.length > 1) return 'Multi-Trade Technician';
@@ -57,6 +66,10 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_URL')!,
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
     );
+    const anon = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_ANON_KEY')!
+    );
 
     const { data: app, error: appError } = await supabase
       .from('tech_applications')
@@ -76,6 +89,7 @@ Deno.serve(async (req) => {
       return jsonResponse({ error: 'Application has no email' }, 400);
     }
 
+    const redirectTo = techInviteRedirectUrl();
     const fullName = String(app.full_name || '').trim() || 'Technician';
     const specialties = Array.isArray(app.specialties)
       ? (app.specialties as string[])
@@ -91,36 +105,46 @@ Deno.serve(async (req) => {
       tech_application_id: applicationId,
     };
 
-    /* Technicians no longer sign in, so no invite or password email is sent.
-       A tech still needs an account row: dispatch, pay and the contractor
-       records all hang off their profile. It is created already confirmed and
-       without a password, so nothing reaches the tech and nobody can sign in
-       with it. 'created' / 'existing' says which happened. */
-    let mode: 'created' | 'existing' = 'existing';
+    let mode: 'invite' | 'recovery' = 'invite';
     let userId = (app.profile_id as string | null) || (await findAuthUserIdByEmail(supabase, email));
 
     if (!userId) {
-      const { data: created, error: createError } = await supabase.auth.admin.createUser({
+      const { data: invited, error: inviteError } = await supabase.auth.admin.inviteUserByEmail(
         email,
-        email_confirm: true,
-        user_metadata: metadata,
-      });
-      if (createError || !created.user) {
-        const msg = createError?.message || 'Could not create the technician account';
+        { data: metadata, redirectTo }
+      );
+      if (inviteError || !invited.user) {
+        const msg = inviteError?.message || 'Could not send invite email';
         if (/already|registered|exists/i.test(msg)) {
           userId = await findAuthUserIdByEmail(supabase, email);
-          if (!userId) return jsonResponse({ error: msg }, 400);
+          if (!userId) {
+            return jsonResponse({ error: msg }, 400);
+          }
+          mode = 'recovery';
         } else {
           return jsonResponse({ error: msg }, 400);
         }
       } else {
-        userId = created.user.id;
-        mode = 'created';
+        userId = invited.user.id;
+        mode = 'invite';
       }
+    } else {
+      mode = 'recovery';
     }
 
-    if (mode === 'existing') {
+    if (mode === 'recovery') {
       await supabase.auth.admin.updateUserById(userId!, { user_metadata: metadata });
+      const { error: resetError } = await anon.auth.resetPasswordForEmail(email, { redirectTo });
+      if (resetError) {
+        return jsonResponse(
+          {
+            error:
+              resetError.message ||
+              'Account exists but password setup email failed. Ask them to use Forgot password on /portal.',
+          },
+          400
+        );
+      }
     }
 
     // Promote / provision (service_role bypasses profiles_guard_role).
@@ -164,7 +188,11 @@ Deno.serve(async (req) => {
       email,
       userId,
       mode,
-      message: `${fullName} is set up as a technician. No email was sent — technicians don't sign in.`,
+      redirectTo,
+      message:
+        mode === 'invite'
+          ? `Invite emailed to ${email}. They open the link, create a password, then use the tech portal / app.`
+          : `Password setup emailed to ${email}. They choose a password, then sign in on the Technician tab.`,
     });
   } catch (err) {
     console.error('[invite-approved-tech]', err);

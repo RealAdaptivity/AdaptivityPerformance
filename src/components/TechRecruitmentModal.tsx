@@ -167,15 +167,16 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
               <h3 className="text-2xl font-heading font-black text-slate-900">Technician Application Received!</h3>
               <p className="text-sm text-slate-700 max-w-md mx-auto">
                 Thanks, <strong>{name}</strong>. Your application is in our admin inbox. We’ll contact you at{' '}
-                <strong>{phone}</strong> within 24 hours to talk through next steps, including the contractor
-                agreement and your W-9.
+                <strong>{phone}</strong> within 24 hours. After approval, create your Tech account at{' '}
+                <strong className="text-white">/portal</strong> with <strong>{email}</strong>, sign the contractor
+                agreement in Settings, and give dispatch your W-9.
               </p>
               <p className="text-xs text-slate-600 max-w-md mx-auto">
                 Preferred work style:{' '}
                 <strong className="text-slate-900">
                   {jobCapacity === 'multi' ? 'Multi-job (take several jobs)' : 'Standalone (one job at a time)'}
                 </strong>
-                . You can change this anytime by telling dispatch.
+                . You can change this anytime in Tech Portal → Settings after you’re approved.
               </p>
               <div className="pt-4">
                 <button
@@ -574,7 +575,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     <strong className="text-emerald-700 font-bold block">How you get paid</strong>
                     <p className="text-[11px] text-slate-700">
                       Customers pay at the vehicle when the job is done (card or tap on Square, cash, or Zelle), and every payment is
-                      reported to dispatch when the job is done. You keep {TECH_LABOR_SHARE_PERCENT}% of the diagnostic and
+                      recorded when you close the job out in the tech app. You keep {TECH_LABOR_SHARE_PERCENT}% of the diagnostic and
                       labor, plus the service fee, the parts pickup fee and any parts you bought, in full. Tips are yours. No side deals
                       with Adaptivity customers.
                     </p>

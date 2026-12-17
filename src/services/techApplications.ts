@@ -168,13 +168,13 @@ export type ApproveTechResult = {
   email?: string;
   nextStep?: string;
   inviteSent?: boolean;
-  inviteMode?: 'created' | 'existing';
+  inviteMode?: 'invite' | 'recovery';
 };
 
 export async function inviteApprovedTech(applicationId: string): Promise<{
   ok: boolean;
   email?: string;
-  mode?: 'created' | 'existing';
+  mode?: 'invite' | 'recovery';
   message?: string;
 }> {
   return invokeEdgeFunction('invite-approved-tech', { applicationId });
@@ -201,14 +201,15 @@ export async function approveTechApplication(
       inviteSent: true,
       inviteMode: invite.mode,
       nextStep:
-        invite.message || `Approved — ${invite.email || result.email || 'the applicant'} is set up as a technician.`,
+        invite.message ||
+        `Approved — password setup emailed to ${invite.email || result.email || 'the applicant'}.`,
     };
   } catch (inviteErr: unknown) {
-    const msg = inviteErr instanceof Error ? inviteErr.message : 'Setup failed';
+    const msg = inviteErr instanceof Error ? inviteErr.message : 'Invite email failed';
     return {
       ...result,
       inviteSent: false,
-      nextStep: `${result.nextStep || 'Approved.'} Setting up their technician record failed: ${msg}. Use Finish setup.`,
+      nextStep: `${result.nextStep || 'Approved.'} Password email failed: ${msg}. Use Resend invite.`,
     };
   }
 }
@@ -242,8 +243,8 @@ export type OnboardTechResult = {
  * validateOnboarding.
  *
  * Runs the same steps as approving a website application, so the tech ends up
- * in exactly the same state: an approved application and a technician record.
- * Technicians do not sign in, so no email is sent.
+ * in exactly the same state: an approved application, a password-setup email,
+ * and their account made a tech the first time they sign in.
  */
 export async function onboardTechnician(
   input: OnboardingInput,
@@ -272,7 +273,7 @@ export async function onboardTechnician(
       inviteSent: true,
       message:
         invite.message ||
-        `${input.email} was already approved, so nothing new was created — their technician record is up to date.`,
+        `${input.email} was already approved, so nothing new was created — a fresh sign-in email is on its way.`,
     };
   }
 
@@ -318,7 +319,7 @@ export async function onboardTechnician(
     email: input.email,
     inviteSent: approved.inviteSent !== false,
     message: approved.inviteSent === false
-      ? approved.nextStep || 'Added, but setting up their technician record failed. Use Finish setup in the Techs tab.'
-      : `${input.fullName} is added as a technician. No email was sent — technicians don't sign in.`,
+      ? approved.nextStep || 'Added, but the sign-in email failed. Use Resend invite in the Techs tab.'
+      : `${input.fullName} is added. A password-setup email is on its way to ${input.email}. They’ll show up in the Technicians list once they set a password and sign in.`,
   };
 }
