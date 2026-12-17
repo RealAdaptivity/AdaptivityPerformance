@@ -1,10 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { LOCAL_HUB } from '../site/localSeo';
 import {
   CalendarCheck,
   Phone,
-  Clock,
-  ShieldCheck,
   UserPlus,
   Building2,
   Menu,
@@ -16,14 +13,13 @@ import {
 } from 'lucide-react';
 import { SiteLink } from '../site/SiteLink';
 import { navigateSite, useSitePage } from '../site/siteRoute';
-import { BUSINESS_HOURS, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
+import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
 import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
   onOpenBooking: () => void;
   onOpenRecruitment: () => void;
   onOpenPartnerApply: () => void;
-  onOpenMembership: () => void;
 }
 
 function MenuSection({ label, children }: { label: string; children: React.ReactNode }) {
@@ -39,7 +35,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenBooking,
   onOpenRecruitment,
   onOpenPartnerApply,
-  onOpenMembership,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -70,29 +65,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   const close = () => setMenuOpen(false);
 
   const itemClass =
-    'px-3 py-2 rounded-xl hover:bg-white/5 hover:text-orange-400 flex items-center gap-2.5 text-left w-full';
+    'px-3 py-2 rounded-xl hover:bg-white/5 hover:text-blue-400 flex items-center gap-2.5 text-left w-full';
   const linkClass = (id: string) =>
     `transition-colors px-2.5 py-1.5 rounded-lg hover:bg-white/5 ${
-      page === id ? 'text-orange-400' : 'hover:text-orange-400'
+      page === id ? 'text-blue-400' : 'hover:text-blue-400'
     }`;
 
   return (
     <header className="sticky top-0 z-50 bg-black border-b border-white/10 shadow-lg">
-      <div className="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white text-xs py-1.5 px-4 font-medium">
-        <div className="container mx-auto flex items-center justify-between gap-3">
-          <div className="flex items-center space-x-2 min-w-0">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping flex-shrink-0" />
-            <span className="truncate">
-              <strong>NOW ACTIVE:</strong> 100% Mobile Service within <strong>{LOCAL_HUB.radiusMiles} miles</strong> of <strong>Justin, TX</strong>
-            </span>
-          </div>
-          <span className="hidden sm:flex items-center space-x-1.5 flex-shrink-0 opacity-95 text-[11px] font-bold">
-            <Clock className="w-3.5 h-3.5" />
-            <span>Mobile Dispatch · {BUSINESS_HOURS.label} Daily</span>
-          </span>
-        </div>
-      </div>
-
       <div className="container mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
         <SiteLink to="home" className="group min-w-0 flex-1">
           <BrandLogo withWordmark size={40} />
@@ -133,16 +113,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             /* Hidden from lg to xl: that is where the nav links appear and there
                is not room for links, number and button in one row. The number
                stays in the menu at every width. */
-            className="hidden md:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-bold text-slate-300 hover:text-orange-400 px-3 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-orange-500/30 transition-colors"
+            className="hidden md:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-bold text-slate-300 hover:text-blue-400 px-3 py-2 rounded-xl bg-white/5 border border-white/10 hover:border-blue-500/30 transition-colors"
           >
-            <Phone className="w-3.5 h-3.5 text-orange-400" />
+            <Phone className="w-3.5 h-3.5 text-blue-400" />
             <span>{SITE_PHONE_DISPLAY}</span>
           </a>
 
           <button
             type="button"
             onClick={onOpenBooking}
-            className="inline-flex items-center gap-2 whitespace-nowrap bg-gradient-to-r from-orange-500 via-orange-600 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-xl shadow-lg shadow-orange-500/25 transition-all transform hover:-translate-y-0.5 active:scale-95"
+            className="inline-flex items-center gap-2 whitespace-nowrap bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-xl shadow-lg shadow-blue-500/25 transition-all transform hover:-translate-y-0.5 active:scale-95"
           >
             <CalendarCheck className="w-4 h-4 hidden min-[400px]:block" aria-hidden="true" />
             {/* Short from lg to xl, where it shares the row with the nav links
@@ -156,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((o) => !o)}
-            className="text-slate-200 hover:text-white p-2.5 rounded-xl border border-white/10 hover:border-orange-500/40 hover:bg-white/5 transition-colors"
+            className="text-slate-200 hover:text-white p-2.5 rounded-xl border border-white/10 hover:border-blue-500/40 hover:bg-white/5 transition-colors"
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -166,16 +146,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               <div className="flex flex-col text-sm font-medium text-slate-300">
                 <MenuSection label="Main">
                   <SiteLink to="services" onNavigate={close} className={itemClass}>
-                    <Wrench className="w-4 h-4 text-orange-400" /> Services
+                    <Wrench className="w-4 h-4 text-blue-400" /> Services
                   </SiteLink>
                   <SiteLink to="performance" onNavigate={close} className={itemClass}>
-                    <Gauge className="w-4 h-4 text-orange-400" /> Performance tuning
+                    <Gauge className="w-4 h-4 text-blue-400" /> Performance tuning
                   </SiteLink>
                   <SiteLink to="about" onNavigate={close} className={itemClass}>
                     About
                   </SiteLink>
                   <SiteLink to="contact" onNavigate={close} className={itemClass}>
-                    <Phone className="w-4 h-4 text-orange-400" /> Contact
+                    <Phone className="w-4 h-4 text-blue-400" /> Contact
                   </SiteLink>
                 </MenuSection>
 
@@ -208,7 +188,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                 <MenuSection label="Account">
                   <a href={SITE_PHONE_TEL} onClick={close} className={itemClass}>
-                    <Phone className="w-4 h-4 text-orange-400" /> {SITE_PHONE_DISPLAY}
+                    <Phone className="w-4 h-4 text-blue-400" /> {SITE_PHONE_DISPLAY}
                   </a>
                 </MenuSection>
 
@@ -226,16 +206,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                 {moreOpen && (
                   <div className="flex flex-col pb-1">
-                    <SiteLink
-                      to="membership"
-                      onNavigate={() => {
-                        close();
-                        onOpenMembership();
-                      }}
-                      className={`${itemClass} text-orange-300`}
-                    >
-                      <ShieldCheck className="w-4 h-4 text-orange-400" /> VIP Shield
-                    </SiteLink>
                     <SiteLink to="diagnostics" onNavigate={close} className={itemClass}>
                       Symptom Checker
                     </SiteLink>
@@ -243,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <Building2 className="w-4 h-4 text-sky-400" /> Partner locations
                     </SiteLink>
                     <SiteLink to="coverage" onNavigate={close} className={itemClass}>
-                      <MapPin className="w-4 h-4 text-orange-400" /> Service area
+                      <MapPin className="w-4 h-4 text-blue-400" /> Service area
                     </SiteLink>
                     <SiteLink to="learn" onNavigate={close} className={`${itemClass} text-amber-300`}>
                       <GraduationCap className="w-4 h-4 text-amber-400" /> Want to Learn
@@ -263,7 +233,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onOpenBooking();
                     close();
                   }}
-                  className="mt-2 mx-1 mb-1 flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-semibold py-2.5 rounded-xl shadow-lg shadow-orange-500/25"
+                  className="mt-2 mx-1 mb-1 flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white font-semibold py-2.5 rounded-xl shadow-lg shadow-blue-500/25"
                 >
                   <CalendarCheck className="w-4 h-4" />
                   Book online

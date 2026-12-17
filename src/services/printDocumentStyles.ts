@@ -12,8 +12,8 @@ export const PRINT_DOCUMENT_STYLES = `
     --muted: #5b6575;
     --line: #e6e9ef;
     --soft: #f6f7f9;
-    --brand: #ea580c;
-    --brand-dark: #c2410c;
+    --brand: #2563eb;
+    --brand-dark: #1d4ed8;
   }
   * { box-sizing: border-box; }
   body {
@@ -44,7 +44,7 @@ export const PRINT_DOCUMENT_STYLES = `
   }
   .brand-mark {
     width: 44px; height: 44px; border-radius: 12px;
-    background: linear-gradient(145deg, #f97316, #c2410c);
+    background: linear-gradient(145deg, #3b82f6, #1d4ed8);
     color: #fff; font-weight: 800; font-size: 15px; letter-spacing: 0.04em;
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
@@ -53,7 +53,7 @@ export const PRINT_DOCUMENT_STYLES = `
   .brand-tag { margin: 4px 0 0; color: var(--muted); font-size: 12px; font-weight: 500; }
   .doc-meta { text-align: right; }
   .doc-badge {
-    display: inline-block; background: #fff7ed; color: var(--brand-dark);
+    display: inline-block; background: #eff6ff; color: var(--brand-dark);
     border: 1px solid #fed7aa; border-radius: 999px; padding: 4px 10px;
     font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
   }

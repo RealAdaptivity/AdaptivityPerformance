@@ -15,22 +15,22 @@ export const TechRecruitmentSection: React.FC<TechRecruitmentSectionProps> = ({ 
   return (
     <section className="py-16 bg-gradient-to-b from-white via-slate-50 to-white border-t border-slate-200 relative overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-orange-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none"></div>
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="bg-gradient-to-r from-slate-50 via-slate-100 to-slate-50 border border-orange-500/30 rounded-3xl p-8 lg:p-12 shadow-2xl shadow-orange-500/10">
+        <div className="bg-gradient-to-r from-slate-50 via-slate-100 to-slate-50 border border-blue-500/30 rounded-3xl p-8 lg:p-12 shadow-2xl shadow-blue-500/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center space-x-2 bg-orange-500/10 border border-orange-500/30 px-3.5 py-1.5 rounded-full text-xs font-bold text-orange-600">
-                <UserPlus className="w-4 h-4 text-orange-600" />
+              <div className="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/30 px-3.5 py-1.5 rounded-full text-xs font-bold text-blue-600">
+                <UserPlus className="w-4 h-4 text-blue-600" />
                 <span>NOW HIRING: All automotive trades — if it involves cars, apply</span>
               </div>
 
               <h2 className="text-3xl lg:text-4xl font-heading font-black text-slate-900 leading-tight">
                 Got Your Own Tools & Rig? <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-amber-400 to-orange-500">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-amber-400 to-blue-500">
                   Techs Keep {TECH_LABOR_SHARE_PERCENT}% of Labor Billed (${TECH_HOURLY_DOLLARS}/hr)
                 </span>
               </h2>
@@ -41,7 +41,7 @@ export const TechRecruitmentSection: React.FC<TechRecruitmentSectionProps> = ({ 
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div className="flex items-start space-x-3 bg-slate-900/[0.03] border border-slate-200 p-3.5 rounded-xl">
-                  <Wrench className="w-5 h-5 text-orange-600 flex-shrink-0 mt-0.5" />
+                  <Wrench className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-slate-900 block font-bold mb-0.5">Bring Your Own Tools</strong>
                     <span className="text-slate-600">Hand tools, impact sets, & OBD-II scanner required.</span>
@@ -100,7 +100,7 @@ export const TechRecruitmentSection: React.FC<TechRecruitmentSectionProps> = ({ 
 
                 <button
                   onClick={onOpenRecruitment}
-                  className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-sm shadow-xl shadow-orange-500/25 flex items-center justify-center space-x-2 transition-all active:scale-95"
+                  className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white font-bold text-sm shadow-xl shadow-blue-500/25 flex items-center justify-center space-x-2 transition-all active:scale-95"
                 >
                   <span>Apply Now as a Mobile Mechanic</span>
                   <ArrowRight className="w-4 h-4" />

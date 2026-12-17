@@ -12,14 +12,13 @@ import { GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_E164, 
 import { SiteLink } from '../site/SiteLink';
 import {
   BOOKABLE_SERVICE_CATALOG,
-  DIAGNOSTIC_FEE_DOLLARS,
+  DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
   TRAVEL_FEE_DOLLARS,
   WEATHER_FEE_NOTE,
   FIRST_RESPONDER_DISCOUNT_NOTE,
 } from '../services/serviceCatalog';
 import {
   featuredServices,
-  servicePriceLabel,
   townsForDisplay,
   type BookingPrefill,
 } from '../site/homeContent';
@@ -35,9 +34,9 @@ type OnBook = (prefill: BookingPrefill, source: string) => void;
    data — so the page cannot drift from what the booking form charges or the
    dispatcher accepts. verify-production-ops fails the build if a literal
    sneaks back in. */
-const FEE = `$${DIAGNOSTIC_FEE_DOLLARS}`;
+const FEE = `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS}`;
 const RADIUS = LOCAL_HUB.radiusMiles;
-/** One flat travel fee on every mobile visit, wherever it is in the radius. */
+/** One flat service fee on every mobile visit, wherever it is in the radius. */
 const TRAVEL = `$${TRAVEL_FEE_DOLLARS}`;
 
 const sectionHeading = 'font-heading font-bold text-slate-900 tracking-[-0.03em]';
@@ -53,11 +52,11 @@ export const PriceBand: React.FC = () => (
         <p className="font-heading text-4xl font-bold tracking-[-0.04em] text-brand">{FEE}</p>
         <h3 className="mt-2.5 text-[17px] font-bold text-slate-900">diagnostic visit</h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Plus a flat {TRAVEL} travel fee anywhere within {RADIUS} miles of{' '}
-          {LOCAL_HUB.city}. Both paid in person — no card to book.
+          Includes the flat {TRAVEL} service fee, anywhere within {RADIUS} miles of{' '}
+          {LOCAL_HUB.city}. Paid in person — no card to book.
         </p>
         <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
-          {WEATHER_FEE_NOTE} Members pay no travel or weather fee.
+          {WEATHER_FEE_NOTE}
         </p>
         <p className="mt-2 text-[13px] leading-relaxed text-emerald-700">
           {FIRST_RESPONDER_DISCOUNT_NOTE}
@@ -75,7 +74,7 @@ export const PriceBand: React.FC = () => (
         <p className="font-heading text-4xl font-bold tracking-[-0.04em] text-slate-900">You</p>
         <h3 className="mt-2.5 text-[17px] font-bold text-slate-900">decide before we start</h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-600">
-          Nothing is done to the vehicle without your say-so, and you get an itemised invoice for
+          Nothing is done to the vehicle without your say-so, and you get an itemized invoice for
           what was.
         </p>
       </div>
@@ -96,7 +95,7 @@ export const ServicesGrid: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
       <h2 id="services-heading" className={`${sectionHeading} text-3xl sm:text-[38px]`}>
         What we fix in your driveway
       </h2>
-      <a href={SITE_PHONE_TEL} className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-orange-600 hover:text-slate-900">
+      <a href={SITE_PHONE_TEL} className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-slate-900">
         Something else? Call us <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </a>
     </div>
@@ -113,7 +112,7 @@ export const ServicesGrid: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
             <span className="mt-4 text-base font-bold leading-snug text-slate-900">{service.title}</span>
             <span className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-600">{service.description}</span>
             <span className="mt-4 flex items-center justify-between gap-2">
-              <span className="text-[13px] font-bold text-orange-600">{servicePriceLabel(service)}</span>
+              <span className="text-[13px] font-bold text-blue-600">{service.kind === 'diagnostic' ? FEE : service.typicalMinDollars != null ? `From $${service.typicalMinDollars}` : 'Priced on site'}</span>
               <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-slate-600 group-hover:text-slate-900">
                 Book now <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </span>
@@ -132,7 +131,7 @@ export const ServicesGrid: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
           <span className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-600">
             Every service we book, with what each one costs to start.
           </span>
-          <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-bold text-orange-600 group-hover:text-slate-900">
+          <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-bold text-blue-600 group-hover:text-slate-900">
             All services <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </span>
         </SiteLink>
@@ -170,7 +169,7 @@ const PerformanceStrip: React.FC<{ onBook: OnBook }> = ({ onBook }) => (
       <button
         type="button"
         onClick={() => onBook(TUNE_SERVICE_TITLE ? { services: [TUNE_SERVICE_TITLE] } : {}, 'home_performance')}
-        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-5 text-sm font-bold text-[#0b0c10] hover:brightness-110"
+        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-brand px-5 text-sm font-bold text-white hover:brightness-110"
       >
         Book a tune <ArrowRight className="w-4 h-4" aria-hidden="true" />
       </button>
@@ -206,7 +205,7 @@ export const HowItWorks: React.FC = () => (
           <span className="font-heading text-[13px] font-bold tracking-[0.1em] text-slate-600">STEP 03</span>
           <h3 className="mt-3 text-xl font-bold text-slate-900">Fixed where it sits</h3>
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            You approve the price before a single bolt is turned, and get an itemised invoice when
+            You approve the price before a single bolt is turned, and get an itemized invoice when
             it’s done.
           </p>
         </li>
@@ -232,7 +231,7 @@ export const RecentWork: React.FC = () => (
     <SiteLink
       to="about"
       hash="our-work"
-      className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-orange-600 hover:text-slate-900"
+      className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-slate-900"
     >
       See every photo, job by job <ArrowRight className="w-4 h-4" aria-hidden="true" />
     </SiteLink>
@@ -258,10 +257,10 @@ export const CoverageSection: React.FC = () => {
             <br className="hidden lg:block" /> around {LOCAL_HUB.city}
           </h2>
           <p className="mt-3.5 text-[15px] leading-relaxed text-slate-600">
-            Travel is a flat {TRAVEL} everywhere on this list — the same whether you’re next door or at the
+            The service fee is a flat {TRAVEL} everywhere on this list — the same whether you’re next door or at the
             edge of the radius.
           </p>
-          <a href="#book" className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-orange-600 hover:text-slate-900">
+          <a href="#book" className="mt-4 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-slate-900">
             Check your ZIP <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
@@ -275,7 +274,7 @@ export const CoverageSection: React.FC = () => {
           ))}
           {remaining > 0 && (
             <li className="break-inside-avoid">
-              <SiteLink to="coverage" className="font-semibold text-orange-600 hover:text-slate-900">
+              <SiteLink to="coverage" className="font-semibold text-blue-600 hover:text-slate-900">
                 + {remaining} more
               </SiteLink>
             </li>
@@ -300,7 +299,7 @@ export const TrustBand: React.FC = () => (
         </div>
       </div>
       <div className="flex gap-4 rounded-[18px] border border-slate-200 bg-slate-50 p-6 sm:p-7">
-        <Star className="mt-0.5 w-7 h-7 shrink-0 text-orange-600" aria-hidden="true" />
+        <Star className="mt-0.5 w-7 h-7 shrink-0 text-blue-600" aria-hidden="true" />
         <div>
           <h3 className="font-heading text-[22px] font-bold tracking-tight text-slate-900">
             Rated {GOOGLE_RATING} on Google
@@ -321,7 +320,7 @@ export const TrustBand: React.FC = () => (
             href={GOOGLE_REVIEW_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-orange-600 hover:text-slate-900"
+            className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-slate-900"
           >
             Read our Google reviews <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
@@ -331,21 +330,18 @@ export const TrustBand: React.FC = () => (
   </section>
 );
 
-/** A second way into the pages the old homepage promoted. Membership matters
- *  most: the footer does not link it, so without this row it would have no
- *  way in from the homepage at all. */
+/** A second way into the pages the old homepage promoted. */
 export const MoreLinks: React.FC = () => (
   <section aria-label="More from Adaptivity" className="container mx-auto max-w-7xl px-4 sm:px-6 pt-12 lg:pt-14">
     <div className="flex flex-col gap-6 rounded-[18px] border border-slate-200 bg-slate-100 p-6 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
       <div>
         <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">Also from Adaptivity</p>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
-          <li><SiteLink to="membership" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-orange-600">VIP membership</SiteLink></li>
-          <li><SiteLink to="partners" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-orange-600">Partner shops</SiteLink></li>
-          <li><SiteLink to="performance" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-orange-600">Performance tuning</SiteLink></li>
-          <li><SiteLink to="join" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-orange-600">Join as a tech</SiteLink></li>
-          <li><SiteLink to="learn" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-orange-600">Want to learn</SiteLink></li>
-          <li><SiteLink to="faq" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-orange-600">FAQ</SiteLink></li>
+          <li><SiteLink to="partners" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-blue-600">Partner shops</SiteLink></li>
+          <li><SiteLink to="performance" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-blue-600">Performance tuning</SiteLink></li>
+          <li><SiteLink to="join" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-blue-600">Join as a tech</SiteLink></li>
+          <li><SiteLink to="learn" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-blue-600">Want to learn</SiteLink></li>
+          <li><SiteLink to="faq" className="inline-flex min-h-[40px] items-center text-slate-800 hover:text-blue-600">FAQ</SiteLink></li>
         </ul>
       </div>
       {CUSTOMER_APP_LIVE && (

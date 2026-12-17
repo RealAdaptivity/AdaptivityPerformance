@@ -69,7 +69,7 @@ export const ReferralBookingDialog: React.FC<Props> = ({ onClose, referralCode }
             trackEvent(CONVERSION_EVENTS.bookingOpened, { source: 'referral_dialog', referred: true });
             onClose();
           }}
-          className="mt-5 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-brand px-5 font-heading text-lg font-bold tracking-tight text-[#0b0c10] hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/40 focus-visible:ring-offset-2"
+          className="mt-5 flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-brand px-5 font-heading text-lg font-bold tracking-tight text-white hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/40 focus-visible:ring-offset-2"
         >
           <CalendarCheck className="w-5 h-5" aria-hidden="true" /> Book online
         </a>
@@ -79,7 +79,7 @@ export const ReferralBookingDialog: React.FC<Props> = ({ onClose, referralCode }
           onClick={() => trackEvent(CONVERSION_EVENTS.callClicked, { source: 'referral_dialog', referred: true })}
           className="mt-3 inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-slate-700 hover:text-slate-900"
         >
-          <Phone className="w-4 h-4 text-orange-600" aria-hidden="true" /> Or call {SITE_PHONE_DISPLAY} and give us the code
+          <Phone className="w-4 h-4 text-blue-600" aria-hidden="true" /> Or call {SITE_PHONE_DISPLAY} and give us the code
         </a>
 
         <p className="mt-2 text-[13px] text-slate-600">Open {BUSINESS_HOURS.label}, every day.</p>

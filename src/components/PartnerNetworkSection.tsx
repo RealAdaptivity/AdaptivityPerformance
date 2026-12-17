@@ -84,7 +84,7 @@ export const PartnerNetworkSection: React.FC<PartnerNetworkSectionProps> = ({
                 <p className="font-bold text-slate-900 text-sm flex items-center gap-2">
                   {p.businessName}
                   {p.isAdaptivityOwned && (
-                    <span className="text-[10px] font-bold text-orange-700 bg-orange-500/15 border border-orange-500/30 px-2 py-0.5 rounded-full">
+                    <span className="text-[10px] font-bold text-blue-700 bg-blue-500/15 border border-blue-500/30 px-2 py-0.5 rounded-full">
                       Adaptivity hub
                     </span>
                   )}

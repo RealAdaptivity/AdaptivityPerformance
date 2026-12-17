@@ -51,8 +51,8 @@ export const TechSetPassword: React.FC<Props> = ({ email, onDone }) => {
     <div className="min-h-screen bg-[#090a0f] text-slate-100 flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-[#12141c] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center mx-auto">
-            <Lock className="w-5 h-5 text-orange-400" />
+          <div className="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center mx-auto">
+            <Lock className="w-5 h-5 text-blue-400" />
           </div>
           <h1 className="font-heading text-xl font-extrabold text-white">Create your tech password</h1>
           <p className="text-xs text-slate-400 leading-relaxed">
@@ -78,7 +78,7 @@ export const TechSetPassword: React.FC<Props> = ({ email, onDone }) => {
               minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-orange-500 outline-none"
+              className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-blue-500 outline-none"
             />
           </div>
           <div>
@@ -90,13 +90,13 @@ export const TechSetPassword: React.FC<Props> = ({ email, onDone }) => {
               minLength={8}
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
-              className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-orange-500 outline-none"
+              className="w-full bg-[#0b0c10] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:border-blue-500 outline-none"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-gradient-to-r from-orange-500 to-amber-600 text-white font-extrabold text-xs rounded-xl disabled:opacity-60"
+            className="w-full py-3.5 bg-gradient-to-r from-blue-500 to-blue-700 text-white font-extrabold text-xs rounded-xl disabled:opacity-60"
           >
             {loading ? 'Saving…' : 'Save password & continue'}
           </button>

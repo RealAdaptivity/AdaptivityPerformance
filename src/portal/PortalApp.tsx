@@ -119,7 +119,7 @@ const AccountsClosed: React.FC<{ passwordSaved: boolean }> = ({ passwordSaved })
       </p>
       <a
         href={SITE_PHONE_TEL}
-        className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-orange-500 px-5 text-xl font-bold text-white hover:bg-orange-600"
+        className="flex min-h-[56px] w-full items-center justify-center gap-2 rounded-2xl bg-blue-500 px-5 text-xl font-bold text-white hover:bg-blue-600"
       >
         <Phone className="w-5 h-5" aria-hidden="true" /> {SITE_PHONE_DISPLAY}
       </a>
@@ -157,14 +157,14 @@ const SetPassword: React.FC<{ email?: string; onDone: () => Promise<void> }> = (
   };
 
   const input =
-    'w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-slate-900 focus:border-orange-500 outline-none';
+    'w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-slate-900 focus:border-blue-500 outline-none';
 
   return (
     <div className="min-h-screen bg-white text-slate-800 flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center mx-auto">
-            <Lock className="w-5 h-5 text-orange-600" aria-hidden="true" />
+          <div className="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center mx-auto">
+            <Lock className="w-5 h-5 text-blue-600" aria-hidden="true" />
           </div>
           <h1 className="font-heading text-xl font-extrabold text-slate-900">Choose a password</h1>
           <p className="text-xs text-slate-600 leading-relaxed">
@@ -187,7 +187,7 @@ const SetPassword: React.FC<{ email?: string; onDone: () => Promise<void> }> = (
               value={confirm} onChange={(e) => setConfirm(e.target.value)} className={input} />
           </div>
           <button type="submit" disabled={saving}
-            className="w-full py-3.5 bg-gradient-to-r from-orange-500 to-amber-600 text-white font-extrabold text-xs rounded-xl disabled:opacity-60">
+            className="w-full py-3.5 bg-gradient-to-r from-blue-500 to-blue-700 text-white font-extrabold text-xs rounded-xl disabled:opacity-60">
             {saving ? 'Saving…' : 'Save password'}
           </button>
         </form>

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS } from '../services/serviceCatalog';
 import { Stethoscope, AlertTriangle, Wrench, ArrowRight } from 'lucide-react';
 
 interface DiagnosticAssistantProps {
@@ -45,7 +46,7 @@ const SYMPTOMS: DiagnosticScenario[] = [
     urgency: 'Medium',
     potentialCauses: ['Failing spark plug or ignition coil misfire', 'Dirty mass airflow sensor', 'Vacuum leak or O2 sensor error'],
     recommendedFix: 'Full Computer Diagnostic & Spark Plug / Coil Replacement',
-    estimatedPriceRange: '$100 (Diag) / $180 (Tune-up)',
+    estimatedPriceRange: `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} (Diag) / $180 (Tune-up)`,
   },
   {
     id: 'symph-4',
@@ -80,7 +81,7 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
   const getUrgencyColor = (urgency: string) => {
     switch (urgency) {
       case 'Critical': return 'bg-rose-500/20 text-rose-600 border-rose-500/40';
-      case 'High': return 'bg-orange-500/20 text-orange-600 border-orange-500/40';
+      case 'High': return 'bg-blue-500/20 text-blue-600 border-blue-500/40';
       case 'Medium': return 'bg-amber-500/20 text-amber-700 border-amber-500/40';
       default: return 'bg-emerald-500/20 text-emerald-700 border-emerald-500/40';
     }
@@ -92,12 +93,12 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
 
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-          <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20">
+          <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
             <Stethoscope className="w-3.5 h-3.5" />
             <span>Interactive Diagnostic Assistant</span>
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">
-            What is your vehicle <span className="text-orange-500">experiencing?</span>
+            What is your vehicle <span className="text-blue-500">experiencing?</span>
           </h2>
           <p className="text-slate-600 text-sm sm:text-base">
             Select a symptom below to see likely causes, repair urgency, and instant recommended solutions from Adaptivity Performance.
@@ -112,7 +113,7 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
               onClick={() => setSelectedZone(zone)}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                 selectedZone === zone
-                  ? 'bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-lg shadow-orange-500/20'
+                  ? 'bg-gradient-to-r from-blue-500 to-blue-700 text-white shadow-lg shadow-blue-500/20'
                   : 'bg-slate-50 text-slate-600 hover:text-slate-900 border border-slate-200'
               }`}
             >
@@ -133,7 +134,7 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
                   onClick={() => setActiveSymptom(item)}
                   className={`p-4 rounded-2xl border transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-slate-50 border-orange-500 shadow-xl shadow-orange-500/10'
+                      ? 'bg-slate-50 border-blue-500 shadow-xl shadow-blue-500/10'
                       : 'bg-slate-50 border-slate-200 hover:border-slate-200'
                   }`}
                 >
@@ -150,7 +151,7 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
                       <h4 className="font-bold text-sm text-slate-900">{item.symptomTitle}</h4>
                       <p className="text-xs text-slate-600 line-clamp-1 mt-1">{item.description}</p>
                     </div>
-                    <ArrowRight className={`w-5 h-5 flex-shrink-0 transition-transform ${isActive ? 'text-orange-600 translate-x-1' : 'text-slate-500'}`} />
+                    <ArrowRight className={`w-5 h-5 flex-shrink-0 transition-transform ${isActive ? 'text-blue-600 translate-x-1' : 'text-slate-500'}`} />
                   </div>
                 </div>
               );
@@ -159,11 +160,11 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
 
           {/* Symptom Detail & AI Recommendation Card */}
           <div className="lg:col-span-6">
-            <div className="bg-gradient-to-b from-slate-50 to-slate-50 p-6 rounded-2xl border border-orange-500/30 shadow-2xl space-y-6">
+            <div className="bg-gradient-to-b from-slate-50 to-slate-50 p-6 rounded-2xl border border-blue-500/30 shadow-2xl space-y-6">
               
               <div className="flex items-center justify-between border-b border-slate-200 pb-4">
                 <div>
-                  <span className="text-[10px] uppercase font-extrabold tracking-widest text-orange-600">Diagnostic Analysis</span>
+                  <span className="text-[10px] uppercase font-extrabold tracking-widest text-blue-600">Diagnostic Analysis</span>
                   <h3 className="font-heading text-lg font-bold text-slate-900 mt-0.5">{activeSymptom.symptomTitle}</h3>
                 </div>
               </div>
@@ -177,7 +178,7 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
                   <ul className="space-y-1.5 text-xs text-slate-700">
                     {activeSymptom.potentialCauses.map((cause, idx) => (
                       <li key={idx} className="flex items-center space-x-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-orange-400"></span>
+                        <span className="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
                         <span>{cause}</span>
                       </li>
                     ))}
@@ -186,19 +187,19 @@ export const DiagnosticAssistant: React.FC<DiagnosticAssistantProps> = ({ onSele
 
                 <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-2">
                   <div className="text-xs text-slate-600 font-semibold uppercase tracking-wider flex items-center gap-1.5">
-                    <Wrench className="w-3.5 h-3.5 text-orange-600" /> Recommended Action Plan
+                    <Wrench className="w-3.5 h-3.5 text-blue-600" /> Recommended Action Plan
                   </div>
                   <div className="font-bold text-sm text-slate-900">{activeSymptom.recommendedFix}</div>
                   <div className="flex justify-between items-center text-xs pt-2 border-t border-slate-200">
                     <span className="text-slate-600">Est. Repair Range:</span>
-                    <span className="font-extrabold text-orange-600 text-base">{activeSymptom.estimatedPriceRange}</span>
+                    <span className="font-extrabold text-blue-600 text-base">{activeSymptom.estimatedPriceRange}</span>
                   </div>
                 </div>
               </div>
 
               <button
                 onClick={() => onSelectRecommendedService(activeSymptom.recommendedFix)}
-                className="w-full py-3.5 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center space-x-2"
+                className="w-full py-3.5 bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-500/25 transition-all flex items-center justify-center space-x-2"
               >
                 <span>Book This Repair</span>
                 <ArrowRight className="w-4 h-4" />

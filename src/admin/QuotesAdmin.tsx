@@ -241,7 +241,7 @@ export const QuotesAdmin: React.FC<{
         <button
           type="button"
           onClick={() => setBuilding((v) => !v)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500 text-white text-xs font-bold"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-500 text-white text-xs font-bold"
         >
           {building ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
           {building ? 'Close builder' : 'New quote'}
@@ -314,14 +314,14 @@ export const QuotesAdmin: React.FC<{
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-[11px] font-semibold text-slate-300 mb-1">
-                Customer name <span className="text-orange-400">*</span>
+                Customer name <span className="text-blue-400">*</span>
               </label>
               <input className={inputCls} value={customerName} placeholder="Jane Whitaker"
                 onChange={(e) => setCustomerName(e.target.value)} />
             </div>
             <div>
               <label htmlFor="quote-vin" className="block text-[11px] font-semibold text-slate-300 mb-1">
-                VIN <span className="text-orange-400">*</span>
+                VIN <span className="text-blue-400">*</span>
               </label>
               <div className="relative">
                 <input
@@ -391,7 +391,7 @@ export const QuotesAdmin: React.FC<{
           </div>
 
           {!vinReady && (
-            <p className="flex items-center gap-2 rounded-xl border border-orange-500/30 bg-orange-500/10 px-3 py-2.5 text-xs text-orange-200">
+            <p className="flex items-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/10 px-3 py-2.5 text-xs text-blue-200">
               <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
               Enter the VIN to add services and labor. Pricing is for the exact vehicle.
             </p>
@@ -403,7 +403,7 @@ export const QuotesAdmin: React.FC<{
                 Line items
               </p>
               <button type="button" onClick={() => setLines((p) => [...p, emptyLine()])}
-                className="text-[11px] font-bold text-orange-400">
+                className="text-[11px] font-bold text-blue-400">
                 + Add line
               </button>
             </div>
@@ -509,7 +509,7 @@ export const QuotesAdmin: React.FC<{
               </p>
               <label className="mt-2 flex items-start gap-2 text-[11px] text-slate-300">
                 <input type="checkbox" checked={partsPickup} onChange={(e) => setPartsPickup(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-orange-500" />
+                  className="mt-0.5 h-4 w-4 accent-blue-500" />
                 <span>Parts pickup · 10% of parts <span className="block text-[10px] text-slate-500">Off only if the parts are already on hand</span></span>
               </label>
             </div>

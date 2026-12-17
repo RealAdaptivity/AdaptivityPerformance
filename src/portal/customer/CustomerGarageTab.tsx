@@ -103,7 +103,7 @@ export const CustomerGarageTab: React.FC<Props> = ({ onBookVehicle, customerId }
           <button
             type="button"
             onClick={() => onBookVehicle(v.id)}
-            className="w-full py-2.5 mt-2 bg-orange-500/15 border border-orange-500/40 text-orange-400 text-xs font-bold rounded-xl"
+            className="w-full py-2.5 mt-2 bg-blue-500/15 border border-blue-500/40 text-blue-400 text-xs font-bold rounded-xl"
           >
             Book service for this vehicle →
           </button>
@@ -134,7 +134,7 @@ export const CustomerGarageTab: React.FC<Props> = ({ onBookVehicle, customerId }
                 type="button"
                 disabled={saving}
                 onClick={() => void handleAdd()}
-                className="flex-1 py-2.5 bg-orange-500 rounded-xl text-xs font-bold text-white disabled:opacity-60"
+                className="flex-1 py-2.5 bg-blue-500 rounded-xl text-xs font-bold text-white disabled:opacity-60"
               >
                 {saving ? 'Saving…' : 'Save'}
               </button>

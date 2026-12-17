@@ -19,7 +19,7 @@ export const StickyMobileActionBar: React.FC<StickyMobileActionBarProps> = ({ on
           onClick={() => trackEvent(CONVERSION_EVENTS.callClicked, { source: 'sticky_mobile' })}
           className="flex-1 flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-slate-100 border border-slate-200 text-slate-800 hover:bg-slate-200 active:scale-95 transition-all"
         >
-          <Phone className="w-4 h-4 text-orange-600 mb-0.5" />
+          <Phone className="w-4 h-4 text-blue-600 mb-0.5" />
           <span className="text-[10px] font-bold tracking-tight">Call</span>
         </a>
 
@@ -37,7 +37,7 @@ export const StickyMobileActionBar: React.FC<StickyMobileActionBarProps> = ({ on
         <button
           type="button"
           onClick={onOpenBooking}
-          className="flex-[2] flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-orange-500 via-orange-600 to-amber-600 text-white font-extrabold text-xs shadow-lg shadow-orange-500/30 active:scale-95 transition-all"
+          className="flex-[2] flex items-center justify-center space-x-1.5 py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 text-white font-extrabold text-xs shadow-lg shadow-blue-500/30 active:scale-95 transition-all"
         >
           <CalendarCheck className="w-4 h-4 text-slate-900" />
           <span>Book now</span>

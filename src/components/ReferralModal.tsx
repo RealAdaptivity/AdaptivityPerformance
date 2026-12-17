@@ -77,7 +77,7 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({ isOpen, onClose })
         </button>
 
         <div className="flex flex-col items-center text-center space-y-3 mb-6">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 flex items-center justify-center text-white shadow-xl shadow-amber-500/25">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-500 to-blue-700 flex items-center justify-center text-white shadow-xl shadow-amber-500/25">
             <Gift className="w-8 h-8" />
           </div>
           <div>
@@ -190,7 +190,7 @@ export const ReferralModal: React.FC<ReferralModalProps> = ({ isOpen, onClose })
                   })
                 )
               }
-              className="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-transform hover:scale-[1.02]"
+              className="w-full py-3 rounded-xl bg-gradient-to-r from-blue-500 to-blue-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-transform hover:scale-[1.02]"
             >
               <Share2 className="w-4 h-4" />
               <span>Share to Nextdoor, Facebook, or a group chat</span>

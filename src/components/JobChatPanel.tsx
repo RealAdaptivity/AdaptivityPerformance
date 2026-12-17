@@ -59,7 +59,7 @@ export const JobChatPanel: React.FC<Props> = ({ bookingId, selfId, title = 'Job 
             <div
               key={m.id}
               className={`text-xs rounded-lg px-2.5 py-1.5 max-w-[90%] ${
-                mine ? 'ml-auto bg-orange-500/20 text-orange-800' : 'bg-slate-900/[0.03] text-slate-800'
+                mine ? 'ml-auto bg-blue-500/20 text-blue-800' : 'bg-slate-900/[0.03] text-slate-800'
               }`}
             >
               <p className="whitespace-pre-wrap break-words">{m.body}</p>
@@ -89,7 +89,7 @@ export const JobChatPanel: React.FC<Props> = ({ bookingId, selfId, title = 'Job 
           type="button"
           disabled={busy || !draft.trim()}
           onClick={() => void send()}
-          className="px-3 py-1.5 text-[11px] font-bold rounded-lg bg-orange-500 text-white disabled:opacity-50"
+          className="px-3 py-1.5 text-[11px] font-bold rounded-lg bg-blue-500 text-white disabled:opacity-50"
         >
           Send
         </button>

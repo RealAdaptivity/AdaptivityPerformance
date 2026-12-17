@@ -107,7 +107,7 @@ function showOverlay(html: string) {
   const print = document.createElement('button');
   print.type = 'button';
   print.textContent = 'Print / Save as PDF';
-  print.style.cssText = [...buttonCss, 'border:0', 'background:#fd6a02', 'color:#0b0c10'].join(';');
+  print.style.cssText = [...buttonCss, 'border:0', 'background:#2f7bff', 'color:#0b0c10'].join(';');
   print.onclick = () => window.print();
 
   const close = document.createElement('button');

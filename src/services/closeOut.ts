@@ -37,7 +37,7 @@ export type CloseOut = {
   kind: CloseOutKind;
   lines: CloseOutLine[];
   diagnosticCents: number;
-  /** The flat travel fee on a mobile visit. */
+  /** The flat service fee on a mobile visit. */
   travelCents: number;
   /** The severe weather fee, when the tech worked in rain or severe weather. */
   weatherCents: number;

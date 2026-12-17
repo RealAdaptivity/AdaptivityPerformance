@@ -65,7 +65,7 @@ export const InboxAdmin: React.FC<{ adminId?: string; onChanged?: () => void }> 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-lg font-extrabold text-white flex items-center gap-2">
-            <Inbox className="w-5 h-5 text-orange-400" /> Inbox
+            <Inbox className="w-5 h-5 text-blue-400" /> Inbox
           </h1>
           <p className="text-xs text-slate-400">
             Messages from the Contact Us form and membership requests.{' '}
@@ -79,7 +79,7 @@ export const InboxAdmin: React.FC<{ adminId?: string; onChanged?: () => void }> 
               type="button"
               onClick={() => setFilter(f)}
               aria-pressed={filter === f}
-              className={`px-3 py-1 text-[11px] font-bold rounded-md ${filter === f ? 'bg-orange-500 text-white' : 'text-slate-400'}`}
+              className={`px-3 py-1 text-[11px] font-bold rounded-md ${filter === f ? 'bg-blue-500 text-white' : 'text-slate-400'}`}
             >
               {f === 'open' ? 'Open' : 'All'}
             </button>
@@ -106,7 +106,7 @@ export const InboxAdmin: React.FC<{ adminId?: string; onChanged?: () => void }> 
           {shown.map((q) => (
             <li
               key={q.id}
-              className={`rounded-xl border p-4 space-y-3 ${q.status === 'new' ? 'border-orange-500/40 bg-orange-500/[0.04]' : 'border-white/10 bg-[#12141c]'}`}
+              className={`rounded-xl border p-4 space-y-3 ${q.status === 'new' ? 'border-blue-500/40 bg-blue-500/[0.04]' : 'border-white/10 bg-[#12141c]'}`}
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -123,7 +123,7 @@ export const InboxAdmin: React.FC<{ adminId?: string; onChanged?: () => void }> 
                 <span
                   className={`text-[10px] font-bold rounded-full px-2 py-0.5 border ${
                     q.status === 'new'
-                      ? 'text-orange-300 border-orange-500/40'
+                      ? 'text-blue-300 border-blue-500/40'
                       : q.status === 'replied'
                         ? 'text-emerald-300 border-emerald-500/40'
                         : 'text-slate-400 border-white/15'

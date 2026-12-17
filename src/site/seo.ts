@@ -1,8 +1,12 @@
 /** Site SEO helpers — document title, meta, city landings. */
 import { LOCAL_CITIES, LOCAL_HUB, cityPathOf, type LocalCity } from './localSeo';
 import {
+  AFTER_HOURS_FEE_DOLLARS,
+  DIAGNOSTIC_FEE_DOLLARS,
+  DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
   FIRST_RESPONDER_DISCOUNT_NOTE,
   LABOR_RATE_PER_HOUR_DOLLARS,
+  CUSTOMER_PARTS_NOTE,
   PARTS_PICKUP_NOTE,
   TRAVEL_FEE_DOLLARS,
   WEATHER_FEE_DOLLARS,
@@ -65,7 +69,7 @@ export const GOOGLE_BUSINESS_PROFILE_NAME = 'Adaptivity Performance - Mobile Aut
  * the copy and the schema, and must also match the Google listing's hours.
  */
 export const BUSINESS_HOURS = {
-  opens: '08:00',
+  opens: '07:00',
   closes: '22:00',
   /** For display; derived so the label cannot drift from the times above. */
   get label(): string {
@@ -78,6 +82,12 @@ export const BUSINESS_HOURS = {
     return `${fmt(this.opens)}\u2013${fmt(this.closes)}`;
   },
 } as const;
+
+/** After-hours emergency line: the business number, extension 3. The `,3`
+ *  in the tel: link makes the phone dial the extension after the call connects. */
+export const AFTER_HOURS_EXTENSION = '3';
+export const AFTER_HOURS_TEL = `tel:${SITE_PHONE_E164},${AFTER_HOURS_EXTENSION}`;
+export const AFTER_HOURS_NOTE = `Emergency after hours? Call ${SITE_PHONE_DISPLAY} and press ${AFTER_HOURS_EXTENSION}. After-hours service is $${AFTER_HOURS_FEE_DOLLARS} on top of the $${TRAVEL_FEE_DOLLARS} service fee.`;
 
 export type SocialProfile = { label: string; url: string };
 
@@ -124,7 +134,7 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
   contact: {
     title: 'Contact Us | Mobile Mechanic Dispatch — Justin, TX',
     description:
-      `Same-day mobile dispatch, phone quotes, and 8AM–10PM support for Justin and the surrounding ${LOCAL_HUB.radiusMiles} miles. Call ${SITE_PHONE_DISPLAY}.`,
+      `Same-day mobile dispatch, phone quotes, and ${BUSINESS_HOURS.label} support for Justin and the surrounding ${LOCAL_HUB.radiusMiles} miles. Call ${SITE_PHONE_DISPLAY}.`,
     path: '/contact',
   },
   coverage: {
@@ -135,7 +145,7 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
   faq: {
     title: 'FAQ | Mobile Mechanic Justin & Northlake TX — Adaptivity',
     description:
-      'Travel fees, labor rates, warranty and how mobile repair works — answers for Justin, Northlake, Argyle and Denton customers.',
+      'Service fees, labor rates, warranty and how mobile repair works — answers for Justin, Northlake, Argyle and Denton customers.',
     path: '/faq',
   },
   partners: {
@@ -152,11 +162,6 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
     title: 'Careers | Adaptivity Performance',
     description: 'Technician and partner opportunities with Adaptivity Performance in North Texas.',
     path: '/careers',
-  },
-  membership: {
-    title: 'Membership Plans | Adaptivity Performance',
-    description: 'Priority dispatch and member perks for drivers inside our Justin service radius.',
-    path: '/membership',
   },
   diagnostics: {
     title: 'Diagnostic Assistant | Adaptivity Performance',
@@ -190,7 +195,7 @@ export const PAGE_SEO: Record<string, SeoMeta> = {
   },
   refunds: {
     title: 'Refund & Cancellation Policy | Adaptivity Performance',
-    description: 'Clear refund terms for the $100 diagnostic, 12-month warranties, and customer cancellations.',
+    description: `Clear refund terms for the $${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit, 12-month warranties, and customer cancellations.`,
     path: '/refund-policy',
   },
 };
@@ -226,8 +231,8 @@ export const SITE_FAQS = [
     a: 'Our certified mobile technicians drive directly to your driveway, office parking lot, or roadside location in Justin (76247) and Northlake (76226 / 76262). We bring professional lift jacks, OEM parts, and diagnostic equipment to perform brakes, oil changes, batteries, starters, and diagnostics on-site.',
   },
   {
-    q: 'Are there travel fees for mobile service in Justin or Northlake?',
-    a: `Every mobile visit has one flat $${TRAVEL_FEE_DOLLARS} travel fee — the same in Justin and Northlake (Harvest, Canyon Falls, Pecan Square) as anywhere else inside our ${LOCAL_HUB.radiusMiles}-mile radius. There is no per-mile charge. It is shown when you book and paid in person with the visit. If your tech has to work in rain or severe weather, a $${WEATHER_FEE_DOLLARS} severe weather fee is added, and they tell you before starting. Members pay no travel or weather fee.`,
+    q: 'Are there service fees for mobile service in Justin or Northlake?',
+    a: `Every mobile visit has one flat $${TRAVEL_FEE_DOLLARS} service fee — the same in Justin and Northlake (Harvest, Canyon Falls, Pecan Square) as anywhere else inside our ${LOCAL_HUB.radiusMiles}-mile radius. There is no per-mile charge. It is shown when you book and paid in person with the visit. If your tech has to work in rain or severe weather, a $${WEATHER_FEE_DOLLARS} severe weather fee is added, and they tell you before starting.`,
   },
   {
     q: 'Do you have a first responder or veteran discount?',
@@ -239,11 +244,19 @@ export const SITE_FAQS = [
   },
   {
     q: 'Is there a charge for picking up parts?',
-    a: `${PARTS_PICKUP_NOTE} Parts you supply yourself have no pickup fee (and no parts warranty).`,
+    a: `${PARTS_PICKUP_NOTE} Parts you supply yourself have no pickup fee, but a customer-supplied parts fee applies, quoted before work starts (and those parts carry no warranty).`,
+  },
+  {
+    q: 'Can I supply my own parts?',
+    a: CUSTOMER_PARTS_NOTE,
+  },
+  {
+    q: 'Do you offer emergency service after hours?',
+    a: `Yes. Outside our ${BUSINESS_HOURS.label} hours, call ${SITE_PHONE_DISPLAY} and press ${AFTER_HOURS_EXTENSION} for emergency service. After-hours service is $${AFTER_HOURS_FEE_DOLLARS} on top of the $${TRAVEL_FEE_DOLLARS} service fee, and your tech confirms the price before any work starts.`,
   },
   {
     q: 'Do you charge a diagnostic fee?',
-    a: 'Yes. A $100 diagnostic fee applies to all vehicle inspections and check engine light scans. It pays for the technician\'s time, testing and equipment, and it is separate from the repair: it is not credited toward the repair, whether or not you go ahead with the work.',
+    a: `Yes. A $${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit (including the $${TRAVEL_FEE_DOLLARS} service fee) applies to all vehicle inspections and check engine light scans. It pays for the technician's time, testing and equipment, and it is separate from the repair: it is not credited toward the repair, whether or not you go ahead with the work.`,
   },
   {
     q: 'Do you offer financing or payment plans?',
@@ -255,11 +268,11 @@ export const SITE_FAQS = [
   },
   {
     q: 'Do I need to pay anything to book an appointment?',
-    a: 'No. Booking takes no card and charges nothing. You pay your technician in person when the work is done, by card, tap or chip on their reader. The $100 diagnostic is paid at the visit and is separate from any repair you approve.',
+    a: `No. Booking takes no card and charges nothing. You pay your technician in person when the work is done, by card, tap or chip on their reader. The $${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit is paid at the visit and is separate from any repair you approve.`,
   },
   {
     q: 'What happens if I need to cancel or reschedule my appointment?',
-    a: 'Nothing is charged when you book, so canceling or rescheduling more than 2 hours before your appointment window costs nothing. Cancellations within 2 hours of the appointment are billed the $100 diagnostic as a late cancellation fee, and so are no-shows without notice.',
+    a: `Nothing is charged when you book, so canceling or rescheduling more than 2 hours before your appointment window costs nothing. Cancellations within 2 hours of the appointment are billed the $${DIAGNOSTIC_FEE_DOLLARS} diagnostic as a late cancellation fee, and so are no-shows without notice.`,
   },
 
   // SERVICES
@@ -389,7 +402,7 @@ export async function shareAdaptivity(opts?: { title?: string; text?: string; ur
   const title = opts?.title || 'Adaptivity Performance';
   const text =
     opts?.text ||
-    `Mobile mechanic for Justin, Northlake & ${LOCAL_HUB.radiusMiles} miles around — book a $100 diagnostic visit. ${SITE_PHONE_DISPLAY}`;
+    `Mobile mechanic for Justin, Northlake & ${LOCAL_HUB.radiusMiles} miles around — book a $${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit. ${SITE_PHONE_DISPLAY}`;
   const url = opts?.url || SITE_ORIGIN;
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
     try {

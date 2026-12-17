@@ -58,7 +58,7 @@ export function buildContractorAgreementHtml(opts?: {
     <p><strong>Date signed:</strong> ${signed}</p>
     <p class="esign">By signing, you agree this electronic signature is the legal equivalent of your handwritten signature under the federal E-SIGN Act (15 U.S.C. \u00a7 7001) and applicable Texas law. Record retained by Adaptivity Performance LLC.</p>
   </div>
-  <p style="text-align:center;margin:18px 0 28px"><button type="button" onclick="window.print()" style="appearance:none;border:0;cursor:pointer;font:inherit;background:#ea580c;color:#fff;font-weight:700;font-size:13px;padding:11px 22px;border-radius:10px">Print / Save as PDF</button><br/><span style="color:#94a3b8;font-size:11px">If the print dialog did not open automatically, tap the button above.</span></p>
+  <p style="text-align:center;margin:18px 0 28px"><button type="button" onclick="window.print()" style="appearance:none;border:0;cursor:pointer;font:inherit;background:#2563eb;color:#fff;font-weight:700;font-size:13px;padding:11px 22px;border-radius:10px">Print / Save as PDF</button><br/><span style="color:#94a3b8;font-size:11px">If the print dialog did not open automatically, tap the button above.</span></p>
 </body></html>`;
 }
 

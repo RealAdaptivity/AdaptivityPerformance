@@ -41,7 +41,7 @@ export type CatalogService = {
   duration: string;
   icon: string;
   kind: ServiceKind;
-  /** Always false — all bookings quote the $100 diagnostic; tech sets price on site. */
+  /** Always false — all bookings quote the diagnostic; tech sets price on site. */
   directBook: boolean;
   /** Illustrative labor+parts ballpark (not a final bill). */
   typicalMinDollars?: number;
@@ -51,13 +51,21 @@ export type CatalogService = {
 /** Legacy list (empty): all services use the diagnostic + tech-set pricing. */
 export const DIRECT_BOOK_KINDS: ServiceKind[] = [];
 
-// Standard diagnostic fee, collected in person.
-export const DIAGNOSTIC_FEE_DOLLARS = 100;
+// Standard diagnostic fee, collected in person. With the service fee a
+// mobile diagnostic visit comes to 100 dollars all-in (Dec 2026).
+export const DIAGNOSTIC_FEE_DOLLARS = 80;
 
-/** Flat travel fee on every mobile visit, collected in person with the
- *  diagnostic. The same everywhere inside the dispatch radius; a drop-off at a
- *  partner shop has no travel. */
+/** Flat service fee (the trip out) on every mobile visit, collected in person
+ *  with the diagnostic. The same everywhere inside the dispatch radius; a
+ *  drop-off at a partner shop has none. Named TRAVEL_* in code. */
 export const TRAVEL_FEE_DOLLARS = 20;
+
+/** What a mobile diagnostic visit costs all-in: diagnostic + service fee.
+ *  This is the number the site advertises. */
+export const DIAGNOSTIC_VISIT_TOTAL_DOLLARS = DIAGNOSTIC_FEE_DOLLARS + TRAVEL_FEE_DOLLARS;
+
+/** The all-in diagnostic price as a customer reads it. */
+export const DIAGNOSTIC_VISIT_NOTE = `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit, including the $${TRAVEL_FEE_DOLLARS} service fee`;
 
 /** Severe weather fee: the tech adds it at close-out when the work was done in
  *  rain or severe weather, and tells the customer before starting. Mobile
@@ -90,8 +98,16 @@ export const PARTS_PICKUP_FEE_PERCENT = 10;
 /** The parts pickup fee as a customer reads it. */
 export const PARTS_PICKUP_NOTE = `When your repair needs parts we supply, a parts pickup fee of ${PARTS_PICKUP_FEE_PERCENT}% of the parts cost covers the trip to get them. It is included in your repair quote before any work starts.`;
 
+/** After-hours emergency call-out, on top of the service fee. Customers reach
+ *  it by calling the business line and pressing 3 (Dec 2026). */
+export const AFTER_HOURS_FEE_DOLLARS = 40;
+
+/** Customer-supplied parts: a fee applies, and the amount is deliberately not
+ *  published — the tech quotes it with the repair (Dec 2026 owner decision). */
+export const CUSTOMER_PARTS_NOTE = 'Supplying your own parts? A customer-supplied parts fee applies — your tech includes it in your quote before any work starts. Customer-supplied parts are not covered by our warranty.';
+
 /** The first responder discount as a customer reads it. */
-export const FIRST_RESPONDER_DISCOUNT_NOTE = `Veterans, police, firefighters, EMTs and paramedics get ${FIRST_RESPONDER_DISCOUNT_PERCENT}% off labor — show your ID to the tech. One discount per visit; not combined with a membership.`;
+export const FIRST_RESPONDER_DISCOUNT_NOTE = `Veterans, police, firefighters, EMTs and paramedics get ${FIRST_RESPONDER_DISCOUNT_PERCENT}% off labor — show your ID to the tech. One discount per visit.`;
 
 function consult(
   id: string,
@@ -106,7 +122,9 @@ function consult(
   return {
     id,
     title,
-    description: description.replace('$100', `$${DIAGNOSTIC_FEE_DOLLARS}`),
+    // The price is shown on every card, so the old "$150 on-site inspection."
+    // lead sentence is dropped rather than repeated on every service.
+    description: description.replace(/^\$150 [^.]*\.\s*/, ''),
     price: DIAGNOSTIC_FEE_DOLLARS,
     duration,
     icon,
@@ -128,14 +146,15 @@ export const SERVICE_CATALOG: CatalogService[] = [
     id: 'diagnostic',
     title: 'Mobile Diagnostic Visit',
     description:
-      `$${DIAGNOSTIC_FEE_DOLLARS} diagnostic, paid in person. Tech inspects on site and sets labor + parts pricing before any repair work.`,
+      `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit (includes the $${TRAVEL_FEE_DOLLARS} service fee), paid in person. Tech inspects on site and sets labor + parts pricing before any repair work.`,
     price: DIAGNOSTIC_FEE_DOLLARS,
     duration: '45–60 mins',
     icon: '🔍',
     kind: 'diagnostic',
     directBook: false,
-    typicalMinDollars: DIAGNOSTIC_FEE_DOLLARS,
-    typicalMaxDollars: DIAGNOSTIC_FEE_DOLLARS,
+    // Shown to customers all-in: diagnostic + service fee.
+    typicalMinDollars: DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
+    typicalMaxDollars: DIAGNOSTIC_VISIT_TOTAL_DOLLARS,
   },
   {
     id: 'oil_change',
@@ -190,7 +209,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'battery',
     'Battery / Charging System',
-    '$100 on-site test. Mechanical tech diagnoses battery, alternator, or starter issues and quotes before parts/install.',
+    '$150 on-site test. Mechanical tech diagnoses battery, alternator, or starter issues and quotes before parts/install.',
     '🔋',
     'battery',
     '30–45 mins',
@@ -200,7 +219,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'ac_service',
     'A/C & Climate Service',
-    '$100 on-site A/C assessment. Diagnose cooling, recharge needs, or HVAC issues before repair charge.',
+    '$150 on-site A/C assessment. Diagnose cooling, recharge needs, or HVAC issues before repair charge.',
     '❄️',
     'ac_service',
     '45–60 mins consult',
@@ -210,7 +229,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'suspension',
     'Suspension & Ride Control',
-    '$100 on-site inspection. Shocks, struts, bushings, or alignment concerns quoted after assessment.',
+    '$150 on-site inspection. Shocks, struts, bushings, or alignment concerns quoted after assessment.',
     '🛣️',
     'suspension',
     '45–60 mins consult',
@@ -220,7 +239,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'exhaust_repair',
     'Exhaust Repair',
-    '$100 on-site inspection. Mufflers, pipes, catalytic issues, and leaks assessed before repair quote.',
+    '$150 on-site inspection. Mufflers, pipes, catalytic issues, and leaks assessed before repair quote.',
     '💨',
     'exhaust_repair',
     '45–60 mins consult',
@@ -230,7 +249,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'cooling_system',
     'Cooling System / Overheating',
-    '$100 on-site cooling check. Radiator, thermostat, water pump, and leak concerns quoted after inspection.',
+    '$150 on-site cooling check. Radiator, thermostat, water pump, and leak concerns quoted after inspection.',
     '🌡️',
     'cooling_system',
     '45–60 mins consult',
@@ -240,7 +259,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'belts_hoses',
     'Belts & Hoses',
-    '$100 on-site inspection. Serpentine belts, tensioners, and hose replacements quoted before work.',
+    '$150 on-site inspection. Serpentine belts, tensioners, and hose replacements quoted before work.',
     '🔗',
     'belts_hoses',
     '30–45 mins',
@@ -250,7 +269,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'ignition',
     'Ignition / Spark Plugs',
-    '$100 on-site assessment. Misfires, plugs, coils, and ignition issues quoted before repair.',
+    '$150 on-site assessment. Misfires, plugs, coils, and ignition issues quoted before repair.',
     '⚡',
     'ignition',
     '45–60 mins consult',
@@ -260,7 +279,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'fuel_system',
     'Fuel System Service',
-    '$100 on-site assessment. Fuel filters, injectors, pumps, and related concerns quoted after inspection.',
+    '$150 on-site assessment. Fuel filters, injectors, pumps, and related concerns quoted after inspection.',
     '⛽',
     'fuel_system',
     '45–60 mins consult',
@@ -270,7 +289,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'tires',
     'Tires — Mount / Balance / Flat',
-    '$100 on-site tire service consult. Mount, balance, rotation, puncture repair, or TPMS quoted before work.',
+    '$150 on-site tire service consult. Mount, balance, rotation, puncture repair, or TPMS quoted before work.',
     '🛞',
     'tires',
     '30–60 mins',
@@ -280,7 +299,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'wheel_service',
     'Wheels & Alignment Concern',
-    '$100 on-site wheel/alignment assessment. Vibration, curb rash, or alignment needs quoted before service.',
+    '$150 on-site wheel/alignment assessment. Vibration, curb rash, or alignment needs quoted before service.',
     '⭕',
     'wheel_service',
     '45–60 mins consult',
@@ -290,7 +309,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'auto_glass',
     'Auto Glass / Windshield',
-    '$100 on-site glass assessment. Chip repair or windshield / side glass replacement quoted before work.',
+    '$150 on-site glass assessment. Chip repair or windshield / side glass replacement quoted before work.',
     '🪟',
     'auto_glass',
     '30–45 mins',
@@ -300,7 +319,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'car_audio',
     'Car Audio Install / Upgrade',
-    '$100 on-site consult. Speakers, head unit, amp, or full system quoted before install.',
+    '$150 on-site consult. Speakers, head unit, amp, or full system quoted before install.',
     '🔊',
     'car_audio',
     '45–90 mins consult',
@@ -310,7 +329,7 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'window_tint',
     'Window Tint',
-    '$100 on-site measure. Tint film options quoted and installed after you approve.',
+    '$150 on-site measure. Tint film options quoted and installed after you approve.',
     '🕶️',
     'window_tint',
     '30–45 mins measure'
@@ -318,28 +337,28 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'vehicle_wrap',
     'Vehicle Wrap',
-    '$100 on-site consult. Full or partial vinyl wrap options quoted before film work.',
+    '$150 on-site consult. Full or partial vinyl wrap options quoted before film work.',
     '🎨',
     'vehicle_wrap'
   ),
   consult(
     'ppf',
     'Paint Protection Film (PPF)',
-    '$100 on-site consult. Clear bra / PPF coverage areas quoted before install.',
+    '$150 on-site consult. Clear bra / PPF coverage areas quoted before install.',
     '🛡️',
     'ppf'
   ),
   consult(
     'body_work',
     'Body Work / Dent Repair',
-    '$100 on-site assessment. Dents, panels, or cosmetic damage quoted before body work charge.',
+    '$150 on-site assessment. Dents, panels, or cosmetic damage quoted before body work charge.',
     '🚗',
     'body_work'
   ),
   consult(
     'interior_lighting',
     'Interior Lighting Upgrade',
-    '$100 on-site consult. Ambient LED, footwell, dome, or custom interior lighting quoted before install.',
+    '$150 on-site consult. Ambient LED, footwell, dome, or custom interior lighting quoted before install.',
     '💡',
     'interior_lighting',
     '30–60 mins consult'
@@ -347,21 +366,21 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'interior_color',
     'Interior Color Change',
-    '$100 on-site consult. Dash, trim, or cabin color refresh options quoted before work.',
+    '$150 on-site consult. Dash, trim, or cabin color refresh options quoted before work.',
     '✨',
     'interior_color'
   ),
   consult(
     'accessories',
     'Accessories & Custom Install',
-    '$100 on-site consult. Running boards, racks, cameras, remote start, or other accessories quoted before install.',
+    '$150 on-site consult. Running boards, racks, cameras, remote start, or other accessories quoted before install.',
     '🧰',
     'accessories'
   ),
   consult(
     'mobile_detailing',
     'Mobile Detailing',
-    '$100 on-site consult. Interior, exterior, or full mobile detail packages quoted before service.',
+    '$150 on-site consult. Interior, exterior, or full mobile detail packages quoted before service.',
     '🧽',
     'mobile_detailing',
     '30–45 mins consult'
@@ -369,21 +388,21 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'ceramic_coating',
     'Ceramic Coating',
-    '$100 on-site paint assessment. Ceramic coating packages quoted before application.',
+    '$150 on-site paint assessment. Ceramic coating packages quoted before application.',
     '💎',
     'ceramic_coating'
   ),
   consult(
     'paint_correction',
     'Paint Correction',
-    '$100 on-site paint inspection. Swirl / scratch correction scope quoted before polish work.',
+    '$150 on-site paint inspection. Swirl / scratch correction scope quoted before polish work.',
     '✨',
     'paint_correction'
   ),
   consult(
     'headlight_restore',
     'Headlight Restoration',
-    '$100 on-site check. Cloudy / yellowed headlight restore quoted before service.',
+    '$150 on-site check. Cloudy / yellowed headlight restore quoted before service.',
     '💡',
     'headlight_restore',
     '30–45 mins'
@@ -391,14 +410,14 @@ export const SERVICE_CATALOG: CatalogService[] = [
   consult(
     'performance_tune',
     'Performance Tune / Calibration',
-    '$100 on-site consult. ECU tune, calibration, or performance programming quoted before work.',
+    '$150 on-site consult. ECU tune, calibration, or performance programming quoted before work.',
     '🏎️',
     'performance_tune'
   ),
   consult(
     'intake_exhaust_upgrade',
     'Intake / Exhaust Upgrade',
-    '$100 on-site consult. Performance intake or exhaust upgrades quoted before install.',
+    '$150 on-site consult. Performance intake or exhaust upgrades quoted before install.',
     '🔥',
     'intake_exhaust_upgrade'
   ),

@@ -115,7 +115,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
         {/* Header */}
         <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-500/30 flex items-center justify-center text-orange-600">
+            <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-600">
               <Wrench className="w-5 h-5" />
             </div>
             <div>
@@ -138,9 +138,9 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
         </div>
 
         {/* Benefits Strip */}
-        <div className="bg-gradient-to-r from-amber-50 via-orange-50 to-slate-50 border-b border-slate-200 px-6 py-3 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-700">
+        <div className="bg-gradient-to-r from-sky-50 via-blue-50 to-slate-50 border-b border-slate-200 px-6 py-3 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-700">
           <div className="flex items-center space-x-2">
-            <Wrench className="w-4 h-4 text-orange-600 flex-shrink-0" />
+            <Wrench className="w-4 h-4 text-blue-600 flex-shrink-0" />
             <span>Must Own Tools</span>
           </div>
           <div className="flex items-center space-x-2">
@@ -180,7 +180,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
               <div className="pt-4">
                 <button
                   onClick={onClose}
-                  className="px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs"
+                  className="px-6 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-bold text-xs"
                 >
                   Return to Main Site
                 </button>
@@ -191,13 +191,13 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
               {/* Form Step Indicators */}
               <div className="flex items-center justify-between text-xs border-b border-slate-200 pb-4">
                 <div className="flex items-center space-x-4 font-semibold">
-                  <span className={`px-2.5 py-1 rounded-lg ${step === 1 ? 'bg-orange-500 text-white' : 'bg-white/5 text-slate-400'}`}>
+                  <span className={`px-2.5 py-1 rounded-lg ${step === 1 ? 'bg-blue-500 text-white' : 'bg-white/5 text-slate-400'}`}>
                     1. Contact Info
                   </span>
-                  <span className={`px-2.5 py-1 rounded-lg ${step === 2 ? 'bg-orange-500 text-white' : 'bg-white/5 text-slate-400'}`}>
+                  <span className={`px-2.5 py-1 rounded-lg ${step === 2 ? 'bg-blue-500 text-white' : 'bg-white/5 text-slate-400'}`}>
                     2. Tool Inventory Audit
                   </span>
-                  <span className={`px-2.5 py-1 rounded-lg ${step === 3 ? 'bg-orange-500 text-white' : 'bg-white/5 text-slate-400'}`}>
+                  <span className={`px-2.5 py-1 rounded-lg ${step === 3 ? 'bg-blue-500 text-white' : 'bg-white/5 text-slate-400'}`}>
                     3. Rig & Pay Setup
                   </span>
                 </div>
@@ -218,7 +218,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                         value={name}
                         onChange={e => setName(e.target.value)}
                         placeholder="e.g. Jason Myers"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-orange-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-blue-500"
                       />
                     </div>
 
@@ -230,7 +230,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                         value={phone}
                         onChange={e => setPhone(e.target.value)}
                         placeholder="(940) 555-0192"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-orange-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-blue-500"
                       />
                     </div>
 
@@ -242,7 +242,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                         value={email}
                         onChange={e => setEmail(e.target.value)}
                         placeholder="mechanic@gmail.com"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-orange-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-blue-500"
                       />
                     </div>
 
@@ -254,7 +254,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                         value={zip}
                         onChange={e => setZip(e.target.value)}
                         placeholder="76247"
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-orange-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-blue-500"
                       />
                     </div>
 
@@ -263,7 +263,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                       <select
                         value={yearsExp}
                         onChange={e => setYearsExp(e.target.value)}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-orange-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-blue-500"
                       >
                         <option value="2-4 Years">2-4 Years Professional Experience</option>
                         <option value="5-8 Years">5-8 Years Senior Technician</option>
@@ -296,7 +296,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                               onClick={() => toggleTrade(trade)}
                               className={`p-2.5 rounded-xl border text-left font-semibold transition-all ${
                                 on
-                                  ? 'bg-orange-500/20 border-orange-500 text-orange-700'
+                                  ? 'bg-blue-500/20 border-blue-500 text-blue-700'
                                   : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                               }`}
                             >
@@ -316,7 +316,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                             type="radio"
                             checked={hasVehicle}
                             onChange={() => setHasVehicle(true)}
-                            className="text-orange-500 focus:ring-0"
+                            className="text-blue-500 focus:ring-0"
                           />
                           <span>Yes (Truck / Van / Utility Rig)</span>
                         </label>
@@ -325,7 +325,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                             type="radio"
                             checked={!hasVehicle}
                             onChange={() => setHasVehicle(false)}
-                            className="text-orange-500 focus:ring-0"
+                            className="text-blue-500 focus:ring-0"
                           />
                           <span>No</span>
                         </label>
@@ -338,7 +338,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                       type="button"
                       disabled={!name || !phone}
                       onClick={() => setStep(2)}
-                      className="px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs disabled:opacity-50"
+                      className="px-6 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-bold text-xs disabled:opacity-50"
                     >
                       Next: Tool Audit ({checkedToolCount}/8 Ready) →
                     </button>
@@ -352,13 +352,13 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                   <div className="flex items-center justify-between">
                     <div>
                       <h3 className="font-heading font-extrabold text-base text-slate-900 flex items-center gap-2">
-                        <Wrench className="w-4 h-4 text-orange-500" />
+                        <Wrench className="w-4 h-4 text-blue-500" />
                         Technician Tool Ownership Verification
                       </h3>
                       <p className="text-xs text-slate-600">Mobile mechanics must provide their own hand, power, & diagnostic tools.</p>
                     </div>
 
-                    <span className="text-xs font-bold px-3 py-1 rounded-lg bg-orange-500/20 text-orange-600 border border-orange-500/30">
+                    <span className="text-xs font-bold px-3 py-1 rounded-lg bg-blue-500/20 text-blue-600 border border-blue-500/30">
                       {checkedToolCount} of 8 Verified
                     </span>
                   </div>
@@ -367,81 +367,81 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     <div 
                       onClick={() => toggleTool('obdScanner')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.obdScanner ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
+                        tools.obdScanner ? 'bg-blue-50 border-blue-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Bi-Directional OBD-II Scanner</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.obdScanner ? 'text-orange-600' : 'text-slate-500'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.obdScanner ? 'text-blue-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('impactTools')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.impactTools ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
+                        tools.impactTools ? 'bg-blue-50 border-blue-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Cordless Impact Wrenches (1/2" & 3/8")</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.impactTools ? 'text-orange-600' : 'text-slate-500'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.impactTools ? 'text-blue-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('floorJack')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.floorJack ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
+                        tools.floorJack ? 'bg-blue-50 border-blue-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Low-Profile Floor Jack & Heavy Jack Stands</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.floorJack ? 'text-orange-600' : 'text-slate-500'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.floorJack ? 'text-blue-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('multimeter')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.multimeter ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
+                        tools.multimeter ? 'bg-blue-50 border-blue-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Digital Multimeter & Probe Tester</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.multimeter ? 'text-orange-600' : 'text-slate-500'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.multimeter ? 'text-blue-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('brakeBleeder')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.brakeBleeder ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
+                        tools.brakeBleeder ? 'bg-blue-50 border-blue-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Brake Caliper Tool Kit & Pressure Bleeder</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.brakeBleeder ? 'text-orange-600' : 'text-slate-500'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.brakeBleeder ? 'text-blue-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('torqueWrench')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.torqueWrench ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
+                        tools.torqueWrench ? 'bg-blue-50 border-blue-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Calibrated Torque Wrenches (Ft-lbs / In-lbs)</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.torqueWrench ? 'text-orange-600' : 'text-slate-500'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.torqueWrench ? 'text-blue-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('oilCatch')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.oilCatch ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
+                        tools.oilCatch ? 'bg-blue-50 border-blue-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Spill-Proof Fluid Catch & Transfer Pumps</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.oilCatch ? 'text-orange-600' : 'text-slate-500'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.oilCatch ? 'text-blue-600' : 'text-slate-500'}`} />
                     </div>
 
                     <div 
                       onClick={() => toggleTool('handToolsSet')}
                       className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between transition-all ${
-                        tools.handToolsSet ? 'bg-orange-50 border-orange-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
+                        tools.handToolsSet ? 'bg-blue-50 border-blue-500 text-slate-900' : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
                       }`}
                     >
                       <span>Complete Metric & SAE Socket / Wrench Set</span>
-                      <CheckCircle2 className={`w-4 h-4 ${tools.handToolsSet ? 'text-orange-600' : 'text-slate-500'}`} />
+                      <CheckCircle2 className={`w-4 h-4 ${tools.handToolsSet ? 'text-blue-600' : 'text-slate-500'}`} />
                     </div>
                   </div>
 
@@ -457,7 +457,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     <button
                       type="button"
                       onClick={() => setStep(3)}
-                      className="px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs"
+                      className="px-6 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-bold text-xs"
                     >
                       Next: Pay & Certifications →
                     </button>
@@ -556,7 +556,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                         aria-disabled="true"
                         title="Flat hourly is coming soon"
                       >
-                        <span className="absolute top-3 right-3 text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-700 border border-orange-500/40">
+                        <span className="absolute top-3 right-3 text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-700 border border-blue-500/40">
                           Coming soon
                         </span>
                         <div className="flex items-center justify-between font-bold text-sm text-slate-500 mb-1 pr-24">
@@ -575,7 +575,7 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     <p className="text-[11px] text-slate-700">
                       Customers pay at the vehicle when the job is done (card or tap on Square, cash, or Zelle), and every payment is
                       reported to dispatch when the job is done. You keep {TECH_LABOR_SHARE_PERCENT}% of the diagnostic and
-                      labor, plus the travel fee, the parts pickup fee and any parts you bought, in full. Tips are yours. No side deals
+                      labor, plus the service fee, the parts pickup fee and any parts you bought, in full. Tips are yours. No side deals
                       with Adaptivity customers.
                     </p>
                   </div>

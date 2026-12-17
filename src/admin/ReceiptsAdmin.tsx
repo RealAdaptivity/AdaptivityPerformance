@@ -358,7 +358,7 @@ export const ReceiptsAdmin: React.FC<{
               <div className="grid sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="walkin-name" className="block text-[11px] font-semibold text-slate-300 mb-1">
-                    Customer name <span className="text-orange-400">*</span>
+                    Customer name <span className="text-blue-400">*</span>
                   </label>
                   <input id="walkin-name" className={inputCls} value={wName} placeholder="Jane Whitaker" onChange={(e) => setWName(e.target.value)} />
                 </div>
@@ -407,7 +407,7 @@ export const ReceiptsAdmin: React.FC<{
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Work done</p>
-                  <button type="button" onClick={() => setLines((p) => [...p, emptyLine()])} className="text-[11px] font-bold text-orange-400">
+                  <button type="button" onClick={() => setLines((p) => [...p, emptyLine()])} className="text-[11px] font-bold text-blue-400">
                     + Add line
                   </button>
                 </div>
@@ -502,7 +502,7 @@ export const ReceiptsAdmin: React.FC<{
                         type="checkbox"
                         checked={partsPickup}
                         onChange={(e) => setPartsPickup(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 accent-orange-500"
+                        className="mt-0.5 h-4 w-4 accent-blue-500"
                       />
                       <span>
                         Parts pickup · 10% of parts
@@ -543,7 +543,7 @@ export const ReceiptsAdmin: React.FC<{
             <div className="space-y-4">
           <div>
                 <label htmlFor="receipt-quote" className="block text-[11px] font-semibold text-slate-300 mb-1">
-                  Quote that was paid <span className="text-orange-400">*</span>
+                  Quote that was paid <span className="text-blue-400">*</span>
                 </label>
                 <select id="receipt-quote" className={inputCls} value={quoteId} onChange={(e) => setQuoteId(e.target.value)}>
                   <option value="">Pick a quote…</option>
@@ -638,7 +638,7 @@ export const ReceiptsAdmin: React.FC<{
               <div>
                 <label htmlFor="receipt-ref" className="block text-[11px] font-semibold text-slate-300 mb-1">
                   {methodInfo.reference}
-                  {method === 'zelle' || method === 'other' ? <span className="text-orange-400"> *</span> : ' (optional)'}
+                  {method === 'zelle' || method === 'other' ? <span className="text-blue-400"> *</span> : ' (optional)'}
                 </label>
                 <input
                   id="receipt-ref"
@@ -736,7 +736,7 @@ export const ReceiptsAdmin: React.FC<{
                         <span
                           className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border ${
                             r.source === 'job'
-                              ? 'bg-orange-500/15 text-orange-300 border-orange-400/30'
+                              ? 'bg-blue-500/15 text-blue-300 border-blue-400/30'
                               : r.reference
                                 ? 'bg-sky-500/15 text-sky-300 border-sky-400/30'
                                 : 'bg-violet-500/15 text-violet-300 border-violet-400/30'

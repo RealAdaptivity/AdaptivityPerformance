@@ -3,7 +3,7 @@ import { ArrowRight, CalendarCheck, CheckCircle2, MapPin, Phone, ShieldCheck, St
 import { LOCAL_CITIES, LOCAL_HUB } from '../site/localSeo';
 import { GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from '../site/seo';
 import { lookupServiceZip } from '../services/serviceArea';
-import { DIAGNOSTIC_FEE_DOLLARS, TRAVEL_FEE_DOLLARS } from '../services/serviceCatalog';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS, TRAVEL_FEE_DOLLARS } from '../services/serviceCatalog';
 import {
   checkHeroCoverage,
   type BookingPrefill,
@@ -54,10 +54,7 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 pt-10 pb-14 lg:pt-16 lg:pb-20">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_442px] lg:gap-x-14 lg:gap-y-8">
           <div className="lg:col-start-1 lg:row-start-1 self-end">
-            <span className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-brand border border-brand/40 bg-brand/[0.08] rounded-full px-3.5 py-1.5">
-              Mobile performance tuning &amp; auto repair
-            </span>
-            <h1 className="mt-5 sm:mt-6 font-heading font-bold text-slate-900 text-[40px] leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[66px]">
+            <h1 className="font-heading font-bold text-slate-900 text-[40px] leading-[1.04] tracking-[-0.035em] sm:text-6xl lg:text-[66px]">
               We bring the shop
               <br className="hidden sm:block" /> to your driveway.
             </h1>
@@ -66,6 +63,22 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
               {LOCAL_HUB.city}. Diagnostics, brakes, fluids and maintenance — fixed where the
               vehicle already sits, with <strong className="font-semibold text-slate-900">no towing</strong>.
             </p>
+            {/* Official ASE logo from ase.com/about/toolkit, used unaltered (ASE asks
+                that it not be changed). The business employs ASE-certified techs. */}
+            <div className="mt-5 inline-flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-sm">
+              <img
+                src={`${(import.meta.env.BASE_URL || '/').replace(/\/?$/, '/')}ase-logo.png`}
+                alt="ASE Certified"
+                width={48}
+                height={48}
+                className="h-12 w-12 flex-shrink-0"
+                decoding="async"
+              />
+              <span className="leading-tight">
+                <span className="block font-heading text-[15px] font-bold text-slate-900">ASE Certified Technicians</span>
+                <span className="block text-xs text-slate-500">Tested and certified by ASE</span>
+              </span>
+            </div>
           </div>
 
           <div id="book" className="lg:col-start-2 lg:row-start-1 lg:row-span-2 scroll-mt-24">
@@ -123,7 +136,7 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
                       {result.distanceMiles === 0
                         ? 'That’s our home town'
                         : `${result.distanceMiles} mi from ${LOCAL_HUB.city}`}
-                      {` — flat $${TRAVEL_FEE_DOLLARS} travel, same as everywhere we go.`}
+                      {` — flat $${TRAVEL_FEE_DOLLARS} service fee, same as everywhere we go.`}
                     </p>
                   </div>
                 )}
@@ -146,7 +159,7 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
 
               <button
                 type="submit"
-                className="mt-5 w-full min-h-[56px] rounded-2xl bg-brand text-[#0b0c10] text-base font-extrabold inline-flex items-center justify-center gap-2 hover:brightness-110 active:brightness-95 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#12141c]"
+                className="mt-5 w-full min-h-[56px] rounded-2xl bg-brand text-white text-base font-extrabold inline-flex items-center justify-center gap-2 hover:brightness-110 active:brightness-95 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#12141c]"
               >
                 {result?.kind === 'covered' ? (
                   <>
@@ -160,8 +173,8 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
               </button>
 
               <p className="mt-4 text-center text-[13px] leading-relaxed text-slate-600">
-                <strong className="font-bold text-orange-600">${DIAGNOSTIC_FEE_DOLLARS}</strong> brings a tech
-                out and tells you exactly what’s wrong. The repair price is agreed with you before any
+                <strong className="font-bold text-blue-600">${DIAGNOSTIC_VISIT_TOTAL_DOLLARS}</strong> brings a tech
+                out and tells you exactly what’s wrong (includes the ${TRAVEL_FEE_DOLLARS} service fee). The repair price is agreed with you before any
                 work starts.
               </p>
             </form>
@@ -180,15 +193,15 @@ export const Hero: React.FC<HeroProps> = ({ onBook }) => {
               </a>
             </li>
             <li className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-[13px] font-semibold text-slate-800">
-              <ShieldCheck className="w-4 h-4 text-orange-600" aria-hidden="true" />
+              <ShieldCheck className="w-4 h-4 text-blue-600" aria-hidden="true" />
               12-month / 12,000-mile warranty
             </li>
             <li className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-[13px] font-semibold text-slate-800">
-              <Wrench className="w-4 h-4 text-orange-600" aria-hidden="true" />
+              <Wrench className="w-4 h-4 text-blue-600" aria-hidden="true" />
               ASE-certified technicians
             </li>
             <li className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-[13px] font-semibold text-slate-800">
-              <MapPin className="w-4 h-4 text-orange-600" aria-hidden="true" />
+              <MapPin className="w-4 h-4 text-blue-600" aria-hidden="true" />
               {townCount} towns, {radius}-mile radius
             </li>
           </ul>

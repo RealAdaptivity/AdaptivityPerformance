@@ -104,13 +104,18 @@ requireText(w9Migration, 'not coalesce(v_detail.tax_id_provided, false)', 'W-9 c
   // schema.org as minPrice/maxPrice, so Google was quoted a number the page
   // contradicted), and a no-show button captured a hardcoded 85 while its label
   // said otherwise.
+  const travelMatch = read('src/services/serviceCatalog.ts').match(/export const TRAVEL_FEE_DOLLARS\s*=\s*(\d+)\s*;/);
+  if (!travelMatch) throw new Error(`Diagnostic hold: TRAVEL_FEE_DOLLARS not declared in src/services/serviceCatalog.ts`);
+  const visitTotal = hold + Number(travelMatch[1]);
   const seo = JSON.parse(read('src/site/localSeoData.json'));
   for (const service of seo.services ?? []) {
     if (!/diagnostic/i.test(service.priceUnit ?? '')) continue;
-    if (service.priceFrom !== hold || service.priceTo !== hold) {
+    // A "diagnostic visit" is advertised all-in: the diagnostic plus the flat
+    // service fee (Dec 2026: $80 + $20 = $100).
+    if (service.priceFrom !== visitTotal || service.priceTo !== visitTotal) {
       throw new Error(
-        `Diagnostic hold: localSeoData service "${service.slug}" prices the hold at ` +
-          `${service.priceFrom}-${service.priceTo} but the hold is ${hold} — schema.org Offer would quote the wrong price`
+        `Diagnostic hold: localSeoData service "${service.slug}" prices the visit at ` +
+          `${service.priceFrom}-${service.priceTo} but diagnostic + service fee is ${visitTotal} — schema.org Offer would quote the wrong price`
       );
     }
   }

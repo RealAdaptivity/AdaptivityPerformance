@@ -22,7 +22,7 @@ export const TermsPrivacyPage: React.FC = () => {
 
         {/* Page Header */}
         <div className="text-center space-y-3 border-b border-slate-200 pb-8">
-          <div className="inline-flex items-center space-x-2 bg-orange-500/10 border border-orange-500/30 text-orange-600 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center space-x-2 bg-blue-500/10 border border-blue-500/30 text-blue-600 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" />
             <span>Texas Consumer Protection & Master Legal Agreement</span>
           </div>
@@ -122,7 +122,7 @@ export const TermsPrivacyPage: React.FC = () => {
                 <ShieldOff className="w-4 h-4" /> Customer-Supplied & Aftermarket Parts
               </div>
               <p className="text-slate-700 leading-relaxed">
-                We are <strong>NOT responsible</strong> for premature failure, defect, fitment issues, noise, or secondary damage caused by customer-supplied parts, eBay/Amazon knockoff components, or unbranded aftermarket items. Labor is for installation only.
+                We are <strong>NOT responsible</strong> for premature failure, defect, fitment issues, noise, or secondary damage caused by customer-supplied parts, eBay/Amazon knockoff components, or unbranded aftermarket items. Labor is for installation only, and a customer-supplied parts fee applies, quoted before work starts.
               </p>
             </div>
 
@@ -191,7 +191,7 @@ export const TermsPrivacyPage: React.FC = () => {
 
         {/* Section 1: Core Terms & E-SIGN Act Acceptance */}
         <section className="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xl space-y-6">
-          <div className="flex items-center space-x-3 text-orange-600 border-b border-slate-200 pb-4">
+          <div className="flex items-center space-x-3 text-blue-600 border-b border-slate-200 pb-4">
             <PenTool className="w-6 h-6" />
             <h2 className="font-heading text-xl font-bold text-slate-900">1. Service Authorization & E-SIGN Act Acceptance</h2>
           </div>
@@ -199,7 +199,7 @@ export const TermsPrivacyPage: React.FC = () => {
           <div className="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
             <div className="space-y-3 bg-white p-4 rounded-2xl border border-slate-200 text-xs">
               <div className="flex items-start space-x-2">
-                <PenTool className="w-4 h-4 text-orange-600 flex-shrink-0 mt-0.5" />
+                <PenTool className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
                 <span><strong>E-SIGN Act Binding Electronic Acceptance (15 U.S.C. § 7001):</strong> Clicking "Book Service", approving SMS text quote estimates, or providing digital signature on technician mobile tablets constitutes a legally binding electronic signature under federal law.</span>
               </div>
               <div className="flex items-start space-x-2">
@@ -207,7 +207,7 @@ export const TermsPrivacyPage: React.FC = () => {
                 <span><strong>Service Authorization & Test Driving:</strong> You grant certified Adaptivity Performance technicians permission to operate, test-drive on DFW public roads, and perform authorized diagnostic scans and mechanical repairs on your vehicle.</span>
               </div>
               <div className="flex items-start space-x-2">
-                <FileText className="w-4 h-4 text-orange-600 flex-shrink-0 mt-0.5" />
+                <FileText className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
                 <span><strong>Supplemental Repair Authorization (Texas Teardown Rule):</strong> If hidden damage or additional required worn parts are discovered during teardown, no additional labor or parts will be billed without your explicit prior authorization via phone, SMS, or digital consent.</span>
               </div>
               <div className="flex items-start space-x-2">
@@ -255,7 +255,7 @@ export const TermsPrivacyPage: React.FC = () => {
               </div>
 
               <div className="bg-white p-4 rounded-2xl border border-slate-200 space-y-2">
-                <div className="font-bold text-slate-900 flex items-center gap-1.5 text-xs uppercase tracking-wider text-orange-600">
+                <div className="font-bold text-slate-900 flex items-center gap-1.5 text-xs uppercase tracking-wider text-blue-600">
                   <Cpu className="w-4 h-4" /> Performance Upgrades & ECU Tuning Disclaimer
                 </div>
                 <p className="text-slate-700 leading-relaxed">
@@ -290,7 +290,7 @@ export const TermsPrivacyPage: React.FC = () => {
 
         {/* Section 4: Cancellation Policy, Chargebacks & Mechanics' Lien */}
         <section className="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xl space-y-6">
-          <div className="flex items-center space-x-3 text-orange-600 border-b border-slate-200 pb-4">
+          <div className="flex items-center space-x-3 text-blue-600 border-b border-slate-200 pb-4">
             <Clock className="w-6 h-6" />
             <h2 className="font-heading text-xl font-bold text-slate-900">4. Cancellation, Chargeback Indemnity & Texas Mechanics' Lien</h2>
           </div>
@@ -298,7 +298,7 @@ export const TermsPrivacyPage: React.FC = () => {
           <div className="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div className="bg-white p-4 rounded-2xl border border-slate-200 space-y-2">
-                <div className="font-bold text-slate-900 flex items-center gap-1.5 text-xs uppercase tracking-wider text-orange-600">
+                <div className="font-bold text-slate-900 flex items-center gap-1.5 text-xs uppercase tracking-wider text-blue-600">
                   <Clock className="w-4 h-4" /> Late Cancellation & No-Show Policy
                 </div>
                 <p className="text-slate-700 leading-relaxed">
@@ -423,7 +423,7 @@ export const TermsPrivacyPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
               <div className="bg-white p-4 rounded-2xl border border-slate-200 space-y-2">
-                <div className="font-bold text-slate-900 flex items-center gap-1.5 text-xs uppercase tracking-wider text-orange-600">
+                <div className="font-bold text-slate-900 flex items-center gap-1.5 text-xs uppercase tracking-wider text-blue-600">
                   <ShieldOff className="w-4 h-4" /> How to Opt Out
                 </div>
                 <p className="text-slate-700 leading-relaxed">{SMS_OPT_OUT_INSTRUCTION}</p>
@@ -445,7 +445,7 @@ export const TermsPrivacyPage: React.FC = () => {
 
             <p className="text-slate-600 text-xs">
               Full details of how this data is collected, used, retained and protected are set out in our{' '}
-              <a href="/privacy" className="text-orange-600 font-semibold hover:underline">Privacy Policy</a>. Questions about the messaging program: <a href={`mailto:${SMS_SUPPORT_EMAIL}`} className="text-orange-600 font-semibold hover:underline">{SMS_SUPPORT_EMAIL}</a>.
+              <a href="/privacy" className="text-blue-600 font-semibold hover:underline">Privacy Policy</a>. Questions about the messaging program: <a href={`mailto:${SMS_SUPPORT_EMAIL}`} className="text-blue-600 font-semibold hover:underline">{SMS_SUPPORT_EMAIL}</a>.
             </p>
           </div>
         </section>
@@ -454,7 +454,7 @@ export const TermsPrivacyPage: React.FC = () => {
         <div className="bg-white p-6 rounded-2xl border border-slate-200 text-center space-y-2">
           <h3 className="font-bold text-slate-900 text-sm">Questions Regarding Terms or Disclosures?</h3>
           <p className="text-xs text-slate-600">
-            Contact Adaptivity Support Dispatch: <a href={SITE_PHONE_TEL} className="text-orange-600 font-bold hover:underline">{SITE_PHONE_DISPLAY}</a>
+            Contact Adaptivity Support Dispatch: <a href={SITE_PHONE_TEL} className="text-blue-600 font-bold hover:underline">{SITE_PHONE_DISPLAY}</a>
           </p>
         </div>
 

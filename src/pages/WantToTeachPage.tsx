@@ -27,7 +27,7 @@ export const WantToTeachPage: React.FC<Props> = ({ onOpenRecruitment }) => {
           </span>
           <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight">
             Mechanics & techs with us can{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-amber-400 to-orange-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-amber-400 to-blue-500">
               teach — and get paid.
             </span>
           </h1>
@@ -39,7 +39,7 @@ export const WantToTeachPage: React.FC<Props> = ({ onOpenRecruitment }) => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
             <a
               href="mailto:owner@adaptivityperformance.com?subject=Want%20to%20Teach%20%E2%80%94%20Instructor%20interest&body=Name%3A%0APhone%3A%0AAlready%20an%20Adaptivity%20tech%3F%20(yes%2Fno)%3A%0ATrades%20you%20can%20teach%3A%0AYears%20experience%3A%0ANotes%3A%0A"
-              className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-violet-500 to-orange-600 text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg shadow-violet-500/20"
+              className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-violet-500 to-blue-600 text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg shadow-violet-500/20"
             >
               Apply to teach
               <ArrowRight className="w-4 h-4" />
@@ -148,7 +148,7 @@ export const WantToTeachPage: React.FC<Props> = ({ onOpenRecruitment }) => {
               <button
                 type="button"
                 onClick={onOpenRecruitment}
-                className="mt-1 px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold inline-flex items-center gap-1.5"
+                className="mt-1 px-4 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold inline-flex items-center gap-1.5"
               >
                 Start tech application <ArrowRight className="w-3.5 h-3.5" />
               </button>
@@ -185,7 +185,7 @@ export const WantToTeachPage: React.FC<Props> = ({ onOpenRecruitment }) => {
             <div className="lg:col-span-5 space-y-3">
               <a
                 href="mailto:owner@adaptivityperformance.com?subject=Want%20to%20Teach%20%E2%80%94%20Instructor%20interest&body=Name%3A%0APhone%3A%0AAlready%20an%20Adaptivity%20tech%3F%3A%0ATrades%20you%20can%20teach%3A%0A"
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-500 to-orange-600 text-white font-bold text-sm inline-flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-500 to-blue-600 text-white font-bold text-sm inline-flex items-center justify-center gap-2"
               >
                 I want to teach — email us
                 <ArrowRight className="w-4 h-4" />

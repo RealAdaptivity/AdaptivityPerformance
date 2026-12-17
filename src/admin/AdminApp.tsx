@@ -135,7 +135,7 @@ export const AdminApp: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#090a0f] flex items-center justify-center text-slate-400">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
       </div>
     );
   }
@@ -155,12 +155,12 @@ export const AdminApp: React.FC = () => {
   }
 
   const tabs: { id: AdminTab; label: string; icon?: React.ReactNode; activeClass: string }[] = [
-    { id: 'dispatch', label: 'Dispatch', activeClass: 'bg-orange-500 text-white' },
+    { id: 'dispatch', label: 'Dispatch', activeClass: 'bg-blue-500 text-white' },
     {
       id: 'inbox',
       label: inboxNew > 0 ? `Inbox (${inboxNew})` : 'Inbox',
       icon: <Inbox className="w-3 h-3" />,
-      activeClass: 'bg-orange-600 text-white',
+      activeClass: 'bg-blue-600 text-white',
     },
     {
       id: 'quotes',
@@ -178,7 +178,7 @@ export const AdminApp: React.FC = () => {
       id: 'research',
       label: 'Research',
       icon: <Search className="w-3 h-3" />,
-      activeClass: 'bg-orange-600 text-white',
+      activeClass: 'bg-blue-600 text-white',
     },
     {
       id: 'techs',
@@ -229,12 +229,12 @@ export const AdminApp: React.FC = () => {
       <header className="border-b border-white/10 bg-[#0b0c10]/95 backdrop-blur sticky top-0 z-20">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shrink-0">
               <Radio className="w-4 h-4 text-white" />
             </div>
             <div className="min-w-0">
               <p className="text-sm font-extrabold tracking-tight truncate">
-                ADAPTIVITY <span className="text-orange-500">DISPATCH</span>
+                ADAPTIVITY <span className="text-blue-500">DISPATCH</span>
               </p>
               <p className="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">
                 Service director console

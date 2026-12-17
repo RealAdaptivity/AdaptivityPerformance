@@ -172,7 +172,7 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
 
   const inputClass = (key: string) =>
     `w-full bg-[#0b0c10] border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none ${
-      fieldErrors[key] ? 'border-red-500/70' : 'border-white/15 focus:border-orange-500'
+      fieldErrors[key] ? 'border-red-500/70' : 'border-white/15 focus:border-blue-500'
     }`;
 
   return (
@@ -180,7 +180,7 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
       <div className="bg-[#12141c] w-full sm:max-w-2xl max-h-[95vh] rounded-t-3xl sm:rounded-3xl border border-white/10 flex flex-col overflow-hidden">
         <div className="flex items-center justify-between gap-3 p-4 border-b border-white/10 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <Car className="w-5 h-5 text-orange-400 shrink-0" />
+            <Car className="w-5 h-5 text-blue-400 shrink-0" />
             <div className="min-w-0">
               <h2 className="text-sm font-bold text-white truncate">{DISCLOSURE_TITLE}</h2>
               <p className="text-[10px] text-slate-500">Version {VEHICLE_INSURANCE_DISCLOSURE_VERSION}</p>
@@ -274,7 +274,7 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
             <div>
               <div className="flex items-center justify-between mb-1">
                 <span className="text-[10px] font-bold text-slate-400">Signature</span>
-                <button type="button" onClick={resetCanvas} className="text-[10px] text-orange-400 font-semibold">
+                <button type="button" onClick={resetCanvas} className="text-[10px] text-blue-400 font-semibold">
                   Clear
                 </button>
               </div>
@@ -312,7 +312,7 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
                 checked={ack}
                 onChange={(e) => setAck(e.target.checked)}
                 disabled={!readToEnd}
-                className="mt-0.5 w-4 h-4 accent-orange-500 shrink-0"
+                className="mt-0.5 w-4 h-4 accent-blue-500 shrink-0"
               />
               <span className="text-[11px] text-slate-300 leading-relaxed">
                 I have read this agreement, my insurer has been notified of my business use, and I will keep active
@@ -330,7 +330,7 @@ export const VehicleInsuranceDisclosureModal: React.FC<Props> = ({
               type="button"
               onClick={() => void submit()}
               disabled={busy || !readToEnd}
-              className="w-full py-3.5 rounded-2xl bg-orange-500 disabled:bg-slate-700 disabled:text-slate-400 text-[#12141c] text-sm font-black flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-2xl bg-blue-500 disabled:bg-slate-700 disabled:text-slate-400 text-[#12141c] text-sm font-black flex items-center justify-center gap-2"
             >
               <Check className="w-4 h-4" />
               {busy ? 'Filing…' : 'Sign & file disclosure'}

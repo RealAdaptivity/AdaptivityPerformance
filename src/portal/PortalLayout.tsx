@@ -42,13 +42,13 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
         {onSwitchAdminView && (
           <>
             {' · '}
-            <button type="button" onClick={onSwitchAdminView} className="text-orange-300 font-semibold underline">
+            <button type="button" onClick={onSwitchAdminView} className="text-blue-300 font-semibold underline">
               {switchLabel}
             </button>
           </>
         )}
         {' · '}
-        <a href={adminHref} className="text-orange-300 font-semibold underline">
+        <a href={adminHref} className="text-blue-300 font-semibold underline">
           Dispatch console
         </a>
       </div>
@@ -95,7 +95,7 @@ export const PortalLayout: React.FC<PortalLayoutProps> = ({
             onClick={() => onTabChange(tab.id)}
             className={`flex-1 min-w-[88px] py-3 text-[11px] font-bold border-b-2 transition-colors ${
               activeTab === tab.id
-                ? 'border-orange-500 text-orange-400'
+                ? 'border-blue-500 text-blue-400'
                 : 'border-transparent text-slate-500 hover:text-slate-300'
             }`}
           >

@@ -238,7 +238,7 @@ export const TechApplicationsAdmin: React.FC = () => {
                   type="button"
                   disabled={busyId === row.id}
                   onClick={() => void resendInvite(row.id)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-orange-500/40 text-orange-300 text-xs font-bold hover:bg-orange-500/10 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-blue-500/40 text-blue-300 text-xs font-bold hover:bg-blue-500/10 disabled:opacity-50"
                 >
                   <Mail className="w-3 h-3" />
                   Finish setup

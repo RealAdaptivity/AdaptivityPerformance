@@ -1,5 +1,5 @@
 import { supabase } from './supabaseClient';
-import { DIAGNOSTIC_FEE_DOLLARS, techCanClaimServices } from './serviceCatalog';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS, techCanClaimServices } from './serviceCatalog';
 import type { Booking, JobStatus } from '../context/BookingContext';
 import { adminPatchBooking, type DispatchTech } from './adminApi';
 import { sumPayByTech, texasYear, texasYearBounds } from './moneyIn';
@@ -283,7 +283,7 @@ export async function fetchRecentPostIdeas(limit = 5): Promise<{ id: string; cap
       service: Array.isArray(b.services) ? ((b.services as string[])[0] ?? null) : null,
       vehicle: (b.vehicle_description as string | null) ?? null,
     };
-    ideas.push({ id: b.id as string, caption: buildPostIdea(job, DIAGNOSTIC_FEE_DOLLARS), closedAt: String(p.created_at) });
+    ideas.push({ id: b.id as string, caption: buildPostIdea(job, DIAGNOSTIC_VISIT_TOTAL_DOLLARS), closedAt: String(p.created_at) });
     if (ideas.length >= limit) break;
   }
   return ideas;

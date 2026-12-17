@@ -61,7 +61,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
   if (needsBootstrap === null) {
     return (
       <div className="min-h-screen bg-[#090a0f] flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
       </div>
     );
   }
@@ -72,12 +72,12 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
     <div className="min-h-screen bg-[#090a0f] text-slate-100 flex flex-col items-center justify-center p-6 font-sans">
       <div className="w-full max-w-md">
         <div className="flex items-center gap-3 mb-8">
-          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center">
+          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
             <Radio className="w-5 h-5 text-white" />
           </div>
           <div>
             <h1 className="text-xl font-extrabold tracking-tight">
-              Dispatch <span className="text-orange-500">Admin</span>
+              Dispatch <span className="text-blue-500">Admin</span>
             </h1>
             <p className="text-xs text-slate-500">Adaptivity Performance operations</p>
           </div>
@@ -96,7 +96,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
               type="button"
               onClick={() => setMode('signin')}
               className={`flex-1 text-xs font-bold py-2 rounded-lg ${
-                mode === 'signin' ? 'bg-orange-500 text-white' : 'text-slate-400'
+                mode === 'signin' ? 'bg-blue-500 text-white' : 'text-slate-400'
               }`}
             >
               Sign in
@@ -131,7 +131,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
                 value={bootstrapCode}
                 onChange={(e) => setBootstrapCode(e.target.value)}
                 placeholder="Same as ADMIN_BOOTSTRAP_SECRET in Supabase"
-                className="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-orange-500"
+                className="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500"
               />
             </label>
 
@@ -142,7 +142,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Michael Smith"
-                className="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-orange-500"
+                className="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500"
               />
             </label>
 
@@ -154,7 +154,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-orange-500"
+                className="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500"
               />
             </label>
 
@@ -169,14 +169,14 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
                 minLength={8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-orange-500"
+                className="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500"
               />
             </label>
 
             <button
               type="submit"
               disabled={busy}
-              className="w-full flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white font-bold text-sm rounded-xl py-3 transition-colors"
+              className="w-full flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 disabled:opacity-60 text-white font-bold text-sm rounded-xl py-3 transition-colors"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               Create admin account
@@ -216,7 +216,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-orange-500"
+                className="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500"
               />
             </label>
 
@@ -228,14 +228,14 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-orange-500"
+                className="w-full bg-[#0b0c10] border border-white/10 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500"
               />
             </label>
 
             <button
               type="submit"
               disabled={busy}
-              className="w-full flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white font-bold text-sm rounded-xl py-3 transition-colors"
+              className="w-full flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-600 disabled:opacity-60 text-white font-bold text-sm rounded-xl py-3 transition-colors"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               Sign in
@@ -253,7 +253,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
         {import.meta.env.DEV && (
           <p className="mt-3 text-[10px] text-slate-600 text-center">
             Use{' '}
-            <code className="text-orange-400/90">http://localhost:5173/admin</code> (include port{' '}
+            <code className="text-blue-400/90">http://localhost:5173/admin</code> (include port{' '}
             <span className="text-slate-400">5173</span>)
           </p>
         )}

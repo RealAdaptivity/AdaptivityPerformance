@@ -67,7 +67,7 @@ export const AddTechnicianForm: React.FC<{ onAdded?: () => void }> = ({ onAdded 
   };
 
   const field =
-    'w-full min-h-[44px] rounded-xl bg-[#0b0c10] border px-3.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50';
+    'w-full min-h-[44px] rounded-xl bg-[#0b0c10] border px-3.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50';
   const label = 'block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5';
 
   if (!open) {
@@ -85,7 +85,7 @@ export const AddTechnicianForm: React.FC<{ onAdded?: () => void }> = ({ onAdded 
             setDone(null);
             setOpen(true);
           }}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-orange-500 px-5 text-sm font-bold text-white hover:bg-orange-600"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-500 px-5 text-sm font-bold text-white hover:bg-blue-600"
         >
           <UserPlus className="w-4 h-4" aria-hidden="true" /> Add a technician
         </button>
@@ -97,7 +97,7 @@ export const AddTechnicianForm: React.FC<{ onAdded?: () => void }> = ({ onAdded 
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-orange-500/30 bg-[#12141c] p-5 space-y-4"
+      className="rounded-2xl border border-blue-500/30 bg-[#12141c] p-5 space-y-4"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -174,7 +174,7 @@ export const AddTechnicianForm: React.FC<{ onAdded?: () => void }> = ({ onAdded 
                 key={s.id}
                 className={`inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full border px-3.5 text-xs font-semibold transition-colors ${
                   on
-                    ? 'border-orange-500/60 bg-orange-500/15 text-orange-100'
+                    ? 'border-blue-500/60 bg-blue-500/15 text-blue-100'
                     : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25'
                 }`}
               >
@@ -182,7 +182,7 @@ export const AddTechnicianForm: React.FC<{ onAdded?: () => void }> = ({ onAdded 
                   type="checkbox"
                   checked={on}
                   onChange={() => toggleSpecialty(s.id)}
-                  className="accent-orange-500"
+                  className="accent-blue-500"
                 />
                 {s.label}
               </label>
@@ -198,7 +198,7 @@ export const AddTechnicianForm: React.FC<{ onAdded?: () => void }> = ({ onAdded 
             type="checkbox"
             checked={toolsVerified}
             onChange={(e) => setToolsVerified(e.target.checked)}
-            className="h-4 w-4 accent-orange-500"
+            className="h-4 w-4 accent-blue-500"
           />
           I’ve checked their tools
         </label>
@@ -224,7 +224,7 @@ export const AddTechnicianForm: React.FC<{ onAdded?: () => void }> = ({ onAdded 
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-orange-500 px-5 text-sm font-bold text-white hover:bg-orange-600 disabled:opacity-60"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-blue-500 px-5 text-sm font-bold text-white hover:bg-blue-600 disabled:opacity-60"
         >
           {busy ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <UserPlus className="w-4 h-4" aria-hidden="true" />}
           {busy ? 'Adding…' : 'Add and send sign-in email'}

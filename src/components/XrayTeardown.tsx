@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { CalendarCheck } from 'lucide-react';
-import { BOOKABLE_SERVICE_CATALOG, DIAGNOSTIC_FEE_DOLLARS } from '../services/serviceCatalog';
+import { BOOKABLE_SERVICE_CATALOG, DIAGNOSTIC_VISIT_TOTAL_DOLLARS } from '../services/serviceCatalog';
 import type { BookingPrefill } from '../site/homeContent';
 
 type Props = {
@@ -43,7 +43,7 @@ const PARTS: Part[] = [
 ];
 
 function priceFor(serviceId: string): string {
-  if (serviceId === 'diagnostic') return `$${DIAGNOSTIC_FEE_DOLLARS}`;
+  if (serviceId === 'diagnostic') return `$${DIAGNOSTIC_VISIT_TOTAL_DOLLARS}`;
   const s = BOOKABLE_SERVICE_CATALOG.find((x) => x.id === serviceId);
   if (s?.typicalMinDollars != null) return `From $${s.typicalMinDollars}`;
   return 'Priced on site';
@@ -138,9 +138,9 @@ export const XrayTeardown: React.FC<Props> = ({ onBook }) => {
             <button
               type="button"
               onClick={() => onBook({}, 'xray_teardown')}
-              className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl bg-brand px-7 text-base font-bold text-[#0b0c10] hover:brightness-110"
+              className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl bg-brand px-7 text-base font-bold text-white hover:brightness-110"
             >
-              <CalendarCheck className="h-5 w-5" aria-hidden="true" /> Book now · Diagnostics ${DIAGNOSTIC_FEE_DOLLARS}
+              <CalendarCheck className="h-5 w-5" aria-hidden="true" /> Book now · Diagnostics ${DIAGNOSTIC_VISIT_TOTAL_DOLLARS}
             </button>
           </div>
         </div>
@@ -177,173 +177,52 @@ export const XrayTeardown: React.FC<Props> = ({ onBook }) => {
 };
 
 /* ---------- Drawing. 640 × 220 car on a 0,-40 → 640,260 canvas. ----------
-   An orange hot-hatch liftback facing right, in the spirit of a Type R
-   (no maker badges): wheels at x 164 and 486, centred on y 168, 44 units
-   across the tyre; the ground is y 212. */
+   The painted car is a cut-out photo of a blue Porsche 911 Turbo S (photo
+   the owner bought, Dec 2026), scaled so its wheels sit at x 164 and 486, centred
+   on y 168, 44 units to the tyre edge; the ground is y 212. BODY and GLASS are
+   traced from that photo, so the X-ray shell matches it at the scan line.
+   The 911 is rear-engined, so the engine, intake and oil pan sit behind the
+   rear axle and the battery up front. */
 
-const BODY =
-  'M70 192C64 186 62 172 62 156L64 132C64 122 68 108 76 100L84 96C140 76 200 58 256 52C300 48 340 48 360 52C390 70 414 94 436 114C480 118 540 124 584 132C598 135 606 142 608 154L608 180C608 188 604 194 596 194H78C74 194 71 194 70 192Z';
-const GREENHOUSE = 'M98 108C150 88 206 66 258 58C300 54 336 54 358 56C388 74 412 96 432 115Z';
-const GLASS = [
-  'M112 106C132 98 150 90 166 84L172 107Z',
-  'M182 107L176 80C204 70 232 65 258 63L262 109Z',
-  'M276 110L272 64C300 60 328 60 346 62C368 80 388 98 404 112Z',
-  'M356 60C384 76 408 96 426 113H414C398 96 378 78 352 62Z',
-];
-const SHOULDER = 'M66 126C200 118 400 120 604 140';
-const SEAMS = 'M178 110C176 124 178 136 198 142M268 110V186M420 116C418 140 416 166 414 186';
-const ARCHES = ['M121.3 194A50 50 0 1 1 206.7 194Z', 'M443.3 194A50 50 0 1 1 528.7 194Z'];
-const FLARES = 'M112 184A54 54 0 0 1 216 184M434 184A54 54 0 0 1 538 184';
-const WING = 'M76 100L74 86M104 90L102 82M48 82C70 78 100 76 122 78L120 84C98 83 72 85 50 88ZM46 74H52L55 92H49Z';
+const CAR_PHOTO = { x: 47.85, y: 39.59, w: 550.81, h: 175.93 };
+const BODY = 'M157.5 210.9C154.1 210.6 152.5 210.3 151.3 209.5C150.9 209.2 149.3 208.5 147.6 207.8C144.3 206.4 141.3 204.7 139.4 203.0C138.6 202.4 136.7 200.9 135.2 199.7C130.5 196.2 126.7 191.4 124.1 185.8C123.4 184.4 123.3 184.3 122.1 184.3C119.8 184.3 116.3 185.2 116.1 185.9C115.8 186.8 115.1 186.9 112.5 186.4C111.2 186.2 107.7 185.6 104.7 185.1C82.7 181.6 60.3 175.9 59.0 173.4C58.8 173.1 58.7 171.9 58.7 170.7C58.6 167.5 58.4 167.1 56.7 166.7C54.5 166.1 53.9 165.1 54.0 161.9C54.1 159.8 54.0 159.0 53.3 157.3C52.2 154.5 52.2 153.8 54.0 148.8C54.5 147.5 54.6 145.4 54.6 134.8C54.6 120.8 54.5 121.5 57.9 116.6C59.2 114.9 68.9 105.0 72.9 101.5C75.9 98.8 74.7 95.2 70.1 93.0C68.0 92.0 67.3 91.2 67.3 90.0C67.3 88.8 68.6 86.4 69.6 85.8C71.3 84.8 71.0 82.7 68.8 81.5C66.8 80.3 65.7 78.5 66.3 77.4C67.2 75.7 70.1 73.9 73.2 73.1C75.5 72.5 91.8 72.5 96.0 73.1C97.7 73.3 100.5 73.7 102.4 74.0C104.3 74.2 107.0 74.6 108.4 74.8C112.0 75.3 117.3 76.3 118.4 76.7C119.5 77.2 122.5 77.2 123.7 76.7C124.2 76.5 126.1 76.4 127.9 76.4C129.7 76.4 131.8 76.2 132.5 76.0C133.3 75.8 136.1 75.6 138.8 75.6C143.5 75.6 143.9 75.5 147.3 74.4C156.6 71.3 180.2 64.7 196.2 60.8C210.3 57.3 211.0 57.1 211.0 56.5C211.0 55.9 212.3 55.4 213.8 55.4C215.0 55.4 217.6 54.7 219.3 53.9C219.9 53.7 221.4 53.3 222.7 53.1C224.1 52.8 225.1 52.5 225.1 52.3C225.1 51.8 228.1 51.1 231.0 50.9C232.2 50.8 233.2 50.6 233.3 50.4C233.4 50.3 234.4 50.0 235.5 49.8C236.5 49.7 240.0 49.1 243.1 48.5C246.3 47.9 250.9 47.2 253.5 47.0C256.1 46.7 261.0 46.1 264.4 45.7C272.8 44.5 286.2 44.1 304.5 44.3C320.6 44.5 326.2 44.9 335.8 46.8C342.8 48.2 347.5 49.5 350.8 51.0C354.5 52.8 357.4 54.1 362.2 56.3C376.3 62.6 396.7 72.7 409.6 79.9C418.7 84.9 422.1 86.6 423.1 86.6C423.6 86.6 424.9 86.9 425.8 87.2C427.0 87.6 429.1 87.9 431.5 88.1C436.6 88.4 441.8 89.1 443.7 89.9C444.8 90.3 446.6 90.5 450.0 90.7C452.6 90.8 457.0 91.1 459.7 91.4C462.4 91.6 466.3 92.0 468.3 92.2C481.3 93.5 490.3 95.5 496.2 98.3C497.9 99.1 500.0 99.9 500.9 100.0C501.8 100.1 502.8 100.3 503.1 100.6C504.3 101.3 506.3 101.7 512.2 102.6C517.5 103.3 520.4 103.8 525.0 104.7C526.0 104.9 527.2 105.3 527.8 105.6C528.3 105.9 530.0 106.3 531.6 106.5C535.9 107.2 540.2 109.5 551.3 117.3C553.7 119.0 557.3 121.1 560.0 122.4C574.0 129.2 586.6 138.2 587.8 142.2C588.0 143.0 588.5 144.1 588.9 144.6C589.3 145.3 589.5 145.7 589.3 146.4C588.9 147.9 589.0 150.4 589.6 154.0C590.1 157.0 590.2 158.4 590.0 164.2L589.7 171.0L592.1 173.3C594.7 175.9 594.8 176.3 593.2 177.6C590.0 180.0 589.6 181.0 590.5 184.0C591.0 185.7 590.8 185.8 586.9 187.2C582.6 188.8 577.2 190.1 573.7 190.5C565.0 191.5 560.9 191.9 556.1 192.3C553.2 192.6 550.1 193.0 549.3 193.1C548.4 193.3 545.0 193.4 541.2 193.3C533.5 193.0 533.2 193.1 533.2 195.2C533.2 196.8 534.5 198.0 537.1 199.1C537.7 199.3 538.5 200.0 538.9 200.5C539.3 201.1 539.9 201.9 540.4 202.3C541.1 203.1 541.3 203.7 540.8 203.7C540.5 203.7 537.1 201.7 536.3 201.0C536.0 200.8 535.0 200.2 534.1 199.7C532.9 199.1 532.2 198.6 531.8 197.7C530.4 194.7 521.4 191.8 520.3 194.0C520.1 194.3 519.7 194.8 519.4 194.9C519.2 195.1 517.5 196.6 515.7 198.3C512.2 201.6 508.5 204.4 506.6 205.2C506.0 205.5 505.0 206.0 504.3 206.4C503.7 206.9 502.5 207.4 501.8 207.6C501.1 207.8 499.8 208.3 499.0 208.6C494.6 210.4 493.5 210.6 485.6 210.6C480.0 210.6 477.7 210.5 476.6 210.1C475.8 209.9 473.8 209.4 472.2 209.1C468.4 208.4 460.1 204.6 456.6 202.0C454.2 200.2 448.6 194.6 446.0 191.4C444.1 189.1 440.7 188.4 439.2 190.0C438.8 190.4 438.1 190.9 437.7 191.0C437.0 191.2 436.2 192.1 435.7 193.5C435.4 194.2 432.2 194.6 425.8 194.5C422.9 194.5 420.2 194.6 419.3 194.8C418.1 195.1 415.9 195.1 409.3 194.8C404.7 194.5 397.2 194.3 392.8 194.3C388.4 194.3 373.9 194.4 360.7 194.4C337.5 194.5 334.8 194.4 325.5 193.5C323.9 193.3 318.5 193.1 313.7 193.0C308.8 192.9 303.3 192.7 301.4 192.5C299.5 192.3 295.2 192.1 291.9 192.0C288.5 191.9 282.3 191.7 278.0 191.5C270.0 191.2 266.7 191.3 263.4 192.0C262.0 192.4 261.4 192.4 261.2 192.1C261.1 191.8 260.1 191.8 257.4 192.1C255.5 192.4 251.1 192.7 247.6 193.0C240.6 193.5 239.2 193.8 237.7 195.1C237.1 195.6 236.3 196.2 236.0 196.3C235.6 196.4 235.3 196.7 235.3 196.9C235.3 197.6 234.7 197.9 232.2 198.2C230.9 198.3 229.1 198.5 228.2 198.6C227.3 198.7 226.3 199.0 225.9 199.3C225.6 199.5 224.5 199.7 223.6 199.7C221.4 199.7 216.5 200.5 213.9 201.3C212.7 201.7 210.4 202.3 208.7 202.7C206.9 203.1 205.3 203.6 204.9 203.7C204.6 203.9 201.4 204.4 197.7 204.8C191.1 205.6 186.1 206.7 184.0 207.8C183.0 208.3 179.4 209.2 173.3 210.4C170.4 211.0 161.8 211.3 157.5 210.9Z';
+const GLASS = ['M336.9 96.9C305.4 95.9 261.4 94.1 258.5 93.7C257.9 93.6 254.8 93.4 251.6 93.2C248.3 93.0 243.7 92.7 241.4 92.5C239.0 92.3 233.1 91.9 228.2 91.5C212.4 90.4 189.7 88.1 183.8 87.1C170.3 84.8 171.2 79.8 186.3 73.8C192.7 71.3 202.7 68.2 204.3 68.2C205.6 68.2 206.0 68.1 206.0 67.7C206.0 67.4 207.1 66.9 209.2 66.3C214.9 64.5 216.1 64.3 217.5 64.3C218.5 64.3 219.1 64.1 219.4 63.7C219.7 63.2 220.4 63.1 222.6 63.0C225.0 62.9 225.4 62.8 225.5 62.2C225.6 61.9 226.0 61.6 226.3 61.6C226.6 61.6 228.4 61.2 230.2 60.8C232.0 60.3 234.6 59.9 235.9 59.8C237.3 59.6 238.6 59.4 238.8 59.2C239.0 59.0 240.6 58.5 242.4 58.2C244.2 57.9 246.2 57.5 246.8 57.3C247.4 57.2 249.1 57.0 250.6 56.8C252.0 56.7 253.5 56.5 253.9 56.4C254.6 56.0 258.4 55.5 262.0 55.2C264.5 55.0 264.6 55.0 264.6 55.7C264.6 56.4 264.6 56.4 267.4 56.2C275.4 55.7 275.1 55.7 275.1 54.7C275.1 53.5 275.1 53.5 284.1 53.2C296.4 52.7 311.9 53.2 312.2 54.1C312.2 54.2 313.1 54.4 314.1 54.4C315.1 54.4 315.9 54.5 315.9 54.7C315.9 54.9 316.9 55.0 318.3 55.0C322.9 55.0 329.1 57.1 329.3 58.6C329.4 59.6 329.4 59.6 332.2 59.6C334.7 59.6 335.2 59.8 337.2 60.8C338.5 61.4 339.8 61.9 340.2 61.9C340.7 61.9 340.9 62.2 340.9 63.1C340.9 64.3 340.9 64.3 342.5 64.3C344.1 64.3 344.1 64.3 344.1 65.2C344.1 66.2 344.1 66.2 347.3 66.2L350.4 66.2L350.4 67.9C350.4 69.5 350.4 69.5 352.4 69.5C353.7 69.5 354.3 69.6 354.3 69.9C354.4 70.3 358.0 72.8 359.8 73.8C360.3 74.0 360.6 74.4 360.6 74.9C360.6 75.7 360.7 75.8 361.7 75.8C363.0 75.8 363.2 75.9 367.4 78.6C370.1 80.4 370.1 80.4 370.1 82.0L370.1 83.6L365.5 83.4L360.9 83.2L359.3 84.9C358.4 85.9 357.5 86.6 357.2 86.6C355.8 86.6 353.7 91.9 353.7 95.5L353.7 97.1L346.7 97.1C342.8 97.0 338.4 97.0 336.9 96.9Z'];
+const ARCHES_LIP = 'M112 184A54 54 0 0 1 216 184M434 184A54 54 0 0 1 538 184';
 const WHEELS = [164, 486];
 const SPOKES = [0, 72, 144, 216, 288].flatMap((a) => [a - 7, a + 7]);
 const SPOKE = 'M-2.6 -8L-1.6 -31.5H1.6L2.6 -8Z';
 
-const Wheel: React.FC<{ cx: number; xray?: boolean }> = ({ cx, xray }) =>
-  xray ? (
-    <g transform={`translate(${cx} 168)`}>
-      <circle r="44" />
-      <circle r="34" opacity="0.6" />
-      <g className="xray-spin" opacity="0.45">
-        {SPOKES.map((a) => (
-          <path key={a} d={SPOKE} transform={`rotate(${a})`} />
-        ))}
-      </g>
+const Wheel: React.FC<{ cx: number }> = ({ cx }) => (
+  <g transform={`translate(${cx} 168)`}>
+    <circle r="44" />
+    <circle r="34" opacity="0.6" />
+    <g className="xray-spin" opacity="0.45">
+      {SPOKES.map((a) => (
+        <path key={a} d={SPOKE} transform={`rotate(${a})`} />
+      ))}
     </g>
-  ) : (
-    <g transform={`translate(${cx} 168)`}>
-      {/* Low-profile tyre. */}
-      <circle r="44" fill="#0c0d10" />
-      <circle r="40" fill="none" stroke="#1d1f25" strokeWidth="3" />
-      <path d="M-38 -22A44 44 0 0 1 22 -38" fill="none" stroke="#33363e" strokeWidth="1.5" strokeLinecap="round" />
-      {/* Barrel and drilled rotor. */}
-      <circle r="34.5" fill="#101114" />
-      <g className="xray-spin">
-        <circle r="28" fill="#5d636e" />
-        <circle r="22" fill="none" stroke="#3a3e46" strokeWidth="2.2" strokeDasharray="1.6 4.2" />
-        <circle r="12" fill="#2b2e35" />
-      </g>
-      {/* Red four-pot caliper stays put while the wheel turns. */}
-      <path d="M4 -28.5A29 29 0 0 1 26 -12L18 -8A20 20 0 0 0 3 -19.5Z" fill="#d81b1b" stroke="#6e0a0a" strokeWidth="0.8" />
-      {/* Matte black split five-spoke with a machined edge. */}
-      <g className="xray-spin">
-        {SPOKES.map((a) => (
-          <path key={a} d={SPOKE} transform={`rotate(${a})`} fill="url(#xr-spoke)" stroke="#6b717b" strokeWidth="0.5" />
-        ))}
-        <circle r="8.5" fill="#1e2026" stroke="#6b717b" strokeWidth="0.6" />
-        <circle r="5" fill="#0b0c10" stroke="#d81b1b" strokeWidth="1.4" />
-      </g>
-      <circle r="33.4" fill="none" stroke="#2a2d33" strokeWidth="2.6" />
-      <circle r="34.6" fill="none" stroke="#7b818c" strokeWidth="0.8" />
-    </g>
-  );
-
-const PaintedCar: React.FC = () => (
-  <>
-    <defs>
-      <linearGradient id="xr-body" x1="0" y1="48" x2="0" y2="194" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="#ffc08a" />
-        <stop offset="0.25" stopColor="#ff8a2a" />
-        <stop offset="0.5" stopColor="#fd6a02" />
-        <stop offset="0.8" stopColor="#d45200" />
-        <stop offset="1" stopColor="#7a2e00" />
-      </linearGradient>
-      <linearGradient id="xr-sheen" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#000" stopOpacity="0.28" />
-        <stop offset="0.35" stopColor="#fff" stopOpacity="0" />
-        <stop offset="0.62" stopColor="#fff" stopOpacity="0.14" />
-        <stop offset="1" stopColor="#000" stopOpacity="0.18" />
-      </linearGradient>
-      <linearGradient id="xr-glass" x1="0" y1="60" x2="0" y2="112" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="#46516a" />
-        <stop offset="0.5" stopColor="#1a2030" />
-        <stop offset="1" stopColor="#07090e" />
-      </linearGradient>
-      <linearGradient id="xr-spoke" x1="0" y1="-32" x2="0" y2="-8" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="#3a3e46" />
-        <stop offset="1" stopColor="#15171b" />
-      </linearGradient>
-      <radialGradient id="xr-arch" cx="0.5" cy="1" r="0.75">
-        <stop offset="0.55" stopColor="#050505" />
-        <stop offset="1" stopColor="#2a1203" />
-      </radialGradient>
-      <filter id="xr-glow" x="-50%" y="-200%" width="200%" height="500%">
-        <feGaussianBlur stdDeviation="2.2" />
-      </filter>
-    </defs>
-
-    {/* Ground shadow. */}
-    <ellipse cx="334" cy="212" rx="284" ry="9" fill="#000" opacity="0.75" />
-    <ellipse cx="164" cy="212" rx="52" ry="5" fill="#000" />
-    <ellipse cx="486" cy="212" rx="52" ry="5" fill="#000" />
-
-    {/* Body. */}
-    <path d={BODY} fill="url(#xr-body)" />
-    <path d={BODY} fill="url(#xr-sheen)" />
-    {/* Lower door sculpt. */}
-    <path d="M440 168C380 158 300 154 220 160L212 184H440Z" fill="#000" opacity="0.13" />
-    <path d="M440 168C380 158 300 154 220 160" fill="none" stroke="#ffb878" strokeWidth="1.2" opacity="0.45" />
-    {/* Sharp shoulder line and its shadow. */}
-    <path d={SHOULDER} fill="none" stroke="#ffd2a6" strokeWidth="1.6" opacity="0.75" />
-    <path d={SHOULDER} transform="translate(0 3)" fill="none" stroke="#8a3400" strokeWidth="1.6" opacity="0.35" />
-
-    {/* Glass and pillars. */}
-    <path d={GREENHOUSE} fill="#0b0c10" />
-    {GLASS.map((d) => (
-      <path key={d} d={d} fill="url(#xr-glass)" />
-    ))}
-    <path d="M222 108L252 68H264L236 108Z" fill="#fff" opacity="0.08" />
-    <path d="M316 110L300 66H310L328 110Z" fill="#fff" opacity="0.07" />
-
-    {/* Doors, handles, mirror, fender vent. */}
-    <path d={SEAMS} fill="none" stroke="#6e2a00" strokeWidth="1.4" opacity="0.6" />
-    <rect x="218" y="121" width="26" height="4.5" rx="2.25" fill="#5a2200" />
-    <rect x="316" y="121" width="26" height="4.5" rx="2.25" fill="#5a2200" />
-    <path d="M400 106C404 97 418 95 428 100L424 110H402Z" fill="url(#xr-body)" stroke="#0b0c10" strokeWidth="1.2" />
-    <path d="M426 132L448 128L446 138L428 141Z" fill="#0b0c10" />
-    <path d="M430 135L445 132M430 139L444 136" stroke="#2a2d34" strokeWidth="1.1" />
-
-    {/* Flared arches with a lit lip. */}
-    {ARCHES.map((d) => (
-      <path key={d} d={d} fill="url(#xr-arch)" />
-    ))}
-    <path d={FLARES} fill="none" stroke="#ffb070" strokeWidth="1.6" opacity="0.55" />
-    <path d={FLARES} transform="translate(0 -3)" fill="none" stroke="#8a3400" strokeWidth="1.4" opacity="0.35" />
-
-    {/* Black side skirt with a red pinstripe, and the name on the doors. */}
-    <path d="M206 184H444V194H206Z" fill="#0b0c10" />
-    <path d="M210 186.5H440" stroke="#d81b1b" strokeWidth="1.4" />
-    <text x="318" y="174" textAnchor="middle" fontFamily="'Space Grotesk', Arial, sans-serif" fontWeight="800" fontSize="13" letterSpacing="4" fill="#0b0c10" opacity="0.88">
-      ADAPTIVITY
-    </text>
-
-    {/* Nose: slim LED headlight, big intake, splitter with a red lip. */}
-    <path d="M552 128C572 130 592 136 607 146L605 153C588 145 570 139 550 136Z" fill="#0b0c10" />
-    <path d="M558 132C576 135 592 140 603 147" stroke="#fff7e6" strokeWidth="5" opacity="0.8" filter="url(#xr-glow)" />
-    <path d="M558 132C576 135 592 140 603 147" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" />
-    <path d="M566 170L608 162V182C608 189 604 193 596 193L570 192Z" fill="#0b0c10" />
-    <path d="M574 170L577 191M583 168L586 192M592 166L594 192M600 164L601 192" stroke="#24262c" strokeWidth="1.2" />
-    <path d="M552 194H610V196L556 200Z" fill="#0b0c10" />
-    <path d="M556 197.5L608 195.5" stroke="#d81b1b" strokeWidth="1.4" />
-
-    {/* Tail: light, wing, diffuser with red reflector, exhaust tip. */}
-    <path d="M63 122L86 118L88 127L63 132Z" fill="#ff2d2d" />
-    <path d="M65 125L85 121.5" stroke="#ff6b6b" strokeWidth="4" opacity="0.8" filter="url(#xr-glow)" />
-    <path d="M76 100L74 86M104 90L102 82" stroke="#0b0c10" strokeWidth="3.2" strokeLinecap="round" />
-    <path d="M48 82C70 78 100 76 122 78L120 84C98 83 72 85 50 88Z" fill="#0b0c10" />
-    <path d="M50 82C72 79 100 77.5 120 79" stroke="#3a3d45" strokeWidth="1" fill="none" />
-    <path d="M46 74H52L55 92H49Z" fill="#0b0c10" />
-    <path d="M66 176L118 180V194H76C70 192 67 186 66 176Z" fill="#0b0c10" />
-    <path d="M84 178V194M100 179V194" stroke="#24262c" strokeWidth="1.6" />
-    <path d="M70 182H80" stroke="#d81b1b" strokeWidth="2.2" strokeLinecap="round" />
-    <rect x="56" y="185" width="16" height="6" rx="3" fill="#a3a9b3" />
-    <rect x="56" y="185" width="5" height="6" rx="2.5" fill="#1a1a1a" />
-
-    {WHEELS.map((cx) => (
-      <Wheel key={cx} cx={cx} />
-    ))}
-  </>
+  </g>
 );
+
+const PaintedCar: React.FC = () => {
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+  return (
+    <>
+      {/* Ground shadow under the photo. */}
+      <ellipse cx="324" cy="212" rx="276" ry="8" fill="#000" opacity="0.7" />
+      <ellipse cx="164" cy="212" rx="50" ry="5" fill="#000" />
+      <ellipse cx="486" cy="212" rx="48" ry="5" fill="#000" />
+      <image
+        href={`${base}xray/911-turbo-s.webp`}
+        x={CAR_PHOTO.x}
+        y={CAR_PHOTO.y}
+        width={CAR_PHOTO.w}
+        height={CAR_PHOTO.h}
+        preserveAspectRatio="none"
+      />
+    </>
+  );
+};
 
 /* Each system is a group the CSS moves out by --explode and lights when
    data-part names it. */
@@ -355,43 +234,42 @@ const XrayCar: React.FC = () => (
       {GLASS.map((d) => (
         <path key={d} d={d} opacity="0.7" />
       ))}
-      <path d={`${SHOULDER}${SEAMS}`} opacity="0.4" />
-      <path d={FLARES} opacity="0.5" />
-      <path d={WING} opacity="0.7" />
+      <path d={ARCHES_LIP} opacity="0.5" />
     </g>
 
-    {/* Exhaust: manifold under the engine back to the tailpipe. */}
+    {/* Exhaust: from the flat-six back to the twin tips under the bumper. */}
     <g className="xp xp-exhaust" data-sys="tune">
-      <path d="M520 166c-10 12-30 18-60 18H126" />
-      <rect x="70" y="178" width="56" height="12" rx="6" />
-      <path d="M70 188H56" />
+      <path d="M96 162c-6 10-10 18-10 22H70" />
+      <path d="M140 162c4 10 2 18-6 22H86" />
+      <rect x="58" y="180" width="34" height="11" rx="5.5" />
+      <path d="M58 186H50" />
     </g>
 
-    {/* Driveshaft. */}
+    {/* Front driveshaft to the front axle (the Turbo S is all-wheel drive). */}
     <g className="xp xp-shaft">
-      <path d="M432 158L204 168" strokeDasharray="10 6" />
+      <path d="M232 166L470 170" strokeDasharray="10 6" />
     </g>
 
-    {/* Transmission and oil pan: fluids. */}
+    {/* Gearbox ahead of the engine, and the oil pan under it: fluids. */}
     <g className="xp xp-trans" data-sys="fluids">
-      <path d="M432 140h74v24h-56l-18-10z" />
-      <path d="M450 140v24M468 140v24M486 140v24" opacity="0.5" />
+      <path d="M168 140h64v24h-48l-16-10z" />
+      <path d="M184 140v24M200 140v24M216 140v24" opacity="0.5" />
     </g>
     <g className="xp xp-pan" data-sys="fluids">
-      <path d="M512 166h68l-6 10h-56z" />
-      <path d="M548 186c0 3-2 5-4 5s-4-2-4-5 4-7 4-7 4 4 4 7z" />
+      <path d="M80 164h70l-6 10H86z" />
+      <path d="M116 184c0 3-2 5-4 5s-4-2-4-5 4-7 4-7 4 4 4 7z" />
     </g>
 
-    {/* Engine block with cylinders. */}
+    {/* Flat-six behind the rear axle. */}
     <g className="xp xp-engine" data-sys="engine">
-      <rect x="512" y="128" width="68" height="36" rx="5" />
-      <path d="M518 128v-6h56v6" />
-      <path d="M526 134v24M540 134v24M554 134v24M568 134v24" opacity="0.6" />
-      <circle cx="547" cy="146" r="5" opacity="0.6" />
+      <rect x="80" y="126" width="70" height="36" rx="5" />
+      <path d="M86 126v-6h58v6" />
+      <path d="M94 132v24M108 132v24M122 132v24M136 132v24" opacity="0.6" />
+      <circle cx="115" cy="144" r="5" opacity="0.6" />
     </g>
     <g className="xp xp-intake" data-sys="tune">
-      <path d="M582 140c8-4 18-2 22 4l-4 10c-6-4-12-6-18-4z" />
-      <path d="M586 144l14 4M585 148l12 4" opacity="0.5" />
+      <path d="M150 112c-8-4-30-4-46 0l2 8c14-3 30-3 42 0z" />
+      <path d="M110 110v10M122 109v10M134 110v10" opacity="0.5" />
     </g>
 
     {/* ECU under the dash. */}
@@ -400,10 +278,10 @@ const XrayCar: React.FC = () => (
       <path d="M423 110v-4M430 110v-4M437 110v-4M443 110v-4M423 128v4M430 128v4M437 128v4M443 128v4" />
     </g>
 
-    {/* Battery. */}
+    {/* Battery, in the front trunk. */}
     <g className="xp xp-battery" data-sys="battery">
-      <rect x="484" y="122" width="22" height="16" rx="2" />
-      <path d="M488 122v-4h4v4M498 122v-4h4v4M489 130h5M491.5 127.5v5M497 130h5" />
+      <rect x="526" y="140" width="22" height="16" rx="2" />
+      <path d="M530 140v-4h4v4M540 140v-4h4v4M531 148h5M533.5 145.5v5M539 148h5" />
     </g>
 
     {/* Suspension: coil-overs above each wheel. */}
@@ -416,7 +294,7 @@ const XrayCar: React.FC = () => (
     {/* Tyres (move off to reveal the brakes) and brakes. */}
     {WHEELS.map((cx) => (
       <g key={`w${cx}`} className="xp xp-tyre">
-        <Wheel cx={cx} xray />
+        <Wheel cx={cx} />
       </g>
     ))}
     {WHEELS.map((cx) => (

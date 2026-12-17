@@ -38,7 +38,7 @@ export const CookieConsentBanner: React.FC = () => {
       <div className="max-w-3xl mx-auto bg-slate-50/95 backdrop-blur-xl border border-slate-200 rounded-xl shadow-2xl shadow-slate-900/10 px-3 py-2.5 md:px-4 md:py-3 flex items-center gap-3">
         <p className="flex-1 min-w-0 text-[11px] md:text-xs text-slate-700 leading-snug">
           We use cookies to see how the site is used.{' '}
-          <a href="/privacy" className="text-orange-600 hover:underline font-medium whitespace-nowrap">
+          <a href="/privacy" className="text-blue-600 hover:underline font-medium whitespace-nowrap">
             Privacy Policy
           </a>
         </p>
@@ -54,7 +54,7 @@ export const CookieConsentBanner: React.FC = () => {
           id="cookie-accept-btn"
           type="button"
           onClick={accept}
-          className="shrink-0 px-3 py-1.5 text-[11px] md:text-xs font-bold text-white bg-orange-600 hover:bg-orange-500 rounded-lg transition-colors"
+          className="shrink-0 px-3 py-1.5 text-[11px] md:text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors"
         >
           Accept
         </button>

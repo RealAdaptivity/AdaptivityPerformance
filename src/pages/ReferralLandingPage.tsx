@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS } from '../services/serviceCatalog';
 import { navigateSite } from '../site/siteRoute';
 import { applyDocumentSeo, SITE_PHONE_DISPLAY } from '../site/seo';
 import { LOCAL_HUB } from '../site/localSeo';
@@ -56,7 +57,7 @@ export const ReferralLandingPage: React.FC<Props> = ({ onOpenBooking }) => {
   return (
     <main className="min-h-[70vh] bg-white text-slate-800">
       <div className="max-w-xl mx-auto px-4 py-16 space-y-6">
-        <p className="text-[11px] uppercase tracking-[0.2em] font-bold text-orange-600">
+        <p className="text-[11px] uppercase tracking-[0.2em] font-bold text-blue-600">
           Friend referral
         </p>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
@@ -65,7 +66,7 @@ export const ReferralLandingPage: React.FC<Props> = ({ onOpenBooking }) => {
         <p className="text-slate-600 text-sm leading-relaxed">
           Book a mobile visit and put this code in the appointment note, and you both earn <strong className="text-slate-900">$25 credit</strong>{' '}
           when your first job is done.
-          $100 diagnostic · labor + parts priced on site.
+          ${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit · labor + parts priced on site.
         </p>
         {valid === false && code && (
           <p className="text-xs text-amber-700">
@@ -76,7 +77,7 @@ export const ReferralLandingPage: React.FC<Props> = ({ onOpenBooking }) => {
           <button
             type="button"
             onClick={() => onOpenBooking({ referralCode: code || undefined, source: 'referral_landing' })}
-            className="px-5 py-3 rounded-xl bg-orange-500 text-white text-sm font-bold"
+            className="px-5 py-3 rounded-xl bg-blue-500 text-white text-sm font-bold"
           >
             Book with this code
           </button>

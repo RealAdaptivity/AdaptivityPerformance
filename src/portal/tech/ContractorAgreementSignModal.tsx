@@ -194,7 +194,7 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
                 onClick={() =>
                   openContractorAgreementPrintWindow({ agreementVersion: CONTRACTOR_AGREEMENT_VERSION })
                 }
-                className="inline-flex items-center gap-1 text-[10px] font-bold text-orange-400"
+                className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-400"
               >
                 <Printer className="w-3 h-3" />
                 Open printable copy
@@ -281,7 +281,7 @@ export const ContractorAgreementSignModal: React.FC<Props> = ({ open, onClose, o
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="text-[11px] font-semibold text-slate-300">Draw signature</label>
-                <button type="button" onClick={resetCanvas} className="text-[10px] text-orange-400 font-bold">
+                <button type="button" onClick={resetCanvas} className="text-[10px] text-blue-400 font-bold">
                   Clear
                 </button>
               </div>

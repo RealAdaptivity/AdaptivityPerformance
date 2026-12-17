@@ -2,7 +2,6 @@ import React from 'react';
 import { AboutUsSection } from '../components/AboutUsSection';
 import { ServicesSection } from '../components/ServicesSection';
 import { ContactSection } from '../components/ContactSection';
-import { MembershipSection } from '../components/MembershipSection';
 import { DiagnosticAssistant } from '../components/DiagnosticAssistant';
 import { PartnerNetworkSection } from '../components/PartnerNetworkSection';
 import { ServiceAreaChecker } from '../components/ServiceAreaChecker';
@@ -23,7 +22,6 @@ export type SharedActions = {
   onOpenBooking: () => void;
   onOpenRecruitment: () => void;
   onOpenPartnerApply: () => void;
-  onOpenMembership: (planId?: 'basic' | 'vip' | 'fleet') => void;
   onBookWithEstimate: (estimateDetails: unknown) => void;
   onSelectRecommendedService: (serviceName: string) => void;
   onBookService: (serviceId: string) => void;
@@ -56,8 +54,6 @@ export function renderMarketingPage(page: SitePage, actions: SharedActions): Rea
       );
     case 'contact':
       return reveal(<ContactSection onOpenBooking={actions.onOpenBooking} />);
-    case 'membership':
-      return reveal(<MembershipSection onOpenMembership={actions.onOpenMembership} />);
     case 'diagnostics':
       return reveal(
         <DiagnosticAssistant onSelectRecommendedService={actions.onSelectRecommendedService} />

@@ -41,7 +41,7 @@ export const NowCard: React.FC<{
     <div className="space-y-3.5 rounded-[20px] border border-brand/45 bg-[#12141c] p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <span className={`${chip} ${onSite ? 'bg-violet-500/20 text-violet-200' : 'bg-brand/15 text-orange-200'}`}>
+          <span className={`${chip} ${onSite ? 'bg-violet-500/20 text-violet-200' : 'bg-brand/15 text-blue-200'}`}>
             {onSite ? 'On site' : 'On the way'} · {whenLabel(job.preferredDate, job.preferredTimeWindow, todayISODate())}
           </span>
           <h3 className="mt-2 font-heading text-[22px] font-bold leading-tight">{primaryService(job)}</h3>
@@ -61,7 +61,7 @@ export const NowCard: React.FC<{
           href={directionsUrl(job.address)}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] bg-brand text-[15px] font-bold text-[#0b0c10]"
+          className="flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] bg-brand text-[15px] font-bold text-white"
         >
           <Navigation className="h-[18px] w-[18px]" aria-hidden="true" /> Navigate
         </a>
@@ -149,7 +149,7 @@ export const OpenJobCard: React.FC<{
         disabled={busy || !api.shift.onShift}
         onClick={() => void api.claim(job).then((ok) => ok && onClaimed(job))}
         className={`min-h-[48px] min-w-[84px] shrink-0 rounded-[14px] text-[15px] font-bold disabled:opacity-40 ${
-          mine ? 'bg-brand text-[#0b0c10]' : 'border border-white/[0.14] text-slate-100'
+          mine ? 'bg-brand text-white' : 'border border-white/[0.14] text-slate-100'
         }`}
       >
         {busy ? '…' : 'Claim'}
@@ -175,7 +175,7 @@ export const TodayScreen: React.FC<{
       <button
         type="button"
         onClick={onBook}
-        className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl border border-brand/45 bg-brand/10 text-[15px] font-bold text-orange-100 hover:bg-brand/15"
+        className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl border border-brand/45 bg-brand/10 text-[15px] font-bold text-blue-100 hover:bg-brand/15"
       >
         <CalendarPlus className="h-5 w-5" aria-hidden="true" /> Book an appointment
       </button>
@@ -236,7 +236,7 @@ export const TodayScreen: React.FC<{
                 type="button"
                 disabled={api.busyJobId === j.id}
                 onClick={() => void api.start(j).then((ok) => ok && onOpenJob(j.id))}
-                className="min-h-[48px] min-w-[84px] shrink-0 rounded-[14px] bg-brand text-[15px] font-bold text-[#0b0c10] disabled:opacity-40"
+                className="min-h-[48px] min-w-[84px] shrink-0 rounded-[14px] bg-brand text-[15px] font-bold text-white disabled:opacity-40"
               >
                 {api.busyJobId === j.id ? '…' : 'Start'}
               </button>

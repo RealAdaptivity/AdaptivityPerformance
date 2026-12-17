@@ -28,18 +28,18 @@ export const ServiceAreaChecker: React.FC<ServiceAreaCheckerProps> = ({ onBookMo
 
   /* Travel is one flat fee everywhere inside the radius, so every in-area ZIP
      gets the same answer. */
-  const travelFeeLabel = `$${TRAVEL_FEE_DOLLARS} flat travel`;
+  const travelFeeLabel = `$${TRAVEL_FEE_DOLLARS} flat service fee`;
 
   return (
     <section id="area" className="py-20 bg-slate-100 border-t border-slate-200 relative">
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-3xl mx-auto text-center space-y-3 mb-12">
-          <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-orange-600 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20">
+          <div className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">
             <Navigation className="w-3.5 h-3.5" />
             <span>Justin, TX · {SERVICE_RADIUS_MILES}-mile mobile radius</span>
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-slate-900">
-            Every driveway within <span className="text-orange-500">{SERVICE_RADIUS_MILES} miles of Justin</span>
+            Every driveway within <span className="text-blue-500">{SERVICE_RADIUS_MILES} miles of Justin</span>
           </h2>
           <p className="text-slate-600 text-sm sm:text-base">
             We dispatch from one hub in Justin and we stay inside a {SERVICE_RADIUS_MILES}-mile ring, because a van
@@ -50,18 +50,18 @@ export const ServiceAreaChecker: React.FC<ServiceAreaCheckerProps> = ({ onBookMo
 
         <div className="max-w-4xl mx-auto bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-2xl">
           <div className="mb-8">
-            <div className="p-4 rounded-2xl bg-white border border-orange-500/30 flex items-center justify-between gap-4">
+            <div className="p-4 rounded-2xl bg-white border border-blue-500/30 flex items-center justify-between gap-4">
               <div>
-                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-orange-500/20 text-orange-700">
+                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-blue-500/20 text-blue-700">
                   0 – {SERVICE_RADIUS_MILES} MILES
                 </span>
-                <div className="font-bold text-base text-slate-900 mt-1">One flat travel fee, whole radius</div>
+                <div className="font-bold text-base text-slate-900 mt-1">One flat service fee, whole radius</div>
                 <div className="text-xs text-slate-600">Justin, Northlake, Argyle, Roanoke, Denton, Haslet, Keller, Fort Worth, Grapevine, Southlake, Lewisville, Decatur, Azle and everywhere between</div>
               </div>
-              <span className="text-xl font-extrabold text-orange-600 font-heading shrink-0">${TRAVEL_FEE_DOLLARS}</span>
+              <span className="text-xl font-extrabold text-blue-600 font-heading shrink-0">${TRAVEL_FEE_DOLLARS}</span>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-slate-600">
-              {WEATHER_FEE_NOTE} Members pay no travel or weather fee.
+              {WEATHER_FEE_NOTE}
             </p>
           </div>
 
@@ -69,8 +69,8 @@ export const ServiceAreaChecker: React.FC<ServiceAreaCheckerProps> = ({ onBookMo
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2 text-center">
               Enter Your Zip Code
             </label>
-            <div className="flex items-center bg-white p-1.5 rounded-2xl border border-slate-200 focus-within:border-orange-500 transition-colors">
-              <MapPin className="w-5 h-5 text-orange-500 ml-3 flex-shrink-0" />
+            <div className="flex items-center bg-white p-1.5 rounded-2xl border border-slate-200 focus-within:border-blue-500 transition-colors">
+              <MapPin className="w-5 h-5 text-blue-500 ml-3 flex-shrink-0" />
               <input
                 type="text"
                 value={zipInput}
@@ -81,7 +81,7 @@ export const ServiceAreaChecker: React.FC<ServiceAreaCheckerProps> = ({ onBookMo
               />
               <button
                 type="submit"
-                className="px-6 py-2.5 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-sm rounded-xl transition-all shadow-md flex items-center space-x-1.5"
+                className="px-6 py-2.5 bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white font-bold text-sm rounded-xl transition-all shadow-md flex items-center space-x-1.5"
               >
                 <Search className="w-4 h-4" />
                 <span>Check</span>
@@ -103,7 +103,7 @@ export const ServiceAreaChecker: React.FC<ServiceAreaCheckerProps> = ({ onBookMo
                     setSearchResult(lookupServiceZip(zip));
                     setHasSearched(true);
                   }}
-                  className="text-[11px] font-bold px-2.5 py-1 rounded-full border border-slate-200 text-slate-600 hover:border-orange-500/40 hover:text-orange-700 transition-colors"
+                  className="text-[11px] font-bold px-2.5 py-1 rounded-full border border-slate-200 text-slate-600 hover:border-blue-500/40 hover:text-blue-700 transition-colors"
                 >
                   {zip}
                 </button>
@@ -122,7 +122,7 @@ export const ServiceAreaChecker: React.FC<ServiceAreaCheckerProps> = ({ onBookMo
                         {`Inside our ${SERVICE_RADIUS_MILES}-mile dispatch radius`}
                       </span>
                     </div>
-                    <span className="text-xs bg-orange-500/20 text-orange-600 px-3 py-1 rounded-full border border-orange-500/30 font-bold">
+                    <span className="text-xs bg-blue-500/20 text-blue-600 px-3 py-1 rounded-full border border-blue-500/30 font-bold">
                       {travelFeeLabel}
                     </span>
                   </div>
@@ -137,7 +137,7 @@ export const ServiceAreaChecker: React.FC<ServiceAreaCheckerProps> = ({ onBookMo
                     </div>
                     <div>
                       <div className="text-xs text-slate-600">Est. Mobile Van ETA</div>
-                      <div className="font-heading text-lg font-bold text-orange-600 flex items-center gap-1">
+                      <div className="font-heading text-lg font-bold text-blue-600 flex items-center gap-1">
                         <Clock className="w-4 h-4" /> {searchResult.responseTime}
                       </div>
                       <div className="text-xs text-emerald-700 mt-0.5 font-semibold flex items-center gap-1">
@@ -149,7 +149,7 @@ export const ServiceAreaChecker: React.FC<ServiceAreaCheckerProps> = ({ onBookMo
                   <button
                     type="button"
                     onClick={() => onBookMobile(searchResult.zip)}
-                    className="w-full py-3 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-sm rounded-xl shadow-lg transition-all"
+                    className="w-full py-3 bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 text-white font-bold text-sm rounded-xl shadow-lg transition-all"
                   >
                     Request Mobile Service in {searchResult.city}
                   </button>
@@ -164,7 +164,7 @@ export const ServiceAreaChecker: React.FC<ServiceAreaCheckerProps> = ({ onBookMo
                     Zip {zipInput} is more than {SERVICE_RADIUS_MILES} miles from Justin, so we can’t promise a tech
                     the same day. Call us — we’ll tell you honestly whether we can make the trip for your job.
                   </p>
-                  <a href={SITE_PHONE_TEL} className="inline-block text-xs font-bold text-orange-600 underline pt-1">
+                  <a href={SITE_PHONE_TEL} className="inline-block text-xs font-bold text-blue-600 underline pt-1">
                     Call {SITE_PHONE_DISPLAY} for a custom quote
                   </a>
                 </div>

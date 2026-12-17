@@ -48,7 +48,7 @@ const seg = (on: boolean) =>
     on ? 'bg-brand/20 text-white ring-1 ring-brand' : 'bg-[#0b0c10] text-slate-300 ring-1 ring-white/10'
   }`;
 const receiptInput =
-  'w-full min-h-[44px] rounded-lg border border-zinc-300 bg-white px-3 text-[15px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-orange-500/60';
+  'w-full min-h-[44px] rounded-lg border border-zinc-300 bg-white px-3 text-[15px] text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-blue-500/60';
 
 export const TechPayScreen: React.FC<{
   job: DispatchBooking;
@@ -337,7 +337,7 @@ export const TechPayScreen: React.FC<{
             <button
               type="button"
               onClick={() => setLines((cur) => [...cur, { title: '', labor: '', parts: '' }])}
-              className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-zinc-400 text-sm font-semibold text-orange-700"
+              className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-zinc-400 text-sm font-semibold text-blue-700"
             >
               <Plus className="h-4 w-4" aria-hidden="true" /> Add line
             </button>
@@ -558,7 +558,7 @@ export const TechPayScreen: React.FC<{
               type="button"
               onClick={() => void chargeInSquare()}
               disabled={saving}
-              className="flex min-h-[56px] w-full items-center justify-center rounded-full bg-brand px-4 font-heading text-base font-bold text-white hover:bg-orange-600 disabled:opacity-60"
+              className="flex min-h-[56px] w-full items-center justify-center rounded-full bg-brand px-4 font-heading text-base font-bold text-white hover:bg-blue-600 disabled:opacity-60"
             >
               {saving ? 'Opening Square…' : `Charge card in Square · ${formatCents(closeOut.totalCents)}`}
             </button>
@@ -714,7 +714,7 @@ export const ReceiptSender: React.FC<{ job: DispatchBooking; onDone: () => void 
           type="button"
           onClick={() => void send()}
           disabled={sending || (!byText && !byEmail)}
-          className="min-h-[52px] flex-1 rounded-2xl bg-brand font-heading text-base font-bold text-[#0b0c10] disabled:opacity-50"
+          className="min-h-[52px] flex-1 rounded-2xl bg-brand font-heading text-base font-bold text-white disabled:opacity-50"
         >
           {sending ? 'Sending…' : result ? 'Send again' : 'Send receipt'}
         </button>

@@ -180,7 +180,7 @@ export const CustomerTrackTab: React.FC = () => {
           const ref = reference.trim();
           if (ref) setTrackedRef(ref);
         }}
-        className="w-full py-3 bg-orange-500 rounded-xl text-xs font-bold text-white"
+        className="w-full py-3 bg-blue-500 rounded-xl text-xs font-bold text-white"
       >
         Track status
       </button>
@@ -189,12 +189,12 @@ export const CustomerTrackTab: React.FC = () => {
       {actionMsg && <p className="text-xs text-emerald-400">{actionMsg}</p>}
       {booking && (
         <div className="bg-[#12141c] border border-white/10 rounded-2xl p-4 space-y-3 text-sm">
-          <p className="font-mono text-orange-400 font-bold">{booking.referenceCode}</p>
+          <p className="font-mono text-blue-400 font-bold">{booking.referenceCode}</p>
           <p className="text-white font-semibold">{STATUS_LABEL[booking.status] ?? booking.status}</p>
           <p className="text-xs text-slate-400">{booking.vehicle}</p>
           <p className="text-xs text-slate-500">{booking.customerAddress}</p>
           {formatPreferredSchedule(booking.preferredDate, booking.preferredTimeWindow) && (
-            <p className="text-xs text-orange-300 font-semibold">
+            <p className="text-xs text-blue-300 font-semibold">
               Scheduled: {formatPreferredSchedule(booking.preferredDate, booking.preferredTimeWindow)}
             </p>
           )}
@@ -310,7 +310,7 @@ export const CustomerTrackTab: React.FC = () => {
           )}
 
           {canReschedule && (
-            <div className="rounded-xl border border-orange-500/30 bg-orange-500/5 p-3 space-y-2">
+            <div className="rounded-xl border border-blue-500/30 bg-blue-500/5 p-3 space-y-2">
               {!showReschedule ? (
                 <button
                   type="button"
@@ -322,7 +322,7 @@ export const CustomerTrackTab: React.FC = () => {
                     );
                     setShowReschedule(true);
                   }}
-                  className="w-full py-2.5 text-xs font-bold text-orange-300 border border-orange-500/40 rounded-xl disabled:opacity-50"
+                  className="w-full py-2.5 text-xs font-bold text-blue-300 border border-blue-500/40 rounded-xl disabled:opacity-50"
                 >
                   Reschedule appointment
                 </button>
@@ -356,7 +356,7 @@ export const CustomerTrackTab: React.FC = () => {
                       type="button"
                       disabled={busy}
                       onClick={() => void handleReschedule()}
-                      className="flex-1 py-2 text-xs font-bold bg-orange-500 text-white rounded-lg disabled:opacity-50"
+                      className="flex-1 py-2 text-xs font-bold bg-blue-500 text-white rounded-lg disabled:opacity-50"
                     >
                       Save new slot
                     </button>
@@ -391,7 +391,7 @@ export const CustomerTrackTab: React.FC = () => {
             <div className="space-y-2">
               <p className="text-[11px] font-bold text-slate-300 uppercase">Job photos</p>
               {canAddBeforePhoto && (
-                <label className="block w-full text-center py-2.5 rounded-xl border border-orange-500/40 text-orange-300 text-xs font-bold cursor-pointer disabled:opacity-50">
+                <label className="block w-full text-center py-2.5 rounded-xl border border-blue-500/40 text-blue-300 text-xs font-bold cursor-pointer disabled:opacity-50">
                   {busy ? 'Uploading…' : 'Add photo for tech'}
                   <input
                     type="file"
@@ -427,7 +427,7 @@ export const CustomerTrackTab: React.FC = () => {
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(booking.customerAddress)}`}
               target="_blank"
               rel="noreferrer"
-              className="text-xs text-orange-400 underline"
+              className="text-xs text-blue-400 underline"
             >
               Service address maps
             </a>
@@ -436,7 +436,7 @@ export const CustomerTrackTab: React.FC = () => {
                 href={`https://www.google.com/maps/search/?api=1&query=${booking.dispatchLat},${booking.dispatchLng}`}
                 target="_blank"
                 rel="noreferrer"
-                className="text-xs text-orange-400 underline"
+                className="text-xs text-blue-400 underline"
               >
                 Technician location
               </a>

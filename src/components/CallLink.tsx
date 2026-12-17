@@ -8,9 +8,9 @@ export const CallLink: React.FC<{ source: string; className?: string }> = ({ sou
   <a
     href={SITE_PHONE_TEL}
     onClick={() => trackEvent(CONVERSION_EVENTS.callClicked, { source })}
-    className={`inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-bold hover:border-orange-400 hover:text-orange-700 transition-colors ${className}`}
+    className={`inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-slate-300 bg-white text-slate-900 text-sm font-bold hover:border-blue-400 hover:text-blue-700 transition-colors ${className}`}
   >
-    <Phone className="w-4 h-4 text-orange-600" aria-hidden="true" />
+    <Phone className="w-4 h-4 text-blue-600" aria-hidden="true" />
     Or call {SITE_PHONE_DISPLAY}
   </a>
 );

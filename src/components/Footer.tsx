@@ -1,11 +1,12 @@
 import React from 'react';
+import { DIAGNOSTIC_VISIT_TOTAL_DOLLARS, TRAVEL_FEE_DOLLARS, AFTER_HOURS_FEE_DOLLARS } from '../services/serviceCatalog';
 import { LOCAL_HUB } from '../site/localSeo';
 import { Phone, MapPin, ShieldCheck, Mail, Smartphone, Star } from 'lucide-react';
 import { StoreBadgeLinks } from './StoreBadgeLinks';
 import { SiteLink } from '../site/SiteLink';
 import { BUSINESS_EMAIL, LEGAL_ENTITY_ADDRESS, LEGAL_ENTITY_NAME } from '../content/businessIdentity';
 import { CUSTOMER_APP_LIVE } from '../config/customerAppLinks';
-import { BUSINESS_HOURS, CITY_LANDINGS, GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL, SOCIAL_PROFILES, cityPath } from '../site/seo';
+import { BUSINESS_HOURS, CITY_LANDINGS, GOOGLE_RATING, GOOGLE_REVIEW_URL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL, SOCIAL_PROFILES, cityPath, AFTER_HOURS_EXTENSION, AFTER_HOURS_TEL } from '../site/seo';
 
 interface FooterProps {
   onOpenBooking: () => void;
@@ -31,23 +32,23 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
               className="w-8 h-8 rounded-lg object-cover bg-white"
             />
             <span className="font-heading font-extrabold text-lg text-slate-900">
-              ADAPTIVITY <span className="text-orange-500">PERFORMANCE</span>
+              ADAPTIVITY <span className="text-blue-500">PERFORMANCE</span>
             </span>
           </div>
 
           <p className="text-slate-600 leading-relaxed">
-            Mobile performance tuning and auto repair from Justin, TX. ASE-certified technicians come to your driveway or workplace anywhere within {LOCAL_HUB.radiusMiles} miles — a $100 diagnostic, a price you approve before any work, and a 12-month / 12,000-mile warranty.
+            Mobile performance tuning and auto repair from Justin, TX. ASE-certified technicians come to your driveway or workplace anywhere within {LOCAL_HUB.radiusMiles} miles — a ${DIAGNOSTIC_VISIT_TOTAL_DOLLARS} diagnostic visit (includes the ${TRAVEL_FEE_DOLLARS} service fee), a price you approve before any work, and a 12-month / 12,000-mile warranty.
           </p>
 
           <div className="flex items-center space-x-3 text-slate-900 font-semibold pt-1">
-            <ShieldCheck className="w-4 h-4 text-orange-600" />
+            <ShieldCheck className="w-4 h-4 text-blue-600" />
             <span>ASE-certified technicians</span>
           </div>
           <a
             href={GOOGLE_REVIEW_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-3 text-slate-900 font-semibold hover:text-orange-700"
+            className="flex items-center space-x-3 text-slate-900 font-semibold hover:text-blue-700"
           >
             <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
             <span>{GOOGLE_RATING} on Google</span>
@@ -56,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           {CUSTOMER_APP_LIVE && (
             <div className="pt-4 space-y-3">
               <div className="flex items-center gap-2 text-slate-900 font-bold text-xs uppercase tracking-wider">
-                <Smartphone className="w-4 h-4 text-orange-600" />
+                <Smartphone className="w-4 h-4 text-blue-600" />
                 <span>Customer Mobile App</span>
               </div>
               <p className="text-slate-500 text-[11px] leading-relaxed">
@@ -71,18 +72,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
         <div className="space-y-3">
           <h4 className="font-heading text-sm font-bold text-slate-900 uppercase tracking-wider">For customers</h4>
           <ul className="space-y-2">
-            <li><button type="button" onClick={onOpenBooking} className="hover:text-orange-600 transition-colors">Book online</button></li>
-            <li><SiteLink to="services" className="hover:text-orange-600 transition-colors">Services &amp; prices</SiteLink></li>
-            <li><SiteLink to="coverage" className="hover:text-orange-600 transition-colors">Service area — {LOCAL_HUB.radiusMiles} miles from Justin</SiteLink></li>
-            <li><SiteLink to="faq" className="hover:text-orange-600 transition-colors">FAQ</SiteLink></li>
-            <li><SiteLink to="about" className="hover:text-orange-600 transition-colors">About us</SiteLink></li>
-            <li><SiteLink to="contact" className="hover:text-orange-600 transition-colors">Contact</SiteLink></li>
+            <li><button type="button" onClick={onOpenBooking} className="hover:text-blue-600 transition-colors">Book online</button></li>
+            <li><SiteLink to="services" className="hover:text-blue-600 transition-colors">Services &amp; prices</SiteLink></li>
+            <li><SiteLink to="coverage" className="hover:text-blue-600 transition-colors">Service area — {LOCAL_HUB.radiusMiles} miles from Justin</SiteLink></li>
+            <li><SiteLink to="faq" className="hover:text-blue-600 transition-colors">FAQ</SiteLink></li>
+            <li><SiteLink to="about" className="hover:text-blue-600 transition-colors">About us</SiteLink></li>
+            <li><SiteLink to="contact" className="hover:text-blue-600 transition-colors">Contact</SiteLink></li>
           </ul>
           <h4 className="font-heading text-sm font-bold text-slate-900 uppercase tracking-wider pt-4">Work with us</h4>
           <ul className="space-y-2">
-            <li><SiteLink to="join" className="hover:text-orange-600 transition-colors">Join as a technician</SiteLink></li>
-            <li><SiteLink to="careers" className="hover:text-orange-600 transition-colors">Careers</SiteLink></li>
-            <li><SiteLink to="partners" className="hover:text-orange-600 transition-colors">Partner with us</SiteLink></li>
+            <li><SiteLink to="join" className="hover:text-blue-600 transition-colors">Join as a technician</SiteLink></li>
+            <li><SiteLink to="careers" className="hover:text-blue-600 transition-colors">Careers</SiteLink></li>
+            <li><SiteLink to="partners" className="hover:text-blue-600 transition-colors">Partner with us</SiteLink></li>
           </ul>
         </div>
 
@@ -96,6 +97,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             </div>
             <p className="text-[11px] text-slate-500 pt-1">
               Mobile dispatch every day, {BUSINESS_HOURS.label}, anywhere inside our {LOCAL_HUB.radiusMiles}-mile radius.
+            </p>
+            <p className="text-[11px] text-slate-600 pt-1">
+              <strong className="text-slate-900">Emergency after hours?</strong> Call{' '}
+              <a href={AFTER_HOURS_TEL} className="font-bold text-blue-600 hover:underline">
+                {SITE_PHONE_DISPLAY}, press {AFTER_HOURS_EXTENSION}
+              </a>
+              . ${AFTER_HOURS_FEE_DOLLARS} after-hours fee on top of the ${TRAVEL_FEE_DOLLARS} service fee.
             </p>
           </div>
 
@@ -112,7 +120,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                     window.dispatchEvent(new PopStateEvent('popstate'));
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="hover:text-orange-600 transition-colors"
+                  className="hover:text-blue-600 transition-colors"
                 >
                   {city.city}
                 </a>
@@ -126,7 +134,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           <h4 className="font-heading text-sm font-bold text-slate-900 uppercase tracking-wider">Contact</h4>
           <div className="space-y-2 text-slate-700">
             <div className="flex items-start space-x-2">
-              <MapPin className="w-4 h-4 text-orange-600 flex-shrink-0 mt-0.5" />
+              <MapPin className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
               <div>
                 <strong className="text-slate-900">Mobile only — we come to you</strong>
                 <p className="text-[11px] text-slate-500">
@@ -136,13 +144,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
             </div>
 
             <div className="flex items-center space-x-2 pt-2">
-              <Phone className="w-4 h-4 text-orange-600 flex-shrink-0" />
-              <a href={SITE_PHONE_TEL} className="font-bold text-slate-900 hover:text-orange-600">{SITE_PHONE_DISPLAY}</a>
+              <Phone className="w-4 h-4 text-blue-600 flex-shrink-0" />
+              <a href={SITE_PHONE_TEL} className="font-bold text-slate-900 hover:text-blue-600">{SITE_PHONE_DISPLAY}</a>
             </div>
 
             <div className="flex items-center space-x-2">
-              <Mail className="w-4 h-4 text-orange-600 flex-shrink-0" />
-              <a href={`mailto:${BUSINESS_EMAIL}`} className="hover:text-orange-600">{BUSINESS_EMAIL}</a>
+              <Mail className="w-4 h-4 text-blue-600 flex-shrink-0" />
+              <a href={`mailto:${BUSINESS_EMAIL}`} className="hover:text-blue-600">{BUSINESS_EMAIL}</a>
             </div>
 
             {/* Real crawlable links to the same profiles the business schema
@@ -155,7 +163,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer me"
-                  className="hover:text-orange-600 transition-colors font-semibold"
+                  className="hover:text-blue-600 transition-colors font-semibold"
                 >
                   {label}
                 </a>
@@ -164,7 +172,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 href={GOOGLE_REVIEW_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-orange-600 transition-colors font-semibold"
+                className="hover:text-blue-600 transition-colors font-semibold"
               >
                 Review us on Google
               </a>
@@ -182,10 +190,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
           </span>
         </div>
         <div className="flex items-center space-x-4">
-          <SiteLink to="terms" className="hover:text-orange-600 transition-colors">Terms of Service</SiteLink>
-          <SiteLink to="privacy" className="hover:text-orange-600 transition-colors">Privacy Policy</SiteLink>
-          <SiteLink to="refunds" className="hover:text-orange-600 transition-colors">Refund Policy</SiteLink>
-          <SiteLink to="about" hash="warranty" className="hover:text-orange-600 transition-colors">12-Month Warranty</SiteLink>
+          <SiteLink to="terms" className="hover:text-blue-600 transition-colors">Terms of Service</SiteLink>
+          <SiteLink to="privacy" className="hover:text-blue-600 transition-colors">Privacy Policy</SiteLink>
+          <SiteLink to="refunds" className="hover:text-blue-600 transition-colors">Refund Policy</SiteLink>
+          <SiteLink to="about" hash="warranty" className="hover:text-blue-600 transition-colors">12-Month Warranty</SiteLink>
         </div>
       </div>
     </footer>

@@ -13,7 +13,7 @@ export type BookingConfirmationInput = {
   services: string[];
   quotedDollars: number;
   quoteMode: 'diagnostic' | 'direct';
-  /** Flat travel fee on a mobile visit; 0 or absent for a shop drop-off. */
+  /** Flat service fee on a mobile visit; 0 or absent for a shop drop-off. */
   travelDollars?: number;
   vehicleDescription?: string | null;
   /** 'YYYY-MM-DD', as stored in bookings.preferred_date. */
@@ -156,8 +156,8 @@ export function buildBookingConfirmationEmail(input: BookingConfirmationEmailInp
 <table role="presentation" style="width:100%;border-collapse:collapse;margin-top:16px;border-top:1px solid #e4e4e7">${rows.map(row).join('')}</table>
 <h2 style="font-size:15px;margin:20px 0 8px">What happens next</h2>
 <ol style="margin:0;padding-left:20px;font-size:14px;line-height:1.6">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
-<p style="margin:20px 0 0"><a href="tel:${esc(tel)}" style="display:inline-block;background:#ea580c;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">Call ${esc(input.businessPhone)}</a></p>
-<p style="font-size:13px;color:#52525b;margin:16px 0 0">Need to change something? Call us or reply to this email. To check on your booking, open <a href="${esc(site)}" style="color:#c2410c">${esc(siteLabel)}</a>, tap <strong>Track Dispatch</strong> in the menu and enter ${esc(input.referenceCode)}.</p>
+<p style="margin:20px 0 0"><a href="tel:${esc(tel)}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">Call ${esc(input.businessPhone)}</a></p>
+<p style="font-size:13px;color:#52525b;margin:16px 0 0">Need to change something? Call us or reply to this email. To check on your booking, open <a href="${esc(site)}" style="color:#1d4ed8">${esc(siteLabel)}</a>, tap <strong>Track Dispatch</strong> in the menu and enter ${esc(input.referenceCode)}.</p>
 </div>
 <p style="font-size:12px;color:#71717a;text-align:center;margin-top:16px">${esc(input.businessFooter)}</p>
 </div></body></html>`;

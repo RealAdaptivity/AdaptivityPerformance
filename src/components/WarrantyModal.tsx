@@ -12,7 +12,7 @@ export const WarrantyModal: React.FC<WarrantyModalProps> = ({ isOpen, onClose, o
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-      <div className="relative w-full max-w-xl bg-slate-50 border border-orange-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-xl bg-slate-50 border border-blue-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl overflow-hidden">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -23,7 +23,7 @@ export const WarrantyModal: React.FC<WarrantyModalProps> = ({ isOpen, onClose, o
 
         {/* Header Icon & Gold Certificate Seal */}
         <div className="flex flex-col items-center text-center space-y-3 mb-6">
-          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-amber-600 p-1 shadow-2xl shadow-amber-500/30 animate-pulse">
+          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-sky-400 via-blue-500 to-blue-700 p-1 shadow-2xl shadow-amber-500/30 animate-pulse">
             <div className="w-full h-full rounded-full bg-slate-100 flex flex-col items-center justify-center text-amber-700 border border-amber-400/40">
               <Award className="w-8 h-8 text-amber-700" />
               <span className="text-[8px] font-black uppercase tracking-widest text-amber-700 mt-0.5">ASE Certified</span>
@@ -82,7 +82,7 @@ export const WarrantyModal: React.FC<WarrantyModalProps> = ({ isOpen, onClose, o
               onClose();
               onOpenBooking();
             }}
-            className="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 text-white font-bold text-xs sm:text-sm shadow-lg shadow-orange-500/25 hover:scale-105 active:scale-95 transition-all text-center"
+            className="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-500 to-blue-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-blue-500/25 hover:scale-105 active:scale-95 transition-all text-center"
           >
             Book a Repair
           </button>
