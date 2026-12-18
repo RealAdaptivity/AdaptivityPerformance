@@ -1,7 +1,7 @@
 import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
 import { createClient } from 'jsr:@supabase/supabase-js@2';
-import { handleCors, jsonResponse } from './_shared/http.ts';
-import { sendTwilioSms } from './_shared/twilioSms.ts';
+import { handleCors, jsonResponse } from '../_shared/http.ts';
+import { sendTwilioSms } from '../_shared/twilioSms.ts';
 
 Deno.serve(async (req) => {
   const cors = handleCors(req);
