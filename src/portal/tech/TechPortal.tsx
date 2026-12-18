@@ -5,10 +5,8 @@ import { TechSettingsTab } from './TechSettingsTab';
 import { ContractorAgreementGate } from './ContractorAgreementGate';
 import { VehicleInsuranceDisclosureGate } from './VehicleInsuranceDisclosureGate';
 import { BrandLogo } from '../../components/BrandLogo';
-import { BookingModal } from '../../components/BookingModal';
 import { supabase } from '../../services/supabaseClient';
 import { openOnTheWaySms } from '../../services/onTheWaySms';
-import { shiftElapsedLabel } from '../../services/techShifts';
 import { myDoneJobs, openJobs } from '../../services/techBoard';
 import { computeCloseOut } from '../../services/closeOut';
 import { recordJobPayment } from '../../services/jobPayments';
@@ -44,7 +42,6 @@ export const TechPortal: React.FC<TechPortalProps> = ({
   const [agreementSignedAt, setAgreementSignedAt] = useState(0);
   const [payments, setPayments] = useState<Record<string, PaymentSummary>>({});
   /** Set while the tech is booking a visit; a fresh key gives a blank form each time. */
-  const [bookingKey, setBookingKey] = useState<number | null>(null);
   // Back from Square Point of Sale with a card payment (or a cancel).
   const [squareReturn, setSquareReturn] = useState<SquareReturn | null>(() => {
     const r = readSquareReturn(window.location.search);
@@ -172,7 +169,6 @@ export const TechPortal: React.FC<TechPortalProps> = ({
         onOpenJob={(id) => setView({ kind: 'job', id })}
         onTextOnTheWay={textOnTheWay}
         onSeeOpen={() => goTab('open')}
-        onBook={() => setBookingKey(Date.now())}
       />
     );
   }
@@ -211,20 +207,6 @@ export const TechPortal: React.FC<TechPortalProps> = ({
                 </p>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => void api.toggleShift()}
-              disabled={api.shiftBusy}
-              aria-label={api.shift.onShift ? 'On shift. Tap to clock out.' : 'Off shift. Tap to clock in.'}
-              className={`flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border px-3 text-[13px] font-semibold disabled:opacity-60 ${
-                api.shift.onShift
-                  ? 'border-emerald-400/40 bg-emerald-400/15 text-emerald-300'
-                  : 'border-white/20 bg-white/10 text-white'
-              }`}
-            >
-              <span className={`h-2 w-2 rounded-full ${api.shift.onShift ? 'bg-emerald-400' : 'bg-slate-400'}`} />
-              {api.shiftBusy ? 'Saving…' : api.shift.onShift ? `On shift · ${shiftElapsedLabel(api.shift.since)}` : 'Clock in'}
-            </button>
           </div>
         </header>
       )}
@@ -256,16 +238,6 @@ export const TechPortal: React.FC<TechPortalProps> = ({
           <TechSettingsTab key={agreementSignedAt} onSignOut={onSignOut} />
         </div>
       </main>
-
-      {bookingKey !== null && (
-        <BookingModal
-          key={bookingKey}
-          isOpen
-          techBooking
-          onClose={() => setBookingKey(null)}
-          onBookingSubmitted={() => void api.load()}
-        />
-      )}
 
       {!inFlow && (
         <nav aria-label="Tech portal" className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)]">

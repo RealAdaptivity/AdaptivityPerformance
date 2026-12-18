@@ -80,33 +80,6 @@ export async function fetchDispatchBookings(): Promise<DispatchBooking[]> {
   return (data || []).map(mapRow);
 }
 
-export type TechJobCapacity = 'multi' | 'standalone';
-
-export async function fetchMyJobCapacity(): Promise<TechJobCapacity> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return 'multi';
-  const { data } = await supabase
-    .from('mechanic_details')
-    .select('job_capacity')
-    .eq('profile_id', user.id)
-    .maybeSingle();
-  return data?.job_capacity === 'standalone' ? 'standalone' : 'multi';
-}
-
-export async function updateMyJobCapacity(capacity: TechJobCapacity) {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error('Not signed in');
-  const { data, error } = await supabase.rpc('set_my_job_capacity', {
-    p_capacity: capacity,
-  });
-  if (error) throw new Error(error.message || 'Could not save work style');
-  return (data as string) === 'standalone' ? 'standalone' : 'multi';
-}
-
 export async function claimBookingRow(referenceCode: string, mechanicId: string) {
   const cleanRef = referenceCode.trim();
 
@@ -175,7 +148,6 @@ export function subscribeDispatchBookings(onChange: () => void) {
     .subscribe();
 }
 
-
 export async function ensureTechProfile(vanNumber?: string, specialties?: string[]) {
   const payload: Record<string, unknown> = {
     p_van_number: vanNumber?.trim() || 'Mobile Unit',
@@ -189,33 +161,6 @@ export async function ensureTechProfile(vanNumber?: string, specialties?: string
   }
 }
 
-export async function fetchMyTechSpecialties(): Promise<string[]> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return ['mechanical'];
-  const { data } = await supabase
-    .from('mechanic_details')
-    .select('specialties')
-    .eq('profile_id', user.id)
-    .maybeSingle();
-  const list = Array.isArray(data?.specialties) ? (data!.specialties as string[]) : [];
-  return list.length ? list : ['mechanical'];
-}
-
-export async function updateMyTechSpecialties(specialties: string[]) {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error('Not signed in');
-  await ensureTechProfile(undefined, specialties);
-}
-
-/**
- * Express Dashboard login (bank / debit). Requires a Live Express account.
- * If none exists yet (common after test→Live cutover), starts onboarding instead
- * and returns `onboardingUrl` so the UI can open that.
- */
 export type TechW9Status = {
   completed: boolean;
   completedAt: string | null;

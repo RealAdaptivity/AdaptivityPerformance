@@ -124,17 +124,15 @@ test('an unparseable date sorts as 0 instead of poisoning the comparator', () =>
   assert.deepEqual(groups[0].jobs.map((j) => j.id), ['a', 'b']);
 });
 
-const CLOCKED_IN = { id: 't1', name: 'Devon', onShiftSince: '2026-09-29T13:00:00.000Z' };
-const CLOCKED_OUT = { id: 't2', name: 'Marcus', onShiftSince: null };
+const DEVON = { id: 't1', name: 'Devon' };
+const MARCUS = { id: 't2', name: 'Marcus' };
 
-test('a tech with no live job is free when clocked in, off shift when not', () => {
-  assert.equal(techBoardState(CLOCKED_IN, []).kind, 'free');
-  assert.equal(techBoardState(CLOCKED_OUT, []).kind, 'off_shift');
+test('a tech with no live job is free', () => {
+  assert.equal(techBoardState(DEVON, []).kind, 'free');
 });
 
-test('a live job outranks the shift clock', () => {
-  // Clocked out but standing on a driveway: the job is the truth.
-  const state = techBoardState(CLOCKED_OUT, [
+test('a tech with a live job is on a job', () => {
+  const state = techBoardState(MARCUS, [
     job({ id: 'j1', status: 'ON_SITE', claimedBy: { id: 't2', name: 'Marcus' } }),
   ]);
   assert.equal(state.kind, 'on_job');
@@ -142,7 +140,7 @@ test('a live job outranks the shift clock', () => {
 });
 
 test('on site beats en route when a tech somehow holds both', () => {
-  const state = techBoardState(CLOCKED_IN, [
+  const state = techBoardState(DEVON, [
     job({ id: 'enroute', status: 'EN_ROUTE', claimedBy: { id: 't1', name: 'Devon' } }),
     job({ id: 'onsite', status: 'ON_SITE', claimedBy: { id: 't1', name: 'Devon' } }),
   ]);
@@ -151,7 +149,7 @@ test('on site beats en route when a tech somehow holds both', () => {
 });
 
 test('finished and cancelled jobs do not keep a tech looking busy', () => {
-  const state = techBoardState(CLOCKED_IN, [
+  const state = techBoardState(DEVON, [
     job({ id: 'a', status: 'COMPLETED', claimedBy: { id: 't1', name: 'Devon' } }),
     job({ id: 'b', status: 'CANCELED', claimedBy: { id: 't1', name: 'Devon' } }),
   ]);
@@ -161,7 +159,7 @@ test('finished and cancelled jobs do not keep a tech looking busy', () => {
 });
 
 test("another tech's jobs never count toward this one", () => {
-  const state = techBoardState(CLOCKED_IN, [
+  const state = techBoardState(DEVON, [
     job({ id: 'theirs', status: 'ON_SITE', claimedBy: { id: 'someone-else', name: 'Chris' } }),
     job({ id: 'unclaimed', status: 'UNASSIGNED' }),
   ]);
@@ -170,9 +168,9 @@ test("another tech's jobs never count toward this one", () => {
 });
 
 test('techBoardStates keeps the order it was given', () => {
-  const states = techBoardStates([CLOCKED_IN, CLOCKED_OUT], []);
+  const states = techBoardStates([DEVON, MARCUS], []);
   assert.deepEqual(states.map((s) => s.tech.id), ['t1', 't2']);
-  assert.deepEqual(states.map((s) => s.kind), ['free', 'off_shift']);
+  assert.deepEqual(states.map((s) => s.kind), ['free', 'free']);
 });
 
 test('the phone falls back when its chosen column stops existing', () => {

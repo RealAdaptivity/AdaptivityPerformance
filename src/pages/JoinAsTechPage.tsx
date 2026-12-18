@@ -8,11 +8,9 @@ import {
   CheckCircle2,
   ClipboardList,
   DollarSign,
-  Layers,
   MapPin,
   ShieldCheck,
   Truck,
-  User,
   UserPlus,
   Wrench,
 } from 'lucide-react';
@@ -102,7 +100,6 @@ const APPLY_NEEDS = [
   'Tool inventory checklist for your trade',
   'ASE certs (if any)',
   'Pay preference: 70/30 revenue share (flat hourly coming soon)',
-  'Work style: Multi-job or Standalone (changeable later in Settings)',
   'W-9 tax ID (given to dispatch before first job)',
 ];
 
@@ -272,36 +269,13 @@ export const JoinAsTechPage: React.FC<Props> = ({ onOpenRecruitment, onOpenPartn
         </div>
       </section>
 
-      {/* Work style + pay */}
+      {/* Pay */}
       <section className="py-16 border-b border-slate-200 bg-slate-100">
         <div className="container mx-auto px-4 max-w-5xl space-y-8">
           <div className="text-center space-y-2">
             <h2 className="font-heading text-2xl sm:text-3xl font-black text-slate-900">
-              How you work & how you get paid
+              How you get paid
             </h2>
-            <p className="text-sm text-slate-600 max-w-2xl mx-auto">
-              Choose multi-job or standalone when you apply — switch anytime later in Settings.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <article className="rounded-2xl border border-emerald-500/30 bg-emerald-50 p-5 sm:p-6 space-y-2 text-left">
-              <div className="flex items-center gap-2 text-emerald-700 font-bold">
-                <Layers className="w-5 h-5" />
-                Multi-job
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">
-                Claim several active dispatches. Best if you want volume and can juggle routing across the radius.
-              </p>
-            </article>
-            <article className="rounded-2xl border border-sky-500/30 bg-sky-50 p-5 sm:p-6 space-y-2 text-left">
-              <div className="flex items-center gap-2 text-sky-700 font-bold">
-                <User className="w-5 h-5" />
-                Standalone (single)
-              </div>
-              <p className="text-sm text-slate-700 leading-relaxed">
-                One active job at a time. Finish or release before claiming the next — change this anytime.
-              </p>
-            </article>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-2">
@@ -337,7 +311,7 @@ export const JoinAsTechPage: React.FC<Props> = ({ onOpenRecruitment, onOpenPartn
         <div className="container mx-auto px-4 max-w-5xl space-y-6 text-center">
           <h2 className="font-heading text-2xl sm:text-3xl font-black text-slate-900">Trades we hire</h2>
           <p className="text-sm text-slate-600 max-w-2xl mx-auto">
-            If it involves cars, we want you. Jobs are matched to the specialties you save in Settings.
+            If it involves cars, we want you. Tell us your trades when you apply.
           </p>
           <div className="flex flex-wrap justify-center gap-2">
             {TRADES.map((t) => (

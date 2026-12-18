@@ -2,8 +2,7 @@
  *
  *  Booking for yourself puts the job on your own list, so it takes the same
  *  paperwork a claim does (see claim_booking_for_current_tech): a W-9 on file
- *  and the current contractor agreement signed. It does not need an open
- *  shift, because the visit is usually for a later day.
+ *  and the current contractor agreement signed.
  *
  *  No imports, so tests/techBooking.test.ts can load it with node.
  */

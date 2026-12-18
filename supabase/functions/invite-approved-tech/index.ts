@@ -173,7 +173,7 @@ Deno.serve(async (req) => {
         van_number: 'Mobile Unit',
         role_title: roleTitle,
         specialties,
-        job_capacity: app.job_capacity === 'standalone' ? 'standalone' : 'multi',
+        job_capacity: 'multi',
       },
       { onConflict: 'profile_id' }
     );
