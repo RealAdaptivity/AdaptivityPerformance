@@ -3,10 +3,7 @@
  *  Kept free of imports so it can be unit-tested without Deno, a database or
  *  Twilio. create-booking-request does the reading and sending.
  *
- *  The text goes to every active tech whose specialties can take the job,
- *  not only the ones clocked in: most bookings are for a later day, and a
- *  tech who is off shift today still wants to see Thursday's job. Claiming it
- *  still requires being on shift (claim_booking_for_current_tech enforces that).
+ *  The text goes to every active tech.
  *
  *  It deliberately leaves out the customer's name, phone and street address.
  *  Those are in the portal once someone claims the job, and a text can sit on
@@ -46,16 +43,10 @@ export type AlertCandidate = {
   terminatedAt: string | null;
 };
 
-/** Active techs who hold every specialty the job needs. A tech with no
- *  specialties recorded counts as mechanical, as the portal does. */
-export function eligibleTechs(candidates: AlertCandidate[], serviceKinds: string[]): AlertCandidate[] {
-  const needed = new Set((serviceKinds.length ? serviceKinds : ['diagnostic']).map(specialtyForKind));
-  return candidates.filter((t) => {
-    if (t.terminatedAt) return false;
-    const has = new Set(t.specialties && t.specialties.length ? t.specialties : ['mechanical']);
-    for (const s of needed) if (!has.has(s)) return false;
-    return true;
-  });
+/** Every active tech. Jobs are no longer matched to trade specialties: any
+ *  tech can see and claim any job, so every one of them hears about it. */
+export function eligibleTechs(candidates: AlertCandidate[], _serviceKinds: string[] = []): AlertCandidate[] {
+  return candidates.filter((t) => !t.terminatedAt);
 }
 
 /** The eligible techs to text: those with a usable phone, each number once. */

@@ -28,13 +28,9 @@ test('a mechanical job texts every active tech with a phone, once per number', (
   assert.deepEqual(techsToAlert(techs, ['brakes']).map((t) => t.id), ['a', 'b', 'c']);
 });
 
-test('a tire job only reaches techs who do tires', () => {
-  assert.deepEqual(techsToAlert(techs, ['tires']).map((t) => t.id), ['b']);
-});
-
-test('a job needing two specialties needs a tech with both', () => {
-  assert.deepEqual(techsToAlert(techs, ['brakes', 'tires']).map((t) => t.id), ['b']);
-  assert.deepEqual(techsToAlert(techs, ['tires', 'car_audio']), []);
+test('specialties no longer narrow who hears about a job', () => {
+  assert.deepEqual(techsToAlert(techs, ['tires']).map((t) => t.id), ['a', 'b', 'c']);
+  assert.deepEqual(techsToAlert(techs, ['tires', 'car_audio']).map((t) => t.id), ['a', 'b', 'c']);
 });
 
 test('the town comes out of the address the booking form builds', () => {
@@ -75,7 +71,7 @@ test('ASAP and shop drop-offs read naturally', () => {
 test('push goes to every eligible tech, phone or not', async () => {
   const { eligibleTechs } = await import('../supabase/functions/_shared/newJobAlert.ts');
   assert.deepEqual(eligibleTechs(techs, ['brakes']).map((t) => t.id), ['a', 'b', 'c', 'd', 'f']);
-  assert.deepEqual(eligibleTechs(techs, ['tires']).map((t) => t.id), ['b']);
+  assert.deepEqual(eligibleTechs(techs, ['tires']).map((t) => t.id), ['a', 'b', 'c', 'd', 'f']);
 });
 
 test('the push notification is the text without the link', async () => {

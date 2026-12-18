@@ -184,7 +184,7 @@ export const TechApplicationsAdmin: React.FC = () => {
               </button>
             )}
             <p className="text-xs text-slate-500">
-              Exp: {row.yearsExperience || '—'} · Capacity: {row.jobCapacity} · Pay: {row.payPreference}
+              Exp: {row.yearsExperience || '—'} · Pay: {row.payPreference}
               {row.hasVehicle ? ' · Has rig' : ' · No vehicle noted'}
             </p>
             <p className="text-[11px] text-slate-400">

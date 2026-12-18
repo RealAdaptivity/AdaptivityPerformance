@@ -3,14 +3,12 @@ import { supabase } from '../../services/supabaseClient';
 import {
   claimBookingRow,
   fetchDispatchBookings,
-  fetchMyTechSpecialties,
   releaseJob,
   subscribeDispatchBookings,
   updateBookingRow,
   type DispatchBooking,
 } from '../../services/techDispatch';
 import { syncSquareBookings } from '../../services/squareBookingSync';
-import { clockIn, clockOut, fetchMyShiftStatus, type ShiftStatus } from '../../services/techShifts';
 
 /** Everything the tech screens read and do, in one place so each screen stays layout. */
 export function useTechJobs() {
@@ -18,9 +16,6 @@ export function useTechJobs() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [me, setMe] = useState<string | null>(null);
-  const [specialties, setSpecialties] = useState<string[]>(['mechanical']);
-  const [shift, setShift] = useState<ShiftStatus>({ onShift: false, since: null });
-  const [shiftBusy, setShiftBusy] = useState(false);
   const [busyJobId, setBusyJobId] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ tone: 'ok' | 'warn'; text: string } | null>(null);
 
@@ -37,19 +32,9 @@ export function useTechJobs() {
     }
   }, []);
 
-  const loadShift = useCallback(async () => {
-    try {
-      setShift(await fetchMyShiftStatus());
-    } catch {
-      /* the claim itself enforces the shift; a failed read leaves the banner as it was */
-    }
-  }, []);
-
   useEffect(() => {
     void supabase.auth.getSession().then(({ data }) => setMe(data.session?.user?.id ?? null));
-    void fetchMyTechSpecialties().then(setSpecialties);
     void load();
-    void loadShift();
     /* Pull any new Square Appointments bookings in, then show them. Jobs also
        arrive by the Square webhook and the realtime subscription below. */
     void syncSquareBookings()
@@ -61,26 +46,7 @@ export function useTechJobs() {
     return () => {
       void ch.unsubscribe();
     };
-  }, [load, loadShift]);
-
-  const toggleShift = async () => {
-    setShiftBusy(true);
-    setNotice(null);
-    try {
-      if (shift.onShift) {
-        await clockOut();
-        setNotice({ tone: 'ok', text: 'Clocked out. Clock back in to claim jobs.' });
-      } else {
-        await clockIn();
-        setNotice({ tone: 'ok', text: 'Clocked in — you can claim jobs now.' });
-      }
-      await loadShift();
-    } catch (e) {
-      setNotice({ tone: 'warn', text: e instanceof Error ? e.message : 'Could not update your shift' });
-    } finally {
-      setShiftBusy(false);
-    }
-  };
+  }, [load]);
 
   /** Returns true when the claim went through. */
   const claim = async (job: DispatchBooking): Promise<boolean> => {
@@ -156,14 +122,10 @@ export function useTechJobs() {
     loading,
     refreshing,
     me,
-    specialties,
-    shift,
-    shiftBusy,
     busyJobId,
     notice,
     setNotice,
     load,
-    toggleShift,
     claim,
     markArrived,
     start,

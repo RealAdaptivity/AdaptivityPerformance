@@ -24,8 +24,6 @@ export type BoardBooking = {
 export type BoardTech = {
   id: string;
   name: string;
-  /** Open shift start, or null when clocked out. */
-  onShiftSince: string | null;
 };
 
 export type BoardColumnId = 'needs_tech' | 'on_the_way' | 'on_site' | 'done' | 'canceled';
@@ -152,10 +150,9 @@ export type TechBoardState<T extends BoardBooking> = {
   tech: BoardTech;
   /**
    * `on_job` — has a live job right now.
-   * `free` — clocked in with nothing live.
-   * `off_shift` — clocked out, so cannot claim.
+   * `free` — nothing live, so can take a job.
    */
-  kind: 'on_job' | 'free' | 'off_shift';
+  kind: 'on_job' | 'free';
   /** The job they are on, when there is one. */
   activeJob: T | null;
   /** Assigned jobs that have not finished, including the active one. */
@@ -165,11 +162,6 @@ export type TechBoardState<T extends BoardBooking> = {
 /**
  * What a tech is doing, from the jobs themselves rather than a status field
  * somebody has to remember to update.
- *
- * A live job outranks the shift clock on purpose: a tech who forgot to clock in
- * but is standing on a driveway is on a job, and showing them as off shift
- * while their job sits in "On site" would just be the board contradicting
- * itself. Off shift still means "cannot claim", which is what it is for.
  */
 export function techBoardState<T extends BoardBooking>(
   tech: BoardTech,
@@ -182,11 +174,7 @@ export function techBoardState<T extends BoardBooking>(
   const activeJob =
     mine.find((b) => b.status === 'ON_SITE') ?? mine.find((b) => b.status === 'EN_ROUTE') ?? null;
 
-  const kind: TechBoardState<T>['kind'] = activeJob
-    ? 'on_job'
-    : tech.onShiftSince
-      ? 'free'
-      : 'off_shift';
+  const kind: TechBoardState<T>['kind'] = activeJob ? 'on_job' : 'free';
 
   return { tech, kind, activeJob, openJobs: mine.length };
 }

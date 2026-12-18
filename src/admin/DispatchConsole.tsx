@@ -409,15 +409,6 @@ export const DispatchConsole: React.FC = () => {
                 <p className="text-[10px] text-slate-500">
                   {t.toolsVerified ? 'Tools verified' : 'Tools not verified'}
                 </p>
-                <p
-                  className={`text-[11px] font-bold ${
-                    t.onShiftSince ? 'text-emerald-400' : 'text-slate-500'
-                  }`}
-                >
-                  {t.onShiftSince
-                    ? `● On shift since ${new Date(t.onShiftSince).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`
-                    : '○ Off shift — cannot claim jobs'}
-                </p>
                 <p className="text-[10px] text-slate-500 flex items-center gap-1 pt-0.5">
                   <span className={`inline-block w-1.5 h-1.5 rounded-full ${
                     t.lastSignInAt &&
@@ -458,7 +449,6 @@ const COLUMN_TONE: Record<BoardColumnId, { rule: string; text: string; chip: str
 const TECH_STATE_STYLE: Record<TechBoardState<Booking>['kind'], { dot: string; label: string }> = {
   on_job: { dot: 'bg-sky-400', label: 'text-sky-300' },
   free: { dot: 'bg-emerald-400', label: 'text-emerald-300' },
-  off_shift: { dot: 'bg-slate-600', label: 'text-slate-500' },
 };
 
 /** Who is free right now, across the top of the board. */
@@ -471,9 +461,7 @@ const TechStrip: React.FC<{ states: TechBoardState<Booking>[] }> = ({ states }) 
         const detail =
           s.kind === 'on_job'
             ? `${s.activeJob?.status === 'ON_SITE' ? 'On site' : 'On the way'} · ${s.activeJob?.id ?? ''}`
-            : s.kind === 'free'
-              ? 'Free — can take a job'
-              : 'Off shift — cannot claim';
+            : 'Free — can take a job';
         return (
           <div
             key={s.tech.id}

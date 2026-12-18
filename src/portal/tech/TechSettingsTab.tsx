@@ -1,13 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import {
-  fetchMyJobCapacity,
-  fetchMyTechSpecialties,
-  fetchTechW9Status,
-  updateMyJobCapacity,
-  updateMyTechSpecialties,
-  type TechJobCapacity,
-  type TechW9Status,
-} from '../../services/techDispatch';
+import { fetchTechW9Status, type TechW9Status } from '../../services/techDispatch';
 import {
   CONTRACTOR_AGREEMENT_VERSION,
   fetchContractorAgreementStatus,
@@ -15,8 +7,6 @@ import {
   type ContractorAgreementStatus,
 } from '../../services/contractorAgreement';
 import { ContractorAgreementSignModal } from './ContractorAgreementSignModal';
-import { TECH_SPECIALTIES, type TechSpecialty } from '../../services/techSpecialties';
-import { TechOpsExtrasPanel } from './TechOpsExtrasPanel';
 import {
   FORM_1099_NEC_NOTICE,
   FORM_1099_NEC_PLATFORM_NOTE,
@@ -27,12 +17,6 @@ type Props = { onSignOut: () => void };
 
 export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
   const [loading, setLoading] = useState(true);
-  const [jobCapacity, setJobCapacity] = useState<TechJobCapacity>('multi');
-  const [savingCapacity, setSavingCapacity] = useState(false);
-  const [capacityMsg, setCapacityMsg] = useState<string | null>(null);
-  const [specialties, setSpecialties] = useState<TechSpecialty[]>(['mechanical']);
-  const [savingSpecialties, setSavingSpecialties] = useState(false);
-  const [specialtyMsg, setSpecialtyMsg] = useState<string | null>(null);
   const [w9, setW9] = useState<TechW9Status | null>(null);
   const [agreement, setAgreement] = useState<ContractorAgreementStatus | null>(null);
   const [agreementMsg, setAgreementMsg] = useState<string | null>(null);
@@ -57,133 +41,13 @@ export const TechSettingsTab: React.FC<Props> = ({ onSignOut }) => {
 
   useEffect(() => {
     void refresh();
-    void fetchMyJobCapacity().then(setJobCapacity);
-    void fetchMyTechSpecialties().then((list) =>
-      setSpecialties(list.length ? (list as TechSpecialty[]) : ['mechanical'])
-    );
     const onFocus = () => void refresh({ quiet: true });
     window.addEventListener('focus', onFocus);
     return () => window.removeEventListener('focus', onFocus);
   }, [refresh]);
 
-  const saveJobCapacity = async (capacity: TechJobCapacity) => {
-    setSavingCapacity(true);
-    setCapacityMsg(null);
-    try {
-      await updateMyJobCapacity(capacity);
-      setJobCapacity(capacity);
-      setCapacityMsg(
-        capacity === 'multi'
-          ? 'Saved — you can claim multiple active jobs.'
-          : 'Saved — one active job at a time. Change anytime.'
-      );
-    } catch (e: unknown) {
-      setCapacityMsg(e instanceof Error ? e.message : 'Could not save work style');
-    } finally {
-      setSavingCapacity(false);
-    }
-  };
-
-  const toggleSpecialty = (id: TechSpecialty) => {
-    setSpecialties((prev) => {
-      if (prev.includes(id)) {
-        const next = prev.filter((s) => s !== id);
-        return next.length ? next : ['mechanical'];
-      }
-      return [...prev, id];
-    });
-  };
-
-  const saveSpecialties = async () => {
-    setSavingSpecialties(true);
-    setSpecialtyMsg(null);
-    try {
-      await updateMyTechSpecialties(specialties);
-      setSpecialtyMsg('Specialties saved — job board filters to your trades.');
-    } catch (e: unknown) {
-      setSpecialtyMsg(e instanceof Error ? e.message : 'Could not save specialties');
-    } finally {
-      setSavingSpecialties(false);
-    }
-  };
-
   return (
     <div className="space-y-4 max-w-md">
-
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
-        <h3 className="text-sm font-bold text-slate-900">Your trade specialties</h3>
-        <p className="text-xs text-slate-600 leading-relaxed">
-          Pick every trade you cover. Available jobs match these specialties.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {TECH_SPECIALTIES.map((s) => {
-            const on = specialties.includes(s.id);
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => toggleSpecialty(s.id)}
-                className={`px-3 py-1.5 rounded-lg text-[11px] font-bold border transition-all ${
-                  on
-                    ? 'border-blue-500 bg-blue-500/15 text-blue-700'
-                    : 'border-slate-200 text-slate-600 hover:bg-slate-100'
-                }`}
-              >
-                {on ? '✓ ' : ''}
-                {s.shortLabel}
-              </button>
-            );
-          })}
-        </div>
-        <button
-          type="button"
-          disabled={savingSpecialties}
-          onClick={() => void saveSpecialties()}
-          className="w-full py-2.5 bg-blue-500 rounded-xl text-xs font-bold text-white disabled:opacity-60"
-        >
-          {savingSpecialties ? 'Saving…' : 'Save specialties'}
-        </button>
-        {specialtyMsg && <p className="text-[11px] text-slate-600">{specialtyMsg}</p>}
-      </div>
-
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
-        <h3 className="text-sm font-bold text-slate-900">Work style</h3>
-        <p className="text-xs text-slate-600 leading-relaxed">
-          Choose whether you take multiple jobs or stay standalone on one job. You can change this anytime.
-        </p>
-        <div className="grid grid-cols-1 gap-2">
-          <button
-            type="button"
-            disabled={savingCapacity}
-            onClick={() => void saveJobCapacity('multi')}
-            className={`text-left px-3 py-3 rounded-xl border text-xs transition-all ${
-              jobCapacity === 'multi'
-                ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700'
-                : 'border-slate-200 text-slate-600 hover:bg-slate-100'
-            }`}
-          >
-            <strong className="block text-sm mb-0.5">Multi-job</strong>
-            Claim several active dispatches at once
-          </button>
-          <button
-            type="button"
-            disabled={savingCapacity}
-            onClick={() => void saveJobCapacity('standalone')}
-            className={`text-left px-3 py-3 rounded-xl border text-xs transition-all ${
-              jobCapacity === 'standalone'
-                ? 'border-sky-500 bg-sky-500/10 text-sky-700'
-                : 'border-slate-200 text-slate-600 hover:bg-slate-100'
-            }`}
-          >
-            <strong className="block text-sm mb-0.5">Standalone (single)</strong>
-            One active job until you finish or release it
-          </button>
-        </div>
-        {capacityMsg && <p className="text-[11px] text-slate-600">{capacityMsg}</p>}
-      </div>
-
-      <TechOpsExtrasPanel specialties={specialties} />
-
       <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
         <h3 className="text-sm font-bold text-slate-900">IRS Form W-9 (required before first job)</h3>
         <p className="text-xs text-slate-600 leading-relaxed">

@@ -58,7 +58,6 @@ export type TechApplicationInput = {
   tools: Record<string, boolean>;
   hasVehicle: boolean;
   payPreference?: 'revshare' | 'hourly';
-  jobCapacity?: 'multi' | 'standalone';
   liabilityAccepted: boolean;
   notes?: string;
 };
@@ -131,7 +130,6 @@ export async function submitTechApplication(input: TechApplicationInput) {
     tools: input.tools || {},
     has_vehicle: Boolean(input.hasVehicle),
     pay_preference: input.payPreference === 'hourly' ? 'revshare' : 'revshare',
-    job_capacity: input.jobCapacity === 'standalone' ? 'standalone' : 'multi',
     liability_accepted: true,
     notes: input.notes?.trim() || null,
     status: 'submitted',

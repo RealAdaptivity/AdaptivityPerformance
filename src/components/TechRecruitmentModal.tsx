@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Wrench, DollarSign, Truck, CheckCircle2, Send, Award, Compass, Loader2, Layers, User } from 'lucide-react';
+import { X, Wrench, DollarSign, Truck, CheckCircle2, Send, Award, Compass, Loader2 } from 'lucide-react';
 import { LABOR_RATE_PER_HOUR_DOLLARS } from '../services/serviceCatalog';
 import { TECH_LABOR_SHARE_PERCENT } from '../services/closeOut';
 
@@ -29,7 +29,6 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
   const [aseCerts, setAseCerts] = useState<string[]>(['A4 Brakes', 'A6 Electrical']);
   const [trades, setTrades] = useState<string[]>(['Mechanical / ASE']);
   const [payPreference, setPayPreference] = useState<'hourly' | 'revshare'>('revshare');
-  const [jobCapacity, setJobCapacity] = useState<'multi' | 'standalone'>('multi');
   const [hasVehicle, setHasVehicle] = useState(true);
 
   // Tool audit checklist items
@@ -93,7 +92,6 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
         tools,
         hasVehicle,
         payPreference: 'revshare',
-        jobCapacity,
         liabilityAccepted: true,
       });
       setIsSubmitted(true);
@@ -170,13 +168,6 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                 <strong>{phone}</strong> within 24 hours. After approval, create your Tech account at{' '}
                 <strong className="text-white">/portal</strong> with <strong>{email}</strong>, sign the contractor
                 agreement in Settings, and give dispatch your W-9.
-              </p>
-              <p className="text-xs text-slate-600 max-w-md mx-auto">
-                Preferred work style:{' '}
-                <strong className="text-slate-900">
-                  {jobCapacity === 'multi' ? 'Multi-job (take several jobs)' : 'Standalone (one job at a time)'}
-                </strong>
-                . You can change this anytime in Tech Portal → Settings after you’re approved.
               </p>
               <div className="pt-4">
                 <button
@@ -494,47 +485,6 @@ export const TechRecruitmentModal: React.FC<TechRecruitmentModalProps> = ({ isOp
                     </div>
                   </div>
 
-                  <div className="space-y-2 pt-2">
-                    <label className="block text-xs font-semibold text-slate-700">
-                      How do you want to work? (changeable later in Settings)
-                    </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                      <button
-                        type="button"
-                        onClick={() => setJobCapacity('multi')}
-                        className={`p-4 rounded-xl border text-left transition-all ${
-                          jobCapacity === 'multi'
-                            ? 'bg-emerald-50 border-emerald-500 text-slate-900'
-                            : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 font-bold text-sm text-emerald-700 mb-1">
-                          <Layers className="w-4 h-4" />
-                          Multi-job
-                        </div>
-                        <p className="text-[11px] text-slate-700">
-                          Claim and juggle multiple active dispatches — best if you want max volume and earnings.
-                        </p>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setJobCapacity('standalone')}
-                        className={`p-4 rounded-xl border text-left transition-all ${
-                          jobCapacity === 'standalone'
-                            ? 'bg-sky-50 border-sky-500 text-slate-900'
-                            : 'bg-slate-900/[0.03] border-slate-200 text-slate-600'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 font-bold text-sm text-sky-700 mb-1">
-                          <User className="w-4 h-4" />
-                          Standalone (single)
-                        </div>
-                        <p className="text-[11px] text-slate-700">
-                          One active job at a time — focus on a single customer until that job is done.
-                        </p>
-                      </button>
-                    </div>
-                  </div>
 
                   <div className="space-y-2 pt-2">
                     <label className="block text-xs font-semibold text-slate-700">Preferred Pay Plan:</label>

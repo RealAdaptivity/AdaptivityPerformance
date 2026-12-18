@@ -1,7 +1,6 @@
 import React from 'react';
-import { CalendarPlus, MapPin, MessageSquare, Navigation, Phone, RefreshCw } from 'lucide-react';
+import { MapPin, MessageSquare, Navigation, Phone, RefreshCw } from 'lucide-react';
 import type { DispatchBooking } from '../../services/techDispatch';
-import { specialtyMatchHint } from '../../services/jobSpecialtyMatch';
 import { todayISODate } from '../../services/scheduleWindows';
 import { isAsap, myActiveJobs, myBookedJobs, myDoneJobs, openJobs, townOf, whenLabel } from '../../services/techBoard';
 import { formatCents } from '../../services/closeOut';
@@ -9,24 +8,6 @@ import type { TechJobsApi } from './useTechJobs';
 import { capClass, cardClass, directionsUrl, primaryService } from './techUi';
 
 const chip = 'inline-flex min-h-[24px] items-center rounded-full px-2.5 text-xs font-semibold';
-
-export const ShiftBanner: React.FC<{ api: TechJobsApi }> = ({ api }) =>
-  api.shift.onShift ? null : (
-    <div className="flex items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3">
-      <p className="text-sm leading-snug text-amber-800">
-        <strong className="block text-amber-700">You’re off shift</strong>
-        Clock in to claim jobs.
-      </p>
-      <button
-        type="button"
-        onClick={() => void api.toggleShift()}
-        disabled={api.shiftBusy}
-        className="min-h-[44px] shrink-0 rounded-xl bg-emerald-500 px-4 text-sm font-bold text-[#0b0c10] disabled:opacity-60"
-      >
-        {api.shiftBusy ? 'Saving…' : 'Clock in'}
-      </button>
-    </div>
-  );
 
 /** The big card for the job the tech is on right now. */
 export const NowCard: React.FC<{
@@ -120,22 +101,15 @@ export const OpenJobCard: React.FC<{
   api: TechJobsApi;
   onClaimed: (job: DispatchBooking) => void;
 }> = ({ job, api, onClaimed }) => {
-  const match = specialtyMatchHint(api.specialties, job.services);
-  const mine = match.matchedLabels.length === match.chips.length;
   const busy = api.busyJobId === job.id;
   const town = townOf(job.address);
   return (
-    <div className={`${cardClass} flex items-center gap-3 p-3.5 ${mine ? '' : 'opacity-80'}`}>
+    <div className={`${cardClass} flex items-center gap-3 p-3.5`}>
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap gap-1.5">
           <span className={`${chip} ${isAsap(job) ? 'bg-red-500/15 text-red-700' : 'bg-slate-100 text-slate-700'}`}>
             {whenLabel(job.preferredDate, job.preferredTimeWindow, todayISODate())}
           </span>
-          {mine ? (
-            <span className={`${chip} bg-emerald-500/12 text-emerald-700`}>Your specialty</span>
-          ) : (
-            <span className={`${chip} bg-amber-500/15 text-amber-700`}>Needs {match.chips.join(', ')}</span>
-          )}
         </div>
         <p className="mt-1.5 truncate text-base font-semibold">{primaryService(job)}</p>
         <p className="truncate text-[13px] text-slate-600">
@@ -146,11 +120,9 @@ export const OpenJobCard: React.FC<{
       </div>
       <button
         type="button"
-        disabled={busy || !api.shift.onShift}
+        disabled={busy}
         onClick={() => void api.claim(job).then((ok) => ok && onClaimed(job))}
-        className={`min-h-[48px] min-w-[84px] shrink-0 rounded-[14px] text-[15px] font-bold disabled:opacity-40 ${
-          mine ? 'bg-brand text-white' : 'border border-slate-200 text-slate-900'
-        }`}
+        className="min-h-[48px] min-w-[84px] shrink-0 rounded-[14px] bg-brand text-[15px] font-bold text-white disabled:opacity-40"
       >
         {busy ? '…' : 'Claim'}
       </button>
@@ -163,22 +135,13 @@ export const TodayScreen: React.FC<{
   onOpenJob: (id: string) => void;
   onTextOnTheWay: (job: DispatchBooking) => void;
   onSeeOpen: () => void;
-  onBook: () => void;
-}> = ({ api, onOpenJob, onTextOnTheWay, onSeeOpen, onBook }) => {
+}> = ({ api, onOpenJob, onTextOnTheWay, onSeeOpen }) => {
   const active = myActiveJobs(api.jobs, api.me);
   const booked = myBookedJobs(api.jobs, api.me);
   const open = openJobs(api.jobs);
   const [now, ...later] = active;
   return (
     <div className="space-y-5">
-      <ShiftBanner api={api} />
-      <button
-        type="button"
-        onClick={onBook}
-        className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl border border-brand/45 bg-brand/10 text-[15px] font-bold text-blue-800 hover:bg-brand/15"
-      >
-        <CalendarPlus className="h-5 w-5" aria-hidden="true" /> Book an appointment
-      </button>
       <section className="space-y-2.5" aria-labelledby="now-heading">
         <h2 id="now-heading" className={capClass}>
           Now
@@ -269,7 +232,6 @@ export const OpenScreen: React.FC<{ api: TechJobsApi; onOpenJob: (id: string) =>
   const open = openJobs(api.jobs);
   return (
     <div className="space-y-3">
-      <ShiftBanner api={api} />
       <div className="flex items-center justify-between">
         <h2 className="font-heading text-xl font-bold">Open jobs · {open.length}</h2>
         <button
