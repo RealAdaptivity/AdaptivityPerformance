@@ -3,6 +3,7 @@ import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { handleCors, jsonResponse } from '../_shared/http.ts';
 import { sendTwilioSms } from '../_shared/twilioSms.ts';
 import { sendEmail } from '../_shared/sendEmail.ts';
+import { GOOGLE_REVIEW_URL } from '../_shared/growthFollowups.ts';
 import {
   BUSINESS,
   buildReceiptEmailHtml,
@@ -95,6 +96,7 @@ Deno.serve(async (req: Request) => {
       techNotes: payment.tech_notes,
       businessPhone: BUSINESS_PHONE,
       siteUrl,
+      reviewUrl: Deno.env.get('GOOGLE_REVIEW_URL')?.trim() || GOOGLE_REVIEW_URL,
       vin: booking.vin ?? null,
       techName: tech?.full_name ?? null,
       payment: {

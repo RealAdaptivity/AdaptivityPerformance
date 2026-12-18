@@ -188,3 +188,14 @@ test('the parts pickup fee gets its own line after travel, and the tax line says
   assert.equal(receiptChargeRows(r).reduce((s, x) => s + x.cents, 0), receiptSubtotalCents(r));
   assert.match(buildReceiptEmailText(r), /Parts pickup \(10% of parts\): \$14\.55/);
 });
+
+test('paid repair receipts ask for a Google review; others do not', () => {
+  const url = 'https://g.page/r/example/review';
+  const withLink = { ...base, reviewUrl: url };
+  assert.ok(buildReceiptSms(withLink).includes(`Google review helps a small shop a lot: ${url}`));
+  assert.ok(buildReceiptEmailText(withLink).includes(url));
+  assert.ok(buildReceiptEmailHtml(withLink).includes('Leave a Google review'));
+  assert.ok(!buildReceiptSms(base).includes('Google review'));
+  assert.ok(!buildReceiptSms({ ...withLink, kind: 'diagnostic_only' }).includes('Google review'));
+  assert.ok(!buildReceiptEmailHtml({ ...withLink, refundedCents: 1000 }).includes('Leave a Google review'));
+});

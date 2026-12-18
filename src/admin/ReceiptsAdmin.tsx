@@ -16,6 +16,7 @@ import { loadInvoice } from '../services/invoiceData';
 import { openInvoicePrintWindow } from '../services/receiptPdf';
 import { openDeviceEmail, openDeviceSms, sendReceipt } from '../services/jobPayments';
 import { buildReceiptEmailText, buildReceiptSms, receiptSubject } from '../services/receiptMessage';
+import { GOOGLE_REVIEW_URL } from '../site/seo';
 import { LABOR_RATE_CENTS, fetchDefaultLaborRateCents } from '../services/laborRate';
 import { laborRateCentsForVehicle, laborRateKindForVehicle } from '../services/vehicleLaborRate';
 import { SALES_TAX_LABEL, TAX_MODE_LABELS, type TaxMode } from '../services/salesTax';
@@ -286,7 +287,7 @@ export const ReceiptsAdmin: React.FC<{
   /** Walk-in and quote receipts: sent from this phone's own Messages or Mail. */
   const shareRow = (r: ReceiptRow, how: 'sms' | 'email') => {
     if (!r.standalone) return;
-    const receipt = standaloneInvoiceDoc(r.standalone).receipt;
+    const receipt = { ...standaloneInvoiceDoc(r.standalone).receipt, reviewUrl: GOOGLE_REVIEW_URL };
     const opened =
       how === 'sms'
         ? openDeviceSms(r.customerPhone ?? '', buildReceiptSms(receipt))
