@@ -162,6 +162,7 @@ export async function importSquareBookings(
           square_customer_id: mapped.square_customer_id,
           square_team_member_id: mapped.square_team_member_id,
           scheduled_start_at: mapped.scheduled_start_at,
+          square_status: mapped.square_status,
           customer_name: mapped.customer_name,
           customer_phone: mapped.customer_phone,
           customer_email: mapped.customer_email,

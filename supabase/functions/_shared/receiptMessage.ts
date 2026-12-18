@@ -57,6 +57,8 @@ export type ReceiptInput = {
   techName?: string | null;
   /** How it was paid; omitted on receipts made before this was recorded. */
   payment?: PaymentDetails | null;
+  /** Google review link. Shown on paid repair receipts (not refunded ones). */
+  reviewUrl?: string | null;
   /** Refunded through Square since, in cents. */
   refundedCents?: number;
 };
@@ -183,6 +185,15 @@ export function warrantyLine(r: ReceiptInput): string {
 
 /** Short enough for three SMS segments on a typical job; the full itemization
  *  is in the email. */
+/** The review link, when this receipt should ask for one: a paid repair that
+ *  has not been refunded. */
+export function reviewLink(r: ReceiptInput): string | null {
+  const url = r.reviewUrl?.trim();
+  if (!url || r.kind !== 'charge') return null;
+  if (Math.max(0, r.refundedCents ?? 0) > 0) return null;
+  return url;
+}
+
 export function buildReceiptSms(r: ReceiptInput): string {
   const first = r.customerName.trim().split(/\s+/)[0] || 'there';
   const date = receiptDate(r.paidAt);
@@ -192,6 +203,7 @@ export function buildReceiptSms(r: ReceiptInput): string {
     `Hi ${first}, thanks — ${money(r.totalCents)} ${paidHow(r)}${date ? ` ${date}` : ''}.`,
     rows.join(' · '),
     r.kind === 'charge' ? 'Repairs carry our 12-month / 12,000-mile warranty.' : '',
+    reviewLink(r) ? `Happy with the work? A quick Google review helps a small shop a lot: ${reviewLink(r)}` : '',
     `Questions: ${r.businessPhone}`,
   ]
     .filter(Boolean)
@@ -223,6 +235,7 @@ export function buildReceiptEmailText(r: ReceiptInput): string {
     r.signerName ? `Approved and signed by ${r.signerName}.` : '',
     r.techNotes?.trim() ? `Technician notes: ${r.techNotes.trim()}` : '',
     warrantyLine(r),
+    reviewLink(r) ? `Happy with the work? A quick Google review helps a small shop a lot: ${reviewLink(r)}` : '',
     '',
     `Questions? Call ${r.businessPhone} · ${r.siteUrl}`,
     `${BUSINESS.legalName} · ${BUSINESS.address}`,
@@ -249,6 +262,7 @@ export function buildReceiptEmailHtml(r: ReceiptInput): string {
   const refunded = Math.max(0, r.refundedCents ?? 0);
   const site = r.siteUrl.replace(/\/$/, '');
   const warranty = warrantyLine(r);
+  const review = reviewLink(r);
   return `<!doctype html><html><body style="margin:0;background:#f4f4f5;font-family:Arial,Helvetica,sans-serif;color:#18181b">
 <div style="max-width:520px;margin:0 auto;padding:24px 16px">
 <div style="background:#ffffff;border-radius:16px;padding:24px">
@@ -270,6 +284,7 @@ ${refunded > 0 ? small('Refunded', `-${money(refunded)}`) : ''}
 ${r.signerName ? `<p style="font-size:13px;color:#52525b;margin:16px 0 0">Approved and signed by ${esc(r.signerName)}.</p>` : ''}
 ${r.techNotes?.trim() ? `<p style="font-size:13px;color:#52525b;margin:8px 0 0">Technician notes: ${esc(r.techNotes.trim())}</p>` : ''}
 ${warranty ? `<p style="font-size:13px;margin:16px 0 0">${esc(warranty)}</p>` : ''}
+${review ? `<div style="margin:20px 0 0;padding:16px;border-radius:12px;background:#eff6ff;text-align:center"><div style="font-size:14px;font-weight:700">Happy with the work?</div><div style="font-size:13px;color:#52525b;margin:4px 0 12px">A quick Google review helps a small shop a lot.</div><a href="${esc(review)}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px">Leave a Google review</a></div>` : ''}
 </div>
 <p style="font-size:12px;color:#71717a;text-align:center;margin-top:16px">Questions? Call ${esc(r.businessPhone)} · <a href="${esc(site)}" style="color:#1d4ed8">${esc(site.replace(/^https?:\/\//, ''))}</a><br>${esc(BUSINESS.legalName)} · ${esc(BUSINESS.address)}</p>
 </div></body></html>`;

@@ -127,6 +127,8 @@ export type MappedSquareJob = {
   /** The tech this booking's Square team member is linked to, if any. */
   mechanic_id: string | null;
   canceled: boolean;
+  /** Square's own booking status, e.g. CANCELLED_BY_CUSTOMER. */
+  square_status: string | null;
 };
 
 /**
@@ -192,6 +194,7 @@ export function mapSquareBooking(input: {
     customer_notes: notes ? notes.slice(0, 1000) : null,
     mechanic_id: teamMemberId ? techByTeamMember.get(teamMemberId) ?? null : null,
     canceled: isCanceledSquareStatus(b.status),
+    square_status: b.status?.trim() || null,
   };
 }
 
@@ -212,6 +215,7 @@ export function squareUpdateForExisting(
     square_customer_id: mapped.square_customer_id,
     square_team_member_id: mapped.square_team_member_id,
     scheduled_start_at: mapped.scheduled_start_at,
+    square_status: mapped.square_status,
     customer_name: mapped.customer_name,
     customer_phone: mapped.customer_phone,
     customer_email: mapped.customer_email,
